@@ -8,6 +8,21 @@
    ───────────────────────────────────────────────────────────── */
 window.DECKS = [
   {
+    id: "invested-in-inclusion-wah",
+    t: "Definity: <i>Cracking the Code</i>",
+    full: "Cracking the Code: Opening the Door to Equitable Advancement",
+    co: "Invested in Inclusion Case Competition", year: "2026", note: "Definity case", team: "WAH Advisory",
+    with: "Cindy Chen, Max Bratch Dohle, Erick Yang", role: "[Your role]", p: 94,
+    problem: "Definity's people feel they belong, but they can't see a path up. Only 43 of 150 eligible employees got stretch work, and just 17 were promoted last year. Stretch opportunities moved through managers' personal networks, so newer and underrepresented staff stayed invisible. How could Definity make career development transparent and accessible for its Ontario teams, with $400K and four hours a month per manager?",
+    rec: "Two linked fixes that turn belonging into promotion.",
+    pillars: [
+      ["Decode the Path", "Show what each promotion needs, and track progress against it every quarter."],
+      ["Unlock the Opportunity", "An open, fair way for anyone to apply for stretch work, instead of waiting to be tapped by a manager's network."]
+    ],
+    metrics: [["43 → 72", "Stretch placements a year"], ["+$195K", "Net gain after 3 years"], ["34", "Fewer departures in 3 years"]],
+    learned: "Belonging and advancement aren't the same thing: people can love their team and still not see a future there. Opportunity tends to flow through whoever already knows whom, so fairness has to be designed into the process. It also taught me that a $400K budget forces better ideas than an unlimited one. And our persona, Cynthia the claims adjuster, became the fifth member of the team."
+  },
+  {
     id: "impact-ehc-lbo",
     t: "Encompass Health: an <i>LBO</i>",
     full: "Encompass Health (NYSE: EHC): Leveraged Buyout Pitch",
