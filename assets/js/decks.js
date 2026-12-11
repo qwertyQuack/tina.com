@@ -8,6 +8,21 @@
    ───────────────────────────────────────────────────────────── */
 window.DECKS = [
   {
+    id: "impact-ehc-lbo",
+    t: "Encompass Health: an <i>LBO</i>",
+    full: "Encompass Health (NYSE: EHC): Leveraged Buyout Pitch",
+    co: "Ares x Ivey Private Capital Global LBO Competition", year: "2026", note: "LBO pitch", team: "Team IMPACT",
+    with: "Clarissa Chen, Preston Cole, Asa Nichols", role: "[Your role]", p: 22,
+    problem: "Encompass Health, the largest operator of inpatient rehabilitation hospitals in the US, fell 17.4% after Q3 earnings, even though it beat on revenue and EPS. Was the market's reaction a mispricing that a private equity buyer could take advantage of?",
+    rec: "Take Encompass private with 5.0x leverage, hold it for eight years, and grow it on two levers.",
+    pillars: [
+      ["In-house dialysis", "Roll out Tablo dialysis across its rehab hospitals, so patients don't lose therapy time to outside treatment and Encompass keeps about $300 per treatment."],
+      ["Geographic expansion", "Enter underserved regions, starting with Grand Rapids, Michigan (no Encompass hospitals yet, and demand protected by Certificate of Need laws) and California (a large 65+ population and no CON laws)."]
+    ],
+    metrics: [["3.9x", "MOIC"], ["18.6%", "IRR"], ["8 yrs", "Hold period"]],
+    learned: "An aging population is one of the most predictable trends in business: more people over 65 means more demand for rehab care, and Medicare spending to match. I also learned the market can punish a company for its sector's problems even when it beats earnings, and that's exactly where a buyer finds value. Building the debt schedule taught me patience; nothing humbles you like a circular reference at 2 a.m."
+  },
+  {
     id: "nscc-2026-ledcor-finals",
     t: "Ledcor: <i>Building Bridges</i>",
     full: "Building Bridges to Connect Projects",
