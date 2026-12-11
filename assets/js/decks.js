@@ -20,7 +20,7 @@ window.DECKS = [
       ["One Ledcor Workforce", "Use Ledcor's other business sectors to keep apprentices working between projects and cut shortage-of-work layoffs."]
     ],
     metrics: [["$756K", "Saved every year"], ["3 yrs", "Phased rollout"], ["4", "KPI decision gates"]],
-    learned: "[What did this case teach you? A sentence or two on the problem, the team, or presenting in the finals.]"
+    learned: "Retention is a money problem before it's a culture problem. Most apprentices weren't leaving because they disliked the work; they couldn't afford to stay. Also: never underestimate how many bridge puns four people can fit into one finals deck."
   },
   {
     id: "nscc-2026-uniqlo",
@@ -36,7 +36,7 @@ window.DECKS = [
       ["A phased launch", "Soft open in the off-season to train the team, grand opening ahead of the peak, and staff housing for a 13-person year-round team."]
     ],
     metrics: [["$6.3M", "Year-1 sales"], ["$0.94M", "Year-1 EBITDA"], ["3 / 3", "Bear, base and bull cases profitable"]],
-    learned: "[What did this case teach you?]"
+    learned: "Our hero product was a $24.90 AIRism tee that all four of us already owned. Never forget that I am also a consumer data point. The bigger lesson: when the old growth playbook stops working, the answer can be a new kind of place, not just another mall."
   },
   {
     id: "deloitte-2026-atha",
@@ -51,7 +51,7 @@ window.DECKS = [
       ["Stock Sync", "A closed-loop machine-learning inventory engine that feeds demand back into operations."]
     ],
     metrics: [["$27.6M", "3-year gross benefit"], ["$15.9M", "3-year net EBITDA impact"], ["135.7%", "Year-3 cumulative ROI"]],
-    learned: "[What did this case teach you?]"
+    learned: "Everyone in fashion says they use AI, but most of it lives in silos. The real value shows up when the front end (what you recommend) and the back end (what you stock) learn from each other. Personalization is only as good as the inventory behind it."
   },
   {
     id: "vision-2026-harborfield",
@@ -67,7 +67,7 @@ window.DECKS = [
       ["Clownfish & Anemone", "Partner with Coors Light and Ocean Spray in a relationship that benefits both sides."]
     ],
     metrics: [["5–10%", "Lower cost of goods"], ["$60K", "Year-3 operating profit"], ["$2.1M", "Revenue by 2027"]],
-    learned: "[What did this case teach you?]"
+    learned: "Regulation can be a moat. New PFAS rules turned a compliance headache into HarborField's biggest advantage. And I learned that opening an investment pitch with Andrew Wiggins is, apparently, a valid strategy."
   },
   {
     id: "ardency-layerone-series-a",
@@ -82,7 +82,7 @@ window.DECKS = [
       ["It strengthens RedPine's thesis", "A $100K pre-seed stake can't move the fund. Co-leading the Series A creates fund-level impact in a category backed by Lightspeed, Sequoia and KP."]
     ],
     metrics: [["$30.2M", "Obtainable market"], ["$15.1B", "Serviceable market"], ["0.27x", "Burn multiple"]],
-    learned: "[What did this case teach you?]"
+    learned: "Thinking like an investor flips the question from \"is this a good company?\" to \"does this move the fund?\" A risk on paper, like customer concentration, can be the strongest signal in the deck. Also: search is quietly becoming answers, and someone has to optimize for that."
   },
   {
     id: "catalyze-2025-manulife",
@@ -97,7 +97,7 @@ window.DECKS = [
       ["Processing Partners", "Streamline the filing process so claims move faster and feel easier."]
     ],
     metrics: [["37", "NPS by 2027"], ["$23.8M", "Net profit by 2027"], ["56.2%", "Lifetime ROI"]],
-    learned: "[What did this case teach you?]"
+    learned: "Customer satisfaction lives in the boring moments: hold music, claim forms, a chatbot that doesn't get it. Fixing the unglamorous parts of insurance moves the score more than any campaign could."
   },
   {
     id: "iccc-2026-small-beer",
@@ -113,7 +113,7 @@ window.DECKS = [
       ["A 3-year roadmap", "Grow state by state toward a dominant category position and a premium acquisition."]
     ],
     metrics: [["18–24 mo", "Window before incumbents"], ["20,000", "Cases by month 18"], ["3", "Priority markets first"]],
-    learned: "[What did this case teach you?]"
+    learned: "Sometimes the right strategy is a \"not yet\". Knowing which decisions you can't take back, and making those first, beats chasing every option at once. Also: Gen Z drinking less is a real market trend, not just a vibe."
   },
   {
     id: "aleph-group-soundbound",
@@ -128,6 +128,6 @@ window.DECKS = [
       ["Artist subscription tier", "A paid tier for artists that rebuilds lifetime value from the supply side."]
     ],
     metrics: [["50K", "Users already in Toronto"], ["1", "Next city: Vancouver"], ["2", "New revenue streams"]],
-    learned: "[What did this case teach you?]"
+    learned: "Before fixing the marketing, check the product. SoundBound didn't need more fans; it needed more artists. A marketplace is only as strong as its thinner side, and the city you pick can fix that."
   }
 ];
