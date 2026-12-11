@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tina Jia — Strategy, Fashion &amp; Beauty</title>
+<meta name="description" content="Tina Jia: business student working toward strategy consulting, with a sketchbook of work across fashion and beauty.">
+<meta property="og:title" content="Tina Jia — The Sketchbook">
+<meta property="og:description" content="I think like a strategist and see like a creative director.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23141414'/><text x='50%' y='58%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23EFEBE3'>t</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  /* ───── HERO (ref: "beyond" grid) ───── */
+  .hero { padding-top: 26px; }
+  .hero__frame {
+    position: relative;
+    height: clamp(520px, 60vw, 860px);
+    overflow: hidden;
+    background: #cfccc5;
+  }
+  .hero__photo { position: absolute; inset: 0; --img: linear-gradient(172deg, #e2e0da 0%, #b8b5ad 55%, #85827a 100%); }
+  .hero__photo span { position: absolute; right: 16px; bottom: 12px; color: rgba(20,20,20,.45); }
+  .hero__grid {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    pointer-events: none;
+  }
+  .hero__grid i { border-right: 1px solid rgba(20,20,20,.28); border-bottom: 1px solid rgba(20,20,20,.28); }
+  .hero__cell { position: absolute; padding: 14px; }
+  .hero__name {
+    left: 0; top: 0; width: 25%;
+    font-family: var(--serif); font-size: clamp(20px, 2vw, 30px); line-height: 1;
+  }
+  .hero__name i { font-style: italic; }
+  .hero__labels { top: 0; left: 25%; right: 12.5%; display: grid; grid-template-columns: repeat(5, 1fr); padding: 0; }
+  .hero__labels span { padding: 18px 14px; text-align: center; }
+
+  .hero__letters span {
+    position: absolute;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(90px, 13.6vw, 210px);
+    line-height: .74;
+    letter-spacing: -.04em;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(26px);
+    animation: drop .9s var(--ease) forwards;
+  }
+  .hero__letters span:nth-child(1) { left: 25.6%; top: 25%;   animation-delay: .10s; }
+  .hero__letters span:nth-child(2) { left: 37.9%; top: 31%;   animation-delay: .18s; }
+  .hero__letters span:nth-child(3) { left: 43.3%; top: 50.4%; animation-delay: .26s; }
+  .hero__letters span:nth-child(4) { left: 52.4%; top: 44%;   animation-delay: .34s; }
+  .hero__letters span:nth-child(5) { left: 62.8%; top: 75.6%; animation-delay: .42s; font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .hero__letters span:nth-child(6) { left: 68.4%; top: 69%;   animation-delay: .50s; font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .hero__letters span:nth-child(7) { left: 73.2%; top: 75.6%; animation-delay: .58s; }
+  @keyframes drop { to { opacity: 1; transform: none; } }
+
+  .hero__byline { left: 75%; top: 50%; width: 25%; font-size: 12px; line-height: 1.4; }
+  .hero__count { left: 0; bottom: 0; width: 12.5%; }
+  .hero__count b { display: block; font-family: var(--sans); font-weight: 500; font-size: 30px; line-height: 1; margin-top: 4px; }
+  .hero__find { right: 0; top: 75%; width: 12.5%; display: grid; gap: 2px; }
+  .hero__find a { text-decoration: none; }
+  .hero__find a:hover { color: var(--oxblood); }
+  .hero__sub { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--ink); }
+
+  @media (max-width: 760px) {
+    .hero__frame { height: 560px; }
+    .hero__grid { grid-template-columns: repeat(4, 1fr); }
+    .hero__grid i:nth-child(n+17) { display: none; }
+    .hero__labels, .hero__find { display: none; }
+    .hero__name { width: 50%; }
+    .hero__letters span { font-size: 92px; }
+    .hero__letters span:nth-child(1) { left: 6%;  top: 25%; }
+    .hero__letters span:nth-child(2) { left: 26%; top: 30%; }
+    .hero__letters span:nth-child(3) { left: 36%; top: 43%; }
+    .hero__letters span:nth-child(4) { left: 62%; top: 40%; }
+    .hero__letters span:nth-child(5) { left: 30%; top: 66%; }
+    .hero__letters span:nth-child(6) { left: 43%; top: 62%; }
+    .hero__letters span:nth-child(7) { left: 54%; top: 66%; }
+    .hero__byline { left: 50%; top: 4%; width: 50%; }
+    .hero__count { width: 25%; }
+  }
+
+  /* ───── STATEMENT ───── */
+  .statement {
+    display: grid; grid-template-columns: 1fr 3fr; gap: 24px;
+    padding-top: clamp(80px, 11vw, 160px);
+  }
+  .statement p {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5.8vw, 92px);
+    line-height: .98;
+    letter-spacing: -.03em;
+    max-width: 15ch;
+  }
+  .statement p i { font-style: italic; }
+  .statement p .script { font-size: .92em; }
+  @media (max-width: 760px) { .statement { grid-template-columns: 1fr; } }
+
+  /* ───── BIO (ref: binder-ringed polaroids) ───── */
+  .bio {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    padding-top: clamp(80px, 10vw, 150px);
+    align-items: start;
+  }
+  .bio__photos { grid-column: 1 / span 6; position: relative; display: flex; align-items: center; padding: 26px 0 20px; }
+  .bio__photos .polaroid { flex: 1; }
+  .bio__photos .polaroid:nth-child(1) { transform: rotate(-2deg); }
+  .bio__photos .polaroid:nth-child(3) { transform: rotate(1.5deg) translateY(14px); }
+  .bio__photos .ph { aspect-ratio: 4 / 5; }
+  .rings { width: 22px; display: grid; gap: 34px; align-content: center; z-index: 2; margin: 0 -9px; }
+  .rings i {
+    display: block; height: 14px;
+    border: 2px solid #6d6b66; border-radius: 9px;
+    background: linear-gradient(180deg, rgba(255,255,255,.5), transparent);
+    box-shadow: 0 1px 2px rgba(0,0,0,.25);
+  }
+  .bio__note { position: absolute; left: 4%; bottom: -36px; font-size: 24px; color: var(--oxblood); transform: rotate(-3deg); }
+
+  .bio__text { grid-column: 8 / span 5; }
+  .bio__text h2 { font-size: clamp(44px, 5vw, 74px); margin: 10px 0 26px; }
+  .bio__text p { font-family: var(--serif); font-size: 19px; line-height: 1.5; margin-bottom: 16px; }
+  .bio__text p i { font-style: italic; }
+  .facts { margin-top: 30px; border-top: 1px solid var(--ink); }
+  .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(20,20,20,.22); }
+  .facts dd { font-family: var(--serif); font-size: 16px; text-transform: none; letter-spacing: 0; }
+  @media (max-width: 900px) {
+    .bio__photos, .bio__text { grid-column: 1 / -1; }
+    .bio__text { margin-top: 40px; }
+  }
+
+  /* ───── APPROACH (ref: keywords across an image) ───── */
+  .approach { padding-top: clamp(100px, 12vw, 170px); }
+  .approach__frame {
+    position: relative;
+    height: clamp(460px, 46vw, 640px);
+    background: #1b1b1a;
+    color: var(--paper);
+    overflow: hidden;
+  }
+  .approach__frame .ph { position: absolute; inset: 0; --img: radial-gradient(120% 90% at 60% 60%, #6b6963 0%, #2a2928 55%, #121212 100%); opacity: .85; }
+  .approach__frame .ph span { position: absolute; right: 16px; bottom: 12px; }
+  .approach__intro { position: absolute; left: 28px; top: 26px; max-width: 320px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
+  .approach__h { position: absolute; left: 28px; top: 50%; font-family: var(--mono); font-size: 14px; }
+  .approach__q { position: absolute; left: 50%; top: 50%; font-family: var(--mono); font-size: 14px; }
+  .kw { position: absolute; font-family: var(--mono); font-size: 11px; opacity: 0; transition: opacity .8s var(--ease); }
+  .approach__frame.is-in .kw { opacity: .9; }
+  .approach__frame.is-in .kw:nth-of-type(2n) { transition-delay: .25s; }
+  .approach__frame.is-in .kw:nth-of-type(3n) { transition-delay: .5s; }
+  .approach__foot { position: absolute; left: 50%; bottom: 22px; font-family: var(--mono); font-size: 12.5px; line-height: 1.4; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
+  .principles article { border-top: 1px solid var(--ink); padding-top: 12px; }
+  .principles h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 18px 0 10px; }
+  .principles h3 i { font-style: italic; }
+  .principles p { font-size: 14.5px; line-height: 1.55; color: #33332f; max-width: 34ch; }
+  @media (max-width: 760px) {
+    .principles { grid-template-columns: 1fr; }
+    .approach__q { left: 28px; top: 60%; }
+    .approach__foot { left: 28px; }
+    .kw:nth-of-type(n+5) { display: none; }
+  }
+
+  /* ───── INSIDE THE SKETCHBOOK (ref: tabbed dividers) ───── */
+  .contents { padding-top: clamp(100px, 12vw, 170px); }
+  .contents__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; flex-wrap: wrap; }
+  .contents__head h2 { font-size: clamp(54px, 8vw, 128px); }
+  .dividers {
+    display: flex;
+    height: clamp(420px, 44vw, 600px);
+    list-style: none;
+    margin-top: 40px;
+  }
+  .dividers li { flex: 1; min-width: 0; position: relative; transition: flex .6s var(--ease); }
+  .dividers li + li { margin-left: -14px; }
+  .dividers li:hover, .dividers li:focus-within { flex: 2.6; }
+  .dividers a {
+    position: absolute; inset: 0;
+    display: block;
+    background-color: var(--c);
+    background-image: var(--grain), linear-gradient(90deg, rgba(0,0,0,.16), transparent 22px);
+    color: var(--fg);
+    text-decoration: none;
+    border-radius: 3px 3px 0 0;
+    box-shadow: -6px 0 14px -10px rgba(0,0,0,.55);
+    overflow: visible;
+  }
+  .dividers .tab {
+    position: absolute;
+    right: -1px; top: var(--t);
+    transform: translateX(100%);
+    background: inherit;
+    background-color: var(--c);
+    padding: 16px 6px;
+    border-radius: 0 8px 8px 0;
+    writing-mode: vertical-rl;
+    z-index: 3;
+  }
+  .dividers .label { position: absolute; left: 16px; top: 18px; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .dividers .big {
+    position: absolute; left: 14px; bottom: 16px;
+    font-family: var(--serif); font-size: clamp(36px, 4vw, 64px); line-height: .9; letter-spacing: -.03em;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    white-space: nowrap;
+  }
+  .dividers .big i { font-style: italic; }
+  .dividers .peek {
+    position: absolute; left: 70px; right: 40px; bottom: 18px;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .4s var(--ease) .15s, transform .4s var(--ease) .15s;
+    max-width: 240px;
+  }
+  .dividers li:hover .peek, .dividers li:focus-within .peek { opacity: 1; transform: none; }
+  .dividers .peek strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 24px; text-transform: none; letter-spacing: 0; margin-bottom: 8px; }
+  .dividers .peek strong i { font-style: italic; }
+  @media (max-width: 760px) {
+    .dividers { flex-direction: column; height: auto; }
+    .dividers li { height: 74px; flex: none !important; }
+    .dividers li + li { margin: -10px 0 0; }
+    .dividers .tab, .dividers .peek { display: none; }
+    .dividers .label, .dividers .big { writing-mode: horizontal-tb; transform: none; }
+    .dividers .big { left: auto; right: 16px; bottom: 12px; font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__name" href="index.html" aria-label="Tina Jia, home">Tin<i>a</i> J<i>i</i>a</a>
+  <ul class="nav__tabs micro">
+    <li><a href="index.html" aria-current="page"><span class="n">01 </span>About</a></li>
+    <li><a href="catalogue.html"><span class="n">02 </span>Catalogue</a></li>
+    <li><a href="#contact"><span class="n">03 </span>Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap" aria-label="Introduction">
+    <div class="hero__frame">
+      <!-- To use your photo: replace the div below with
+           <img class="hero__photo" src="assets/img/portrait.jpg" alt="Tina Jia" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"> -->
+      <div class="hero__photo ph"><span class="micro">[ portrait — assets/img/portrait.jpg ]</span></div>
+
+      <div class="hero__grid" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="hero__cell hero__name">Tin<i>a</i> J<i>i</i>a<br><span class="micro">File_01 // About</span></div>
+      <div class="hero__cell hero__labels micro" aria-hidden="true">
+        <span>Strategy</span><span>Fashion</span><span>Beauty</span><span>Editorial</span><span>Ventures</span>
+      </div>
+
+      <h1 class="hero__letters" aria-label="Tina Jia">
+        <span aria-hidden="true">t</span><span aria-hidden="true">i</span><span aria-hidden="true">n</span><span aria-hidden="true">a</span><span aria-hidden="true">j</span><span aria-hidden="true">i</span><span aria-hidden="true">a</span>
+      </h1>
+
+      <p class="hero__cell hero__byline">Business student working toward strategy consulting, with a sketchbook full of fashion &amp; beauty.</p>
+      <div class="hero__cell hero__count micro">Looks<b><span id="look-count">06</span></b></div>
+      <div class="hero__cell hero__find micro">
+        <span class="muted">Find me</span>
+        <a href="#contact">Email</a>
+        <a href="[LINKEDIN URL]">LinkedIn</a>
+        <a href="assets/resume.pdf">Résumé</a>
+      </div>
+    </div>
+    <div class="hero__sub micro">
+      <span>[School] — [Class of 20XX]</span>
+      <span>Scroll to read ↓</span>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement wrap">
+    <div class="micro">
+      <div>Fig. 01 //</div>
+      <div class="muted">The thesis</div>
+    </div>
+    <p class="reveal">I think like a <i>strategist</i> and see like a creative <span class="script">d</span>irector.</p>
+  </section>
+
+  <!-- BIO -->
+  <section class="bio wrap" id="about">
+    <div class="bio__photos reveal">
+      <figure class="polaroid">
+        <span class="tape" style="top:-9px;left:38%;transform:rotate(-4deg)"></span>
+        <div class="ph micro" style="--img:linear-gradient(160deg,#d2cfc7,#7c7972)">[ photo of you ]</div>
+        <figcaption class="micro muted">[City], 2026</figcaption>
+      </figure>
+      <div class="rings" aria-hidden="true"><i></i><i></i></div>
+      <figure class="polaroid">
+        <div class="ph micro" style="--img:linear-gradient(140deg,#43403a,#b9ae9b)">[ something you love ]</div>
+        <figcaption class="micro muted">[Caption]</figcaption>
+      </figure>
+      <span class="bio__note hand">↑ [a note about this photo]</span>
+    </div>
+
+    <div class="bio__text">
+      <div class="micro">Fig. 02 // About me</div>
+      <h2 class="display">Hello, I'm <i>Tina.</i></h2>
+      <p>[Two or three sentences on who you are. Studying <i>business</i> at [School], drawn to the problems where numbers and taste have to agree.]</p>
+      <p>[What pulls you toward strategy consulting, and why fashion and beauty keep showing up in your work: the founding of <i>R'ATELIER</i>, case competitions, the brands you can't stop analysing.]</p>
+      <p>[One sentence on what you're looking for next.]</p>
+
+      <dl class="facts micro">
+        <div><dt class="muted">Studying</dt><dd>[Major] at [School]</dd></div>
+        <div><dt class="muted">Based in</dt><dd>[City]</dd></div>
+        <div><dt class="muted">Interests</dt><dd>Strategy · Fashion · Beauty · Ethics</dd></div>
+        <div><dt class="muted">Looking for</dt><dd>[Summer 20XX strategy consulting internships]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach wrap" aria-label="How I work">
+    <div class="approach__frame reveal" style="opacity:1;transform:none">
+      <div class="ph"><span class="micro">[ b&amp;w image — assets/img/approach.jpg ]</span></div>
+      <p class="approach__intro">Strategy built through<br>structure, insight and taste.<br>Rigour as the frame, not the finish.</p>
+      <p class="approach__h">How I work</p>
+      <p class="approach__q">Find the answer before the deck</p>
+      <span class="kw" style="left:24%;top:24%">Hypothesis-driven</span>
+      <span class="kw" style="left:16%;top:36%">Consumer insight</span>
+      <span class="kw" style="left:36%;top:41%">Brand equity</span>
+      <span class="kw" style="left:66%;top:20%">Market sizing</span>
+      <span class="kw" style="left:78%;top:33%">Visual rhythm</span>
+      <span class="kw" style="left:70%;top:64%">Ethics</span>
+      <span class="kw" style="left:24%;top:70%">Structure</span>
+      <span class="kw" style="left:84%;top:74%">Restraint</span>
+      <span class="kw" style="left:46%;top:76%">Storytelling</span>
+      <p class="approach__foot">Strategy, Fashion &amp; Beauty<br>The Sketchbook — 2026</p>
+    </div>
+
+    <div class="principles">
+      <article class="reveal">
+        <span class="micro">01 //</span>
+        <h3>Hypothesis <i>first</i></h3>
+        <p>[Start with a guess at the answer, then try hard to break it. Every chart earns its place by proving or killing something.]</p>
+      </article>
+      <article class="reveal">
+        <span class="micro">02 //</span>
+        <h3>The <i>customer</i> in the room</h3>
+        <p>[In fashion and beauty the buyer decides with their eyes and their values. I keep both in the model.]</p>
+      </article>
+      <article class="reveal">
+        <span class="micro">03 //</span>
+        <h3>Taste is <i>strategic</i></h3>
+        <p>[How an idea looks decides whether it gets heard. I design the deck as carefully as I build the numbers.]</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="contents wrap" aria-labelledby="contents-h">
+    <div class="contents__head">
+      <div>
+        <div class="micro">Fig. 03 // Inside the sketchbook</div>
+        <h2 class="display" id="contents-h">The <i>w</i>ork</h2>
+      </div>
+      <a class="link-arrow micro" href="catalogue.html">Open the full catalogue <span>→</span></a>
+    </div>
+    <ol class="dividers" id="dividers"></ol>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<footer class="footer" id="contact">
+  <div class="meta-row micro">
+    <div>File_03 //<br>Contact</div>
+    <div>Open to<br>[Internships 20XX]</div>
+    <div>Based in<br>[City]</div>
+    <div>Tina Jia<br>© 2026</div>
+  </div>
+  <div class="footer__word" aria-label="Let's talk">Let's t<span class="script">a</span>lk</div>
+  <div class="footer__links">
+    <a href="mailto:[YOUR EMAIL]">[your<i>@</i>email.com]</a>
+    <a href="[LINKEDIN URL]">Linked<i>In</i> ↗</a>
+    <a href="assets/resume.pdf">Résumé <i>(pdf)</i> ↓</a>
+    <a href="[R'ATELIER URL]">R'<i>ATELIER</i> ↗</a>
+  </div>
+  <div class="meta-row micro">
+    <div>Visual exploration<br>The Sketchbook</div>
+    <div>Created by<br>Tina Jia</div>
+    <div>Made with care<br>[City]</div>
+    <div><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/looks.js"></script>
+<script>
+  // build the divider panels from looks.js
+  const tabs = ["6%", "18%", "30%", "42%", "54%", "66%", "78%"];
+  document.getElementById("look-count").textContent = String(LOOKS.length).padStart(2, "0");
+  document.getElementById("dividers").innerHTML = LOOKS.map((L, i) => `
+    <li style="--c:${L.c};--fg:${L.fg};--t:${tabs[i % tabs.length]};z-index:${LOOKS.length - i}">
+      <a href="project.html?look=${L.id}">
+        <span class="tab micro">${L.code}</span>
+        <span class="label micro">Look ${L.id}</span>
+        <span class="big">${L.big}</span>
+        <span class="peek micro"><strong>${L.name}</strong>${L.desc}</span>
+      </a>
+    </li>`).join("");
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

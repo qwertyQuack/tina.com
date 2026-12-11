@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — Tina Jia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23141414'/><text x='50%' y='58%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23EFEBE3'>t</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .crumbs { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: var(--oxblood); }
+
+  /* folder-coloured header band, like opening the folder */
+  .p-head { margin-top: 34px; position: relative; }
+  .p-head__tab {
+    display: inline-block; padding: 8px 18px;
+    background-color: var(--c); background-image: var(--grain); color: var(--fg);
+    border-radius: 8px 8px 0 0;
+    margin-left: var(--tab, 6%);
+  }
+  .p-head__band {
+    background-color: var(--c); background-image: var(--grain), linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.08));
+    color: var(--fg);
+    padding: 24px clamp(18px, 3vw, 36px) 26px;
+    border-radius: 3px;
+  }
+  .p-head__top { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; }
+  .p-head h1 { font-size: clamp(72px, 14vw, 220px); }
+  .p-head .name { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); margin-bottom: 14px; text-align: right; }
+  .p-head .name i { font-style: italic; }
+  .p-head .meta-row { margin-top: 26px; border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+  .p-head .meta-row b { display: block; font-family: var(--serif); font-weight: 400; font-size: 17px; text-transform: none; letter-spacing: 0; margin-top: 4px; }
+  .p-head .meta-row > :last-child { text-align: left; }
+  @media (max-width: 640px) { .p-head__top { grid-template-columns: 1fr; } .p-head .name { text-align: left; } }
+
+  .cover { margin-top: 40px; position: relative; }
+  .cover .ph { aspect-ratio: 16 / 7; }
+  .cover .ph:hover { filter: grayscale(0); }
+  .cover figcaption { display: flex; justify-content: space-between; padding-top: 8px; }
+
+  /* ───── the sketchbook spread ───── */
+  .spread-head { display: flex; justify-content: space-between; align-items: end; margin: clamp(90px, 10vw, 140px) 0 18px; gap: 20px; }
+  .spread-head h2 { font-size: clamp(44px, 6vw, 88px); }
+  .book {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--sheet);
+    background-image: var(--grain);
+    box-shadow: 0 30px 50px -30px rgba(0,0,0,.45), 0 0 0 1px rgba(20,20,20,.1);
+    position: relative;
+  }
+  .book::before { /* gutter */
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 70px; transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,.09) 45%, rgba(0,0,0,.14) 50%, rgba(0,0,0,.09) 55%, transparent);
+    pointer-events: none;
+  }
+  .page { position: relative; padding: clamp(26px, 4vw, 56px); min-height: 640px; }
+  .page__no { position: absolute; bottom: 18px; }
+  .page:first-child .page__no { left: clamp(26px, 4vw, 56px); }
+  .page:last-child .page__no { right: clamp(26px, 4vw, 56px); }
+
+  .block { margin-bottom: 34px; max-width: 46ch; }
+  .block .k { display: flex; gap: 10px; align-items: baseline; margin-bottom: 10px; }
+  .block .k b { font-family: var(--serif); font-weight: 400; font-size: 30px; font-style: italic; line-height: 1; }
+  .block p { font-family: var(--serif); font-size: 18px; line-height: 1.55; }
+
+  .collage { position: relative; height: 260px; margin-top: 10px; }
+  .exhibit { position: absolute; background: #fff; padding: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+  .exhibit .ph { width: 100%; height: 100%; }
+  .exhibit:nth-child(1) { left: 0; top: 10px; width: 58%; height: 190px; transform: rotate(-2.5deg); }
+  .exhibit:nth-child(2) { right: 4%; top: 60px; width: 42%; height: 170px; transform: rotate(3deg); }
+  .collage .hand { position: absolute; left: 34%; bottom: -26px; font-size: 24px; color: var(--oxblood); transform: rotate(-4deg); white-space: nowrap; }
+
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 0 16px; margin: 6px 0 34px; }
+  .metrics div + div { border-left: 1px solid rgba(20,20,20,.25); padding-left: 14px; }
+  .metrics b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -.03em; margin-bottom: 8px; }
+  .margin-note { position: absolute; right: clamp(14px, 3vw, 40px); bottom: 54px; width: 170px; font-size: 23px; line-height: 1.1; color: var(--oxblood); transform: rotate(4deg); }
+  .margin-note svg { display: block; margin-top: 6px; }
+
+  @media (max-width: 860px) {
+    .book { grid-template-columns: 1fr; }
+    .book::before { display: none; }
+    .page { min-height: 0; padding-bottom: 60px; }
+    .page + .page { border-top: 1px dashed rgba(20,20,20,.25); }
+    .margin-note { position: static; width: auto; margin-top: 10px; }
+  }
+
+  /* exhibits strip */
+  .strip { display: flex; align-items: center; margin-top: 70px; }
+  .strip .polaroid { flex: 1; }
+  .strip .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+  .strip .polaroid:nth-child(3) { transform: rotate(2deg) translateY(10px); }
+  .strip .ph { aspect-ratio: 4 / 3; }
+  .rings { width: 20px; display: grid; gap: 30px; z-index: 2; margin: 0 -8px; }
+  .rings i { display: block; height: 13px; border: 2px solid #6d6b66; border-radius: 9px; background: linear-gradient(180deg, rgba(255,255,255,.5), transparent); }
+  @media (max-width: 640px) { .strip { flex-direction: column; gap: 18px; } .rings { display: none; } }
+
+  /* prev / next folders */
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 110px; }
+  .pager a {
+    display: block; text-decoration: none; position: relative;
+    background-color: var(--c); background-image: var(--grain); color: var(--fg);
+    padding: 18px 22px 22px; border-radius: 0 6px 4px 4px; margin-top: 28px;
+    transition: transform .45s var(--ease);
+  }
+  .pager a::before {
+    content: attr(data-tab); position: absolute; left: 0; top: -27px; height: 28px; padding: 7px 16px;
+    background-color: var(--c); background-image: var(--grain); border-radius: 8px 8px 0 0;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .pager a:hover { transform: translateY(-10px); }
+  .pager .t { font-family: var(--serif); font-size: clamp(30px, 4vw, 54px); line-height: 1; margin-top: 22px; letter-spacing: -.02em; }
+  .pager .t i { font-style: italic; }
+  .pager a:last-child { text-align: right; }
+  .pager a:last-child::before { left: auto; right: 0; }
+  .back { text-align: center; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__name" href="index.html" aria-label="Tina Jia, home">Tin<i>a</i> J<i>i</i>a</a>
+  <ul class="nav__tabs micro">
+    <li><a href="index.html"><span class="n">01 </span>About</a></li>
+    <li><a href="catalogue.html" aria-current="page"><span class="n">02 </span>Catalogue</a></li>
+    <li><a href="index.html#contact"><span class="n">03 </span>Contact</a></li>
+  </ul>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<footer class="footer">
+  <div class="meta-row micro">
+    <div>File_02 //<br>Catalogue</div>
+    <div>Back to<br><a href="catalogue.html">the pile →</a></div>
+    <div>Say hello<br><a href="index.html#contact">Contact →</a></div>
+    <div>Tina Jia<br>© 2026</div>
+  </div>
+</footer>
+
+<script src="assets/js/looks.js"></script>
+<script>
+  const q = new URLSearchParams(location.search).get("look");
+  let idx = LOOKS.findIndex(L => L.id === q);
+  if (idx < 0) idx = 0;
+  const L = LOOKS[idx];
+  const prev = LOOKS[(idx - 1 + LOOKS.length) % LOOKS.length];
+  const next = LOOKS[(idx + 1) % LOOKS.length];
+  const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+  const img = (src, label) => src ? `<img src="${src}" alt="">` : `<span class="micro">${label}</span>`;
+
+  document.title = `${strip(L.name)} — Tina Jia`;
+  document.body.style.setProperty("--c", L.c);
+  document.body.style.setProperty("--fg", L.fg);
+  document.body.style.setProperty("--img", L.img);
+
+  // pencil arrow (hand-drawn feel)
+  const arrow = `<svg class="draw" width="120" height="46" viewBox="0 0 120 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 30 C 30 8, 70 6, 108 22"/><path d="M96 12 L 109 22 L 95 30"/></svg>`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="crumbs micro">
+      <a href="catalogue.html">← File_02 // Catalogue</a>
+      <span>Look ${L.id} of ${String(LOOKS.length).padStart(2, "0")}</span>
+    </div>
+
+    <header class="p-head">
+      <span class="p-head__tab micro">${L.code}</span>
+      <div class="p-head__band">
+        <div class="p-head__top">
+          <h1 class="display">${L.big}</h1>
+          <div>
+            <div class="name">${L.name}</div>
+            <div class="micro" style="text-align:right;opacity:.8">Look ${L.id} / ${L.year}</div>
+          </div>
+        </div>
+        <div class="meta-row micro">
+          <div>Role<b>${L.role}</b></div>
+          <div>Team<b>${L.team}</b></div>
+          <div>Timeline<b>${L.timeline}</b></div>
+          <div>Tools<b>${L.tools}</b></div>
+        </div>
+      </div>
+    </header>
+
+    <figure class="cover reveal">
+      <span class="tape" style="top:-9px;left:10%;transform:rotate(-5deg);z-index:2"></span>
+      <span class="tape" style="top:-9px;right:12%;transform:rotate(4deg);z-index:2"></span>
+      <div class="ph">${img(L.cover, "[ cover image — assets/img/look-" + L.id + ".jpg ]")}</div>
+      <figcaption class="micro"><span>Fig. ${L.id}.0 — ${strip(L.name)}</span><span>${L.desc}</span></figcaption>
+    </figure>
+
+    <div class="spread-head">
+      <div>
+        <div class="micro">The case //</div>
+        <h2 class="display">In <i>brief</i></h2>
+      </div>
+      <span class="micro muted">Situation → Complication → Resolution → Impact</span>
+    </div>
+
+    <article class="book reveal">
+      <section class="page">
+        <div class="block"><div class="k"><span class="micro">S //</span><b>Situation</b></div><p>${L.situation}</p></div>
+        <div class="block"><div class="k"><span class="micro">C //</span><b>Complication</b></div><p>${L.complication}</p></div>
+        <div class="collage">
+          <figure class="exhibit"><span class="tape" style="top:-10px;left:30%;transform:rotate(-3deg)"></span><div class="ph">${img("", "[ exhibit — chart or slide ]")}</div></figure>
+          <figure class="exhibit"><span class="tape" style="top:-10px;right:20%;transform:rotate(5deg)"></span><div class="ph" style="--img:linear-gradient(140deg,#9d9a92,#e0ddd5)">${img("", "[ exhibit ]")}</div></figure>
+          <span class="hand">${L.margin[0]}</span>
+        </div>
+        <span class="page__no micro muted">p. ${L.id}a</span>
+      </section>
+
+      <section class="page">
+        <div class="block"><div class="k"><span class="micro">R //</span><b>Resolution</b></div><p>${L.resolution}</p></div>
+        <div class="metrics">
+          ${L.metrics.map(m => `<div><b>${m.v}</b><span class="micro">${m.l}</span></div>`).join("")}
+        </div>
+        <div class="block"><div class="k"><span class="micro">I //</span><b>Impact</b></div><p>${L.impact}</p></div>
+        <span class="margin-note hand">${L.margin[1]}${arrow}</span>
+        <span class="page__no micro muted">p. ${L.id}b</span>
+      </section>
+    </article>
+
+    <div class="strip reveal" aria-label="More exhibits">
+      <figure class="polaroid"><div class="ph">${img("", "[ slide 01 ]")}</div><figcaption class="micro muted">Exhibit 1</figcaption></figure>
+      <div class="rings" aria-hidden="true"><i></i><i></i></div>
+      <figure class="polaroid"><div class="ph">${img("", "[ slide 02 ]")}</div><figcaption class="micro muted">Exhibit 2</figcaption></figure>
+      <div class="rings" aria-hidden="true"><i></i><i></i></div>
+      <figure class="polaroid"><div class="ph">${img("", "[ slide 03 ]")}</div><figcaption class="micro muted">Exhibit 3</figcaption></figure>
+    </div>
+
+    <nav class="pager" aria-label="More work">
+      <a href="project.html?look=${prev.id}" data-tab="← Look ${prev.id}" style="--c:${prev.c};--fg:${prev.fg}">
+        <span class="micro">Previous file</span><div class="t">${prev.name}</div>
+      </a>
+      <a href="project.html?look=${next.id}" data-tab="Look ${next.id} →" style="--c:${next.c};--fg:${next.fg}">
+        <span class="micro">Next file</span><div class="t">${next.name}</div>
+      </a>
+    </nav>
+    <p class="back"><a class="link-arrow micro" href="catalogue.html">Back to the pile <span>↺</span></a></p>
+  `;
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
