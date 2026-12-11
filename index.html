@@ -13,80 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-  /* ───── HERO (ref: "beyond" grid) ───── */
-  .hero { padding-top: 26px; }
-  .hero__frame {
-    position: relative;
-    height: clamp(520px, 60vw, 860px);
-    overflow: hidden;
-    background: #cfccc5;
-  }
-  .hero__photo { position: absolute; inset: 0; --img: linear-gradient(172deg, #e2e0da 0%, #b8b5ad 55%, #85827a 100%); }
-  .hero__photo span { position: absolute; right: 16px; bottom: 12px; color: rgba(20,20,20,.45); }
-  .hero__grid {
-    position: absolute; inset: 0;
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    pointer-events: none;
-  }
-  .hero__grid i { border-right: 1px solid rgba(20,20,20,.28); border-bottom: 1px solid rgba(20,20,20,.28); }
-  .hero__cell { position: absolute; padding: 14px; }
-  .hero__name {
-    left: 0; top: 0; width: 25%;
-    font-family: var(--serif); font-size: clamp(20px, 2vw, 30px); line-height: 1;
-  }
-  .hero__name i { font-style: italic; }
-  .hero__labels { top: 0; left: 25%; right: 12.5%; display: grid; grid-template-columns: repeat(5, 1fr); padding: 0; }
-  .hero__labels span { padding: 18px 14px; text-align: center; }
-
-  .hero__letters span {
-    position: absolute;
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: clamp(90px, 13.6vw, 210px);
-    line-height: .74;
-    letter-spacing: -.04em;
-    color: var(--ink);
-    opacity: 0;
-    transform: translateY(26px);
-    animation: drop .9s var(--ease) forwards;
-  }
-  .hero__letters span:nth-child(1) { left: 25.6%; top: 25%;   animation-delay: .10s; }
-  .hero__letters span:nth-child(2) { left: 37.9%; top: 31%;   animation-delay: .18s; }
-  .hero__letters span:nth-child(3) { left: 43.3%; top: 50.4%; animation-delay: .26s; }
-  .hero__letters span:nth-child(4) { left: 52.4%; top: 44%;   animation-delay: .34s; }
-  .hero__letters span:nth-child(5) { left: 62.8%; top: 75.6%; animation-delay: .42s; font-family: var(--serif); font-style: italic; font-weight: 400; }
-  .hero__letters span:nth-child(6) { left: 68.4%; top: 69%;   animation-delay: .50s; font-family: var(--serif); font-style: italic; font-weight: 400; }
-  .hero__letters span:nth-child(7) { left: 73.2%; top: 75.6%; animation-delay: .58s; }
-  @keyframes drop { to { opacity: 1; transform: none; } }
-
-  .hero__byline { left: 75%; top: 50%; width: 25%; font-size: 12px; line-height: 1.4; }
-  .hero__count { left: 0; bottom: 0; width: 12.5%; }
-  .hero__count b { display: block; font-family: var(--sans); font-weight: 500; font-size: 30px; line-height: 1; margin-top: 4px; }
-  .hero__find { right: 0; top: 75%; width: 12.5%; display: grid; gap: 2px; }
-  .hero__find a { text-decoration: none; }
-  .hero__find a:hover { color: var(--oxblood); }
-  .hero__sub { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--ink); }
-
-  @media (max-width: 760px) {
-    .hero__frame { height: 560px; }
-    .hero__grid { grid-template-columns: repeat(4, 1fr); }
-    .hero__grid i:nth-child(n+17) { display: none; }
-    .hero__labels, .hero__find { display: none; }
-    .hero__name { width: 50%; }
-    .hero__letters span { font-size: 92px; }
-    .hero__letters span:nth-child(1) { left: 6%;  top: 25%; }
-    .hero__letters span:nth-child(2) { left: 26%; top: 30%; }
-    .hero__letters span:nth-child(3) { left: 36%; top: 43%; }
-    .hero__letters span:nth-child(4) { left: 62%; top: 40%; }
-    .hero__letters span:nth-child(5) { left: 30%; top: 66%; }
-    .hero__letters span:nth-child(6) { left: 43%; top: 62%; }
-    .hero__letters span:nth-child(7) { left: 54%; top: 66%; }
-    .hero__byline { left: 50%; top: 4%; width: 50%; }
-    .hero__count { width: 25%; }
-  }
-
   /* ───── STATEMENT ───── */
   .statement {
     display: grid; grid-template-columns: 1fr 3fr; gap: 24px;
@@ -231,7 +157,10 @@
   }
 
   /* ───── FLIP BOARD (split-flap) ───── */
-  .flip { padding-top: clamp(70px, 9vw, 130px); }
+  .flip { padding-top: 26px; }
+  .flip__meta { margin-bottom: clamp(40px, 6vw, 80px); }
+  .flip__meta a { text-decoration: none; }
+  .flip__meta a:hover { color: var(--oxblood); }
   .flip__head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px; }
   .flip__head .dots { display: inline-flex; gap: 6px; margin-left: 10px; vertical-align: middle; }
   .flip__head .dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink); }
@@ -296,55 +225,24 @@
 </nav>
 
 <main>
-  <!-- HERO -->
-  <section class="hero wrap" aria-label="Introduction">
-    <div class="hero__frame">
-      <!-- To use your photo: replace the div below with
-           <img class="hero__photo" src="assets/img/portrait.jpg" alt="Tina Jia" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"> -->
-      <div class="hero__photo ph"><span class="micro">[ portrait — assets/img/portrait.jpg ]</span></div>
-
-      <div class="hero__grid" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-
-      <div class="hero__cell hero__name">Tin<i>a</i> J<i>i</i>a<br><span class="micro">File_01 // About</span></div>
-      <div class="hero__cell hero__labels micro" aria-hidden="true">
-        <span>Strategy</span><span>Fashion</span><span>Beauty</span><span>Editorial</span><span>Ventures</span>
-      </div>
-
-      <h1 class="hero__letters" aria-label="Tina Jia">
-        <span aria-hidden="true">t</span><span aria-hidden="true">i</span><span aria-hidden="true">n</span><span aria-hidden="true">a</span><span aria-hidden="true">j</span><span aria-hidden="true">i</span><span aria-hidden="true">a</span>
-      </h1>
-
-      <p class="hero__cell hero__byline">Business student working toward strategy consulting, with a sketchbook full of fashion &amp; beauty.</p>
-      <div class="hero__cell hero__count micro">Looks<b><span id="look-count">06</span></b></div>
-      <div class="hero__cell hero__find micro">
-        <span class="muted">Find me</span>
-        <a href="#contact">Email</a>
-        <a href="[LINKEDIN URL]">LinkedIn</a>
-        <a href="assets/resume.pdf">Résumé</a>
-      </div>
+  <!-- FILE_01 // ABOUT: flip board -->
+  <section class="flip wrap" aria-labelledby="about-h">
+    <h1 id="about-h" class="sr-only">Tina Jia</h1>
+    <div class="meta-row micro flip__meta">
+      <div>File_01 //<br>About</div>
+      <div>Tina Jia<br>[School] — [Class of 20XX]</div>
+      <div>Looks<br><span id="look-count">06</span> in the catalogue</div>
+      <div>Find me<br><a href="#contact">Email</a> · <a href="[LINKEDIN URL]">LinkedIn</a> · <a href="assets/resume.pdf">Résumé</a></div>
     </div>
-    <div class="hero__sub micro">
-      <span>[School] — [Class of 20XX]</span>
-      <span>Scroll to read ↓</span>
-    </div>
-  </section>
-
-  <!-- FLIP BOARD -->
-  <section class="flip wrap" aria-labelledby="flip-label">
     <div class="flip__head micro">
-      <span id="flip-label">Now showing // Arrivals</span>
+      <span>Now showing // Arrivals</span>
       <span><span id="flip-count">01 / 03</span><span class="dots" aria-hidden="true" id="flip-dots"></span></span>
     </div>
     <div class="board" id="board" aria-hidden="true"></div>
     <p class="sr-only" id="flip-live" aria-live="polite"></p>
     <div class="flip__foot micro muted">
       <span>Gate 01 — The Sketchbook</span>
-      <span>Updates every few seconds</span>
+      <span>Scroll to read ↓</span>
     </div>
   </section>
 
@@ -377,14 +275,14 @@
       <div class="micro">Fig. 02 // About me</div>
       <h2 class="display">Hello, I'm <i>Tina.</i></h2>
       <p>[Two or three sentences on who you are. Studying <i>business</i> at [School], drawn to the problems where numbers and taste have to agree.]</p>
-      <p>[What pulls you toward strategy consulting, and why fashion and beauty keep showing up in your work: the founding of <i>R'ATELIER</i>, case competitions, the brands you can't stop analysing.]</p>
+      <p>[What you're exploring right now, and why fashion and beauty keep showing up in your work: the founding of <i>R'ATELIER</i>, case competitions, the brands you can't stop analysing.]</p>
       <p>[One sentence on what you're looking for next.]</p>
 
       <dl class="facts micro">
         <div><dt class="muted">Studying</dt><dd>[Major] at [School]</dd></div>
         <div><dt class="muted">Based in</dt><dd>[City]</dd></div>
         <div><dt class="muted">Interests</dt><dd>Strategy · Fashion · Beauty · Ethics</dd></div>
-        <div><dt class="muted">Looking for</dt><dd>[Summer 20XX strategy consulting internships]</dd></div>
+        <div><dt class="muted">Looking for</dt><dd>[Summer 20XX internships]</dd></div>
       </dl>
     </div>
   </section>
@@ -484,7 +382,7 @@
   (() => {
     const PHRASES = [
       "Tina Jia",
-      "Business student in strategy consulting with a passion for fashion and beauty",
+      "Business student with a passion for fashion and beauty",
       "Nerd of all trades",
     ];
     const HOLD = 4200;   // ms each phrase stays up
@@ -516,7 +414,7 @@
 
     function layout() {
       const w = board.parentElement.clientWidth;
-      const tile = w < 520 ? 34 : w < 900 ? 40 : 48;
+      const tile = w < 520 ? 34 : w < 900 ? 42 : 56;
       board.style.setProperty("--tile", tile + "px");
       const pad = w < 520 ? 24 : 44;
       const newCols = Math.max(10, Math.min(24, Math.floor((w - pad) / (tile * .72 + 4))));
@@ -555,6 +453,7 @@
 
     function set(t, ch) {
       t._ch = ch;
+      t.classList.remove("go");
       t.querySelectorAll("b").forEach(b => b.textContent = ch);
     }
 
@@ -566,13 +465,13 @@
       t.style.setProperty("--d", STEP / 2 + "ms");
       t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
       t._ch = next;
-      setTimeout(() => { l.textContent = next; }, STEP);
+      setTimeout(() => { if (t._ch === next) l.textContent = next; }, STEP);
     }
 
     function flipTo(t, target, myGen, delay) {
       if (t._ch === target) return;
       setTimeout(function step() {
-        if (myGen !== gen) return;
+        if (myGen !== gen || !t.isConnected) return;
         const i = CHARS.indexOf(t._ch);
         flap(t, CHARS[(i + 1) % CHARS.length]);
         if (t._ch !== target) setTimeout(step, STEP);
