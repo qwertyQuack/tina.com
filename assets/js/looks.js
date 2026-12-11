@@ -53,7 +53,7 @@ window.LOOKS = [
     id: "02",
     code: "CODE_002 // EDITORIAL",
     name: "R'<i>ATELIER</i>",
-    big: "R'<i>At</i>elier",
+    big: "R'<i>AT</i>ELIER",
     year: "2022—",
     desc: "An exploration of the systems, stories, and ethics behind what we wear.",
     stamp: "Editorial",

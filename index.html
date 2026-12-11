@@ -16,7 +16,7 @@
   /* ───── STATEMENT ───── */
   .statement {
     display: grid; grid-template-columns: 1fr 6fr; gap: 24px;
-    padding-top: clamp(80px, 11vw, 160px);
+    padding-top: clamp(56px, 7.5vw, 110px);
   }
   .statement p {
     font-family: var(--serif);
@@ -296,6 +296,8 @@
     display: flex; flex-direction: column;
   }
   .flip__meta { margin-bottom: 0; }
+  .flip__meta { grid-template-columns: 1fr 1.6fr 1.3fr 1fr 1fr; }
+  @media (max-width: 640px) { .flip__meta { grid-template-columns: 1fr 1fr; } .flip__meta > :last-child { grid-column: 1 / -1; } }
   .flip__stage {
     flex: 1;
     display: flex; flex-direction: column; justify-content: center;
@@ -430,7 +432,7 @@
     <div class="bio__text">
       <div class="micro">Fig. 02 // About me</div>
       <h2 class="display">Hello, I'm <i>Tina.</i></h2>
-      <p>I'm a second-year business student at Western University with Ivey AEO status, a self-proclaimed nerd of all trades, and someone who has always been curious about the <i>why</i> behind things.</p>
+      <p>I'm a second-year business student at Western University with Ivey AEO status, a self-proclaimed “nerd of all trades,” and someone who has always been curious about the <i>why</i> behind things.</p>
       <p>My interests rarely exist in isolation. I've explored strategy through consulting and case competitions, creativity through editorial direction and design, and the intersection of commerce, culture, and ethics through founding <i>R'ATELIER</i>. Fashion and beauty are longstanding interests of mine, but I'm equally drawn to unfamiliar industries, complex problems, and ideas that challenge how I think.</p>
       <p>Outside of work, you'll find me sketching, playing volleyball, experimenting in the kitchen, wandering through museums, or searching for Toronto's best baguette.</p>
       <p>I'm still discovering where my curiosity will take me. Consider this sketchbook an evolving collection of what I've built, what I've learned, and what I find fascinating along the way.</p>
