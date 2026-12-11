@@ -27,12 +27,12 @@ window.LOOKS = [
     team: "[4 people]",
     timeline: "[48 hours]",
     tools: "[Excel · PowerPoint · Survey design]",
-    situation: "[One or two sentences on the client and the context. Who were they, what was going on in their market?]",
-    complication: "[What made it hard. The tension, the constraint, the thing that changed. This is where the reader should lean in.]",
-    resolution: "[Your recommendation and the logic behind it, in plain language. Lead with the answer, then the 2–3 supporting pillars.]",
-    impact: "[What happened: placement, judges' feedback, what you'd do differently.]",
-    metrics: [{ v: "[1st]", l: "[Placement]" }, { v: "[$40M]", l: "[Revenue opportunity sized]" }, { v: "[3]", l: "[Strategic pillars]" }],
-    margin: ["← [the slide judges asked about]", "[the number that mattered] ↑"],
+    situation: "I'm a business student who can't pick just one industry, so I found the format that lets me try them all. Case competitions hand you a real company, a real problem and a deadline, and ask what you'd do.",
+    complication: "In a few days I go from knowing nothing about apprenticeships, rehab hospitals or low-alcohol beer to defending a recommendation in front of judges. It's equal parts research sprint, team sport and very late nights.",
+    resolution: "I love them for three reasons: I get to explore industries I'd never otherwise touch, I meet really cool people (teammates, judges and the other teams), and I have a completely legitimate excuse to order food on UberEats.",
+    impact: "Ten decks later, I've worked on fashion retail, insurance, healthcare, construction, venture capital and more. Every deck is below, each with the problem, what we recommended and what I learned.",
+    metrics: [{ v: "10", l: "Decks and counting" }, { v: "9", l: "Industries explored" }, { v: "∞", l: "UberEats orders" }],
+    margin: ["← every deck starts as a blank slide", "the most important number ↑"],
 
     decks: true // the shelf reads assets/js/decks.js
   },
