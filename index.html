@@ -157,8 +157,19 @@
   }
 
   /* ───── FLIP BOARD (split-flap) ───── */
-  .flip { padding-top: 26px; }
-  .flip__meta { margin-bottom: clamp(40px, 6vw, 80px); }
+  /* first screen: labels tucked under the nav, board centred in the space left */
+  .flip {
+    padding-top: 12px;
+    min-height: calc(100vh - 56px);
+    min-height: calc(100svh - 56px);
+    display: flex; flex-direction: column;
+  }
+  .flip__meta { margin-bottom: 0; }
+  .flip__stage {
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(18px, 4vh, 44px) 0 clamp(26px, 6vh, 64px);
+  }
   .flip__meta a { text-decoration: none; }
   .flip__meta a:hover { color: var(--oxblood); }
   .flip__head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px; }
@@ -166,23 +177,25 @@
   .flip__head .dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink); }
   .flip__head .dots i.on { background: var(--ink); }
   .board {
-    --tile: 44px;
+    --tile: 44px; --tw: 32px; --g: 4px;
+    /* full-bleed: cancel the page gutter so the board runs edge to edge */
+    margin-left: calc(var(--gutter) * -1);
+    margin-right: calc(var(--gutter) * -1);
     background: #121211;
     background-image: var(--grain);
-    padding: clamp(12px, 2vw, 22px);
-    border-radius: 6px;
-    box-shadow: 0 30px 50px -34px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.04);
+    padding: var(--pad, 16px);
+    box-shadow: 0 30px 50px -34px rgba(0,0,0,.6);
     display: grid;
-    gap: 5px;
+    gap: calc(var(--g) * 1.4);
     justify-content: center;
   }
-  .board__row { display: flex; gap: 4px; }
+  .board__row { display: flex; gap: var(--g); }
   .t {
     position: relative;
-    width: calc(var(--tile) * .72); height: var(--tile);
-    perspective: 220px;
+    width: var(--tw); height: var(--tile);
+    perspective: calc(var(--tile) * 5);
     font-family: var(--sans); font-weight: 600;
-    font-size: calc(var(--tile) * .58);
+    font-size: calc(var(--tile) * .6);
     color: var(--paper);
     text-transform: uppercase;
   }
@@ -196,8 +209,8 @@
     position: absolute; left: 0; right: 0; height: var(--tile);
     display: grid; place-items: center; font-weight: inherit;
   }
-  .t .u, .t .fu { top: 0; border-radius: 3px 3px 0 0; transform-origin: 50% 100%; background: linear-gradient(#2a2a27, #20201e); }
-  .t .l, .t .fl { bottom: 0; border-radius: 0 0 3px 3px; transform-origin: 50% 0%; }
+  .t .u, .t .fu { top: 0; border-radius: 4px 4px 0 0; transform-origin: 50% 100%; background: linear-gradient(#2a2a27, #20201e); }
+  .t .l, .t .fl { bottom: 0; border-radius: 0 0 4px 4px; transform-origin: 50% 0%; }
   .t .l b, .t .fl b { top: calc(var(--tile) * -.5); }
   .t .fu { z-index: 2; }
   .t .fl { z-index: 2; transform: rotateX(90deg); }
@@ -234,6 +247,7 @@
       <div>Looks<br><span id="look-count">06</span> in the catalogue</div>
       <div>Find me<br><a href="#contact">Email</a> · <a href="[LINKEDIN URL]">LinkedIn</a> · <a href="assets/resume.pdf">Résumé</a></div>
     </div>
+    <div class="flip__stage">
     <div class="flip__head micro">
       <span>Now showing // Arrivals</span>
       <span><span id="flip-count">01 / 03</span><span class="dots" aria-hidden="true" id="flip-dots"></span></span>
@@ -243,6 +257,7 @@
     <div class="flip__foot micro muted">
       <span>Gate 01 — The Sketchbook</span>
       <span>Scroll to read ↓</span>
+    </div>
     </div>
   </section>
 
@@ -382,7 +397,7 @@
   (() => {
     const PHRASES = [
       "Tina Jia",
-      "Business student with a passion for fashion and beauty",
+      "Business student chasing her curiosity",
       "Nerd of all trades",
     ];
     const HOLD = 4200;   // ms each phrase stays up
@@ -413,11 +428,16 @@
     }
 
     function layout() {
-      const w = board.parentElement.clientWidth;
-      const tile = w < 520 ? 34 : w < 900 ? 42 : 56;
-      board.style.setProperty("--tile", tile + "px");
-      const pad = w < 520 ? 24 : 44;
-      const newCols = Math.max(10, Math.min(24, Math.floor((w - pad) / (tile * .72 + 4))));
+      // the board spans the full window width; tiles grow to fill it
+      const w = document.documentElement.clientWidth;
+      const newCols = w < 520 ? 10 : w < 900 ? 13 : 16;
+      const pad = Math.round(Math.max(10, w * .018));
+      const g = Math.round(Math.max(3, w * .004));
+      const tw = Math.floor((w - pad * 2 - g * (newCols - 1)) / newCols);
+      board.style.setProperty("--pad", pad + "px");
+      board.style.setProperty("--g", g + "px");
+      board.style.setProperty("--tw", tw + "px");
+      board.style.setProperty("--tile", Math.round(tw / .72) + "px");
       const newRows = Math.max(...PHRASES.map(p => wrap(p, newCols).length));
       if (newCols === cols && newRows === rows) return;
       cols = newCols; rows = newRows;
