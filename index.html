@@ -57,6 +57,13 @@
   .def__card .hand { display: block; margin-top: 12px; font-size: 21px; line-height: 1.1; color: var(--oxblood); }
   .def--right .def__card { left: auto; right: 0; }
   .def--right .def__card::before { left: auto; right: 34px; }
+  /* phones: the card opens full width under the thesis, so it never runs off screen */
+  @media (max-width: 760px) {
+    .statement p { position: relative; }
+    .def { position: static; }
+    .def__card, .def--right .def__card { left: 0; right: 0; width: auto; top: calc(100% + 14px); }
+    .def__card::before, .def--right .def__card::before { display: none; }
+  }
   @media (max-width: 760px) { .statement { grid-template-columns: 1fr; } }
 
   /* ───── BIO (ref: binder-ringed polaroids) ───── */
