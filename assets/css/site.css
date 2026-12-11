@@ -27,6 +27,12 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+
+/* cursor: the tip of a black fountain pen (writing point = bottom-left tip) */
+html, body, a, button, label, summary, [role="button"], [tabindex] {
+  cursor: url("../img/cursor-nib.svg") 7 33, auto;
+}
+input, textarea, [contenteditable] { cursor: text; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 

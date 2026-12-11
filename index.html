@@ -103,7 +103,7 @@
     transform: translate(-50%, -50%) rotate(var(--r));
     z-index: 2;
     isolation: isolate;
-    cursor: default;
+
     opacity: 0;
     transition: transform .45s var(--ease), opacity .6s var(--ease);
     transition-delay: 0s, var(--delay, 0s);
@@ -149,7 +149,7 @@
   }
 
   /* photo prints: scattered between the word cards, cropped in close */
-  .swatch.print { padding: 7px 7px 16px; cursor: default; }
+  .swatch.print { padding: 7px 7px 16px; }
   .print::before { background: #FBFAF7; }
   .photo { position: relative; aspect-ratio: var(--ar, 1); overflow: hidden; background: #ddd; margin: 0; }
   .photo img {
