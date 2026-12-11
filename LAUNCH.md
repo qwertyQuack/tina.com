@@ -1,29 +1,33 @@
-# Launching www.tinalyjia.com
+# www.tinalyjia.com — how this site is hosted
 
-The site is plain HTML/CSS/JS with no build step: this folder *is* the website.
-`tinalyjia.com` was unregistered as of 2026-12-10.
+Plain HTML/CSS/JS, no build step. Hosted free on **GitHub Pages** from the `main` branch
+of github.com/qwertyQuack/tina.com. Every push to `main` goes live in about a minute.
 
-## 1. Buy the domain (~$10–15/yr)
-Any registrar works: Cloudflare Registrar, Porkbun, Namecheap, or Netlify itself (step 2).
-Buy `tinalyjia.com` (the `www.` version comes with it).
+## Updating the site
+1. GitHub Desktop → **Fetch origin** / **Pull** (always first)
+2. Edit files
+3. GitHub Desktop → write a note → **Commit to main** → **Push origin**
+   (or edit straight on github.com with the ✏️ pencil → Commit changes)
 
-## 2. Host it free on Netlify (easiest)
-1. Go to https://app.netlify.com/drop and sign up / log in.
-2. Drag this whole `tina.com` folder onto the page. You get a live URL like `something.netlify.app`.
-3. Site configuration → Domain management → Add a domain → `www.tinalyjia.com`.
-   - If you bought the domain elsewhere, Netlify shows the DNS records to add at your registrar:
-     a CNAME for `www` pointing to your `something.netlify.app` address, and an A/ALIAS record for the bare domain.
-   - Netlify turns on HTTPS automatically once DNS is live (minutes to a few hours).
-4. To update the site later: Deploys → drag the folder in again.
+Where things live:
+- `assets/js/looks.js`: every project (catalogue folders + project pages)
+- `index.html`: About page; the flip board's words are in `PHRASES` near the bottom
+- `assets/img/`: photos · `assets/resume.pdf`: résumé download
 
-## Alternative: GitHub Pages
-Push this folder to a GitHub repo, Settings → Pages → deploy from `main`.
-The `CNAME` file in this folder already tells Pages to use `www.tinalyjia.com`.
-At your registrar: CNAME `www` → `<your-username>.github.io`, and A records for the bare domain
-to 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153.
+## One-time setup (GitHub Pages + domain)
+1. GitHub repo → Settings → General → Danger Zone → **Change visibility → Public**
+   (free accounts can only publish Pages from public repos)
+2. Settings → **Pages** → Source: *Deploy from a branch* → `main` / `(root)` → Save.
+   Custom domain should read `www.tinalyjia.com` (from the `CNAME` file).
+3. Netlify (domain was bought there, so DNS lives there):
+   a. Project *tinalyjia* → Manage → Name and address → **remove** `tinalyjia.com` and `www.tinalyjia.com`
+   b. Team → **Domains** → tinalyjia.com → DNS records. Delete the old NETLIFY records, then add:
+      - A     `@`    185.199.108.153
+      - A     `@`    185.199.109.153
+      - A     `@`    185.199.110.153
+      - A     `@`    185.199.111.153
+      - CNAME `www`  qwertyquack.github.io
+   c. Optional: Manage → Build and deploy → Repository → **Unlink**, so pushes stop using Netlify credits.
+4. Back in GitHub → Settings → Pages: wait for the DNS check to pass, then tick **Enforce HTTPS**.
 
-## Before you launch, fill in
-- `assets/js/looks.js`: every `[bracketed]` placeholder (one entry per project)
-- `index.html`: bio, school, city, email, LinkedIn URL, R'ATELIER URL
-- `assets/resume.pdf`: add your résumé (the links point here)
-- `assets/img/`: your photos. In looks.js set `cover: "assets/img/look-01.jpg"`; in index.html follow the comment above the hero.
+The domain renews through Netlify once a year: keep that.

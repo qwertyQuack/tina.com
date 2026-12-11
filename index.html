@@ -229,6 +229,59 @@
     .dividers .label, .dividers .big { writing-mode: horizontal-tb; transform: none; }
     .dividers .big { left: auto; right: 16px; bottom: 12px; font-size: 34px; }
   }
+
+  /* ───── FLIP BOARD (split-flap) ───── */
+  .flip { padding-top: clamp(70px, 9vw, 130px); }
+  .flip__head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px; }
+  .flip__head .dots { display: inline-flex; gap: 6px; margin-left: 10px; vertical-align: middle; }
+  .flip__head .dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink); }
+  .flip__head .dots i.on { background: var(--ink); }
+  .board {
+    --tile: 44px;
+    background: #121211;
+    background-image: var(--grain);
+    padding: clamp(12px, 2vw, 22px);
+    border-radius: 6px;
+    box-shadow: 0 30px 50px -34px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.04);
+    display: grid;
+    gap: 5px;
+    justify-content: center;
+  }
+  .board__row { display: flex; gap: 4px; }
+  .t {
+    position: relative;
+    width: calc(var(--tile) * .72); height: var(--tile);
+    perspective: 220px;
+    font-family: var(--sans); font-weight: 600;
+    font-size: calc(var(--tile) * .58);
+    color: var(--paper);
+    text-transform: uppercase;
+  }
+  .t > span {
+    position: absolute; left: 0; right: 0; height: 50%;
+    overflow: hidden;
+    background: #222220;
+    backface-visibility: hidden;
+  }
+  .t > span b {
+    position: absolute; left: 0; right: 0; height: var(--tile);
+    display: grid; place-items: center; font-weight: inherit;
+  }
+  .t .u, .t .fu { top: 0; border-radius: 3px 3px 0 0; transform-origin: 50% 100%; background: linear-gradient(#2a2a27, #20201e); }
+  .t .l, .t .fl { bottom: 0; border-radius: 0 0 3px 3px; transform-origin: 50% 0%; }
+  .t .l b, .t .fl b { top: calc(var(--tile) * -.5); }
+  .t .fu { z-index: 2; }
+  .t .fl { z-index: 2; transform: rotateX(90deg); }
+  .t::after { /* hinge line */
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+    background: rgba(0,0,0,.75); z-index: 3;
+  }
+  .t.go .fu { animation: flipTop var(--d, 70ms) ease-in forwards; }
+  .t.go .fl { animation: flipBot var(--d, 70ms) ease-out var(--d, 70ms) forwards; }
+  @keyframes flipTop { from { transform: rotateX(0); } to { transform: rotateX(-90deg); } }
+  @keyframes flipBot { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+  .t.hi { color: #E7C987; } /* accent letters */
+  .flip__foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -278,6 +331,20 @@
     <div class="hero__sub micro">
       <span>[School] — [Class of 20XX]</span>
       <span>Scroll to read ↓</span>
+    </div>
+  </section>
+
+  <!-- FLIP BOARD -->
+  <section class="flip wrap" aria-labelledby="flip-label">
+    <div class="flip__head micro">
+      <span id="flip-label">Now showing // Arrivals</span>
+      <span><span id="flip-count">01 / 03</span><span class="dots" aria-hidden="true" id="flip-dots"></span></span>
+    </div>
+    <div class="board" id="board" aria-hidden="true"></div>
+    <p class="sr-only" id="flip-live" aria-live="polite"></p>
+    <div class="flip__foot micro muted">
+      <span>Gate 01 — The Sketchbook</span>
+      <span>Updates every few seconds</span>
     </div>
   </section>
 
@@ -410,6 +477,142 @@
         <span class="peek micro"><strong>${L.name}</strong>${L.desc}</span>
       </a>
     </li>`).join("");
+</script>
+<script>
+  /* ── Split-flap board ──
+     Edit PHRASES to change what the board says. */
+  (() => {
+    const PHRASES = [
+      "Tina Jia",
+      "Business student in strategy consulting with a passion for fashion and beauty",
+      "Nerd of all trades",
+    ];
+    const HOLD = 4200;   // ms each phrase stays up
+    const STEP = 62;     // ms per flap
+    const CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&'.,-!?";
+
+    const board = document.getElementById("board");
+    const live = document.getElementById("flip-live");
+    const count = document.getElementById("flip-count");
+    const dots = document.getElementById("flip-dots");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dots.innerHTML = PHRASES.map(() => "<i></i>").join("");
+
+    let cols, rows, tiles = [], idx = 0, timer = null, visible = true, gen = 0;
+
+    // wrap words into lines of at most `cols` characters
+    function wrap(text, n) {
+      const lines = [];
+      let line = "";
+      text.toUpperCase().split(/\s+/).forEach(w => {
+        while (w.length > n) { if (line) { lines.push(line); line = ""; } lines.push(w.slice(0, n)); w = w.slice(n); }
+        if (!line) line = w;
+        else if ((line + " " + w).length <= n) line += " " + w;
+        else { lines.push(line); line = w; }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function layout() {
+      const w = board.parentElement.clientWidth;
+      const tile = w < 520 ? 34 : w < 900 ? 40 : 48;
+      board.style.setProperty("--tile", tile + "px");
+      const pad = w < 520 ? 24 : 44;
+      const newCols = Math.max(10, Math.min(24, Math.floor((w - pad) / (tile * .72 + 4))));
+      const newRows = Math.max(...PHRASES.map(p => wrap(p, newCols).length));
+      if (newCols === cols && newRows === rows) return;
+      cols = newCols; rows = newRows;
+      board.innerHTML = "";
+      tiles = [];
+      for (let r = 0; r < rows; r++) {
+        const row = document.createElement("div");
+        row.className = "board__row";
+        for (let c = 0; c < cols; c++) {
+          const t = document.createElement("span");
+          t.className = "t";
+          t.innerHTML = "<span class='u'><b></b></span><span class='l'><b></b></span><span class='fu'><b></b></span><span class='fl'><b></b></span>";
+          t._ch = " ";
+          row.appendChild(t);
+          tiles.push(t);
+        }
+        board.appendChild(row);
+      }
+      show(idx, true);
+    }
+
+    // centre each line on the board; centre the block vertically
+    function grid(text) {
+      const lines = wrap(text, cols);
+      const top = Math.floor((rows - lines.length) / 2);
+      const out = Array(rows * cols).fill(" ");
+      lines.forEach((ln, i) => {
+        const left = Math.floor((cols - ln.length) / 2);
+        [...ln].forEach((ch, j) => out[(top + i) * cols + left + j] = CHARS.includes(ch) ? ch : " ");
+      });
+      return out;
+    }
+
+    function set(t, ch) {
+      t._ch = ch;
+      t.querySelectorAll("b").forEach(b => b.textContent = ch);
+    }
+
+    // one flap: old char falls away, next char drops in
+    function flap(t, next) {
+      const [u, l, fu, fl] = t.querySelectorAll("b");
+      fu.textContent = t._ch;  l.textContent = t._ch;
+      u.textContent = next;    fl.textContent = next;
+      t.style.setProperty("--d", STEP / 2 + "ms");
+      t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
+      t._ch = next;
+      setTimeout(() => { l.textContent = next; }, STEP);
+    }
+
+    function flipTo(t, target, myGen, delay) {
+      if (t._ch === target) return;
+      setTimeout(function step() {
+        if (myGen !== gen) return;
+        const i = CHARS.indexOf(t._ch);
+        flap(t, CHARS[(i + 1) % CHARS.length]);
+        if (t._ch !== target) setTimeout(step, STEP);
+      }, delay);
+    }
+
+    function show(i, instant) {
+      idx = i;
+      gen++;
+      const target = grid(PHRASES[i]);
+      tiles.forEach((t, k) => {
+        if (instant || still) set(t, target[k]);
+        else flipTo(t, target[k], gen, (k % cols) * 18 + Math.random() * 90);
+      });
+      count.textContent = `${String(i + 1).padStart(2, "0")} / ${String(PHRASES.length).padStart(2, "0")}`;
+      [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+      live.textContent = PHRASES[i];
+    }
+
+    function loop() {
+      clearTimeout(timer);
+      if (!visible || document.hidden) return;
+      timer = setTimeout(() => { show((idx + 1) % PHRASES.length); loop(); }, HOLD);
+    }
+
+    layout();
+    if (!still) {
+      // start from blank, then flip in the first phrase once it's on screen
+      tiles.forEach(t => set(t, " "));
+      let started = false;
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !started) { started = true; show(0); }
+        loop();
+      }, { threshold: 0.3 }).observe(board);
+      document.addEventListener("visibilitychange", loop);
+    }
+    let rz;
+    addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+  })();
 </script>
 <script src="assets/js/site.js"></script>
 </body>
