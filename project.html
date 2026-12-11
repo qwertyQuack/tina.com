@@ -125,6 +125,12 @@
   .intro__text p + p { margin-top: 16px; }
   .intro__text .link-arrow { display: inline-block; margin-top: 22px; }
 
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 60px); margin-top: clamp(50px, 6vw, 90px); }
+  .team .polaroid:nth-child(1) { transform: rotate(-1.5deg); }
+  .team .polaroid:nth-child(2) { transform: rotate(1.2deg) translateY(18px); }
+  .team .ph { aspect-ratio: 4 / 3; }
+  @media (max-width: 760px) { .team { grid-template-columns: 1fr; } }
+
   /* prev / next folders */
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 110px; }
   .pager a {
@@ -230,6 +236,11 @@
       <div class="intro__text">${L.intro.map(t => `<p>${t}</p>`).join("")}
         ${L.link ? `<a class="link-arrow micro" href="${L.link.href}" target="_blank" rel="noopener">${L.link.label} <span>↗</span></a>` : ""}</div>
     </section>` : ""}
+
+    ${L.photos ? `
+    <div class="team reveal" aria-label="Team photos">
+      ${L.photos.map((t, i) => `<figure class="polaroid"><span class="tape" style="top:-9px;left:${i ? 60 : 30}%;transform:rotate(${i ? 4 : -4}deg)"></span><div class="ph"><img src="${t.src}" alt="${t.cap}" loading="lazy"></div><figcaption class="micro muted">${t.cap}</figcaption></figure>`).join("")}
+    </div>` : ""}
 
     ${L.situation ? `
     <div class="spread-head">

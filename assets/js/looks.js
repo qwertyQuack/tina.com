@@ -47,6 +47,11 @@ window.LOOKS = [
       { src: "assets/img/look-01-lbo-returns.jpg", cap: "Encompass: returns analysis" },
       { src: "assets/img/look-01-ledcor-summary.jpg", cap: "Ledcor: executive summary" }
     ],
+    // team photos, shown as prints under the introduction
+    photos: [
+      { src: "assets/img/team-catalyze.jpg", cap: "Catalyze 2025: first place with Team 11" },
+      { src: "assets/img/team-unicef-madegood.jpg", cap: "UNICEF x MadeGood x WEB 2026: first place" }
+    ],
     decks: true // the shelf reads assets/js/decks.js
   },
   {
