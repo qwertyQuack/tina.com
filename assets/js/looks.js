@@ -34,6 +34,14 @@ window.LOOKS = [
     metrics: [{ v: "10", l: "Decks and counting" }, { v: "9", l: "Industries explored" }, { v: "∞", l: "UberEats orders" }],
     margin: ["← every deck starts as a blank slide", "the most important number ↑"],
 
+    // slides shown in "In brief": first two pinned on the left page, the rest in the strip below
+    exhibits: [
+      { src: "assets/img/look-01-uniqlo-patches.jpg", cap: "Uniqlo: UHere Patches" },
+      { src: "assets/img/look-01-definity-journey.jpg", cap: "Definity: the crumbling step" },
+      { src: "assets/img/look-01-definity-summary.jpg", cap: "Definity: executive summary" },
+      { src: "assets/img/look-01-lbo-returns.jpg", cap: "Encompass: returns analysis" },
+      { src: "assets/img/look-01-ledcor-summary.jpg", cap: "Ledcor: executive summary" }
+    ],
     decks: true // the shelf reads assets/js/decks.js
   },
   {

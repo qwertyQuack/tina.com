@@ -70,6 +70,7 @@
   .collage { position: relative; height: 260px; margin-top: 10px; }
   .exhibit { position: absolute; background: #fff; padding: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
   .exhibit .ph { width: 100%; height: 100%; }
+  .exhibit .ph img, .strip .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: none; }
   .exhibit:nth-child(1) { left: 0; top: 10px; width: 58%; height: 190px; transform: rotate(-2.5deg); }
   .exhibit:nth-child(2) { right: 4%; top: 60px; width: 42%; height: 170px; transform: rotate(3deg); }
   .collage .hand { position: absolute; left: 34%; bottom: -26px; font-size: 24px; color: var(--oxblood); transform: rotate(-4deg); white-space: nowrap; }
@@ -93,7 +94,7 @@
   .strip .polaroid { flex: 1; }
   .strip .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
   .strip .polaroid:nth-child(3) { transform: rotate(2deg) translateY(10px); }
-  .strip .ph { aspect-ratio: 4 / 3; }
+  .strip .ph { aspect-ratio: 16 / 9; }
   .rings { width: 20px; display: grid; gap: 30px; z-index: 2; margin: 0 -8px; }
   .rings i { display: block; height: 13px; border: 2px solid #6d6b66; border-radius: 9px; background: linear-gradient(180deg, rgba(255,255,255,.5), transparent); }
   @media (max-width: 640px) { .strip { flex-direction: column; gap: 18px; } .rings { display: none; } }
@@ -105,7 +106,7 @@
   .deck { position: relative; }
   .deck > a { display: block; text-decoration: none; color: inherit; }
   .deck .print { position: relative; background: #fff; padding: 8px 8px 0; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 14px 26px -16px rgba(0,0,0,.5); transform: rotate(var(--r, 0deg)); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
-  .deck .print img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e9e6df; filter: saturate(.85); transition: filter .45s var(--ease); }
+  .deck .print img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e9e6df; transition: filter .45s var(--ease); }
   .deck .print .tape { top: -10px; left: 50%; margin-left: -34px; transform: rotate(var(--tr, -3deg)); z-index: 2; }
   .deck .pages { display: flex; justify-content: space-between; padding: 7px 2px 8px; }
   .deck > a:hover .print, .deck > a:focus-visible .print { transform: translateY(-8px) rotate(0deg); box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 24px 34px -18px rgba(0,0,0,.55); }
@@ -169,6 +170,7 @@
   const prev = LOOKS[(idx - 1 + LOOKS.length) % LOOKS.length];
   const next = LOOKS[(idx + 1) % LOOKS.length];
   const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+  const ex = k => (L.exhibits || [])[k] || {};
   const img = (src, label) => src ? `<img src="${src}" alt="">` : `<span class="micro">${label}</span>`;
 
   document.title = `${strip(L.name)} — Tina Jia`;
@@ -224,8 +226,8 @@
         <div class="block"><div class="k"><span class="micro">S //</span><b>Situation</b></div><p>${L.situation}</p></div>
         <div class="block"><div class="k"><span class="micro">C //</span><b>Complication</b></div><p>${L.complication}</p></div>
         <div class="collage">
-          <figure class="exhibit"><span class="tape" style="top:-10px;left:30%;transform:rotate(-3deg)"></span><div class="ph">${img("", "[ exhibit — chart or slide ]")}</div></figure>
-          <figure class="exhibit"><span class="tape" style="top:-10px;right:20%;transform:rotate(5deg)"></span><div class="ph" style="--img:linear-gradient(140deg,#9d9a92,#e0ddd5)">${img("", "[ exhibit ]")}</div></figure>
+          <figure class="exhibit"><span class="tape" style="top:-10px;left:30%;transform:rotate(-3deg)"></span><div class="ph">${img(ex(0).src, "[ exhibit — chart or slide ]")}</div></figure>
+          <figure class="exhibit"><span class="tape" style="top:-10px;right:20%;transform:rotate(5deg)"></span><div class="ph" style="--img:linear-gradient(140deg,#9d9a92,#e0ddd5)">${img(ex(1).src, "[ exhibit ]")}</div></figure>
           <span class="hand">${L.margin[0]}</span>
         </div>
         <span class="page__no micro muted">p. ${L.id}a</span>
@@ -243,11 +245,11 @@
     </article>
 
     <div class="strip reveal" aria-label="More exhibits">
-      <figure class="polaroid"><div class="ph">${img("", "[ slide 01 ]")}</div><figcaption class="micro muted">Exhibit 1</figcaption></figure>
+      <figure class="polaroid"><div class="ph">${img(ex(2).src, "[ slide 01 ]")}</div><figcaption class="micro muted">${ex(2).cap || "Exhibit 1"}</figcaption></figure>
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
-      <figure class="polaroid"><div class="ph">${img("", "[ slide 02 ]")}</div><figcaption class="micro muted">Exhibit 2</figcaption></figure>
+      <figure class="polaroid"><div class="ph">${img(ex(3).src, "[ slide 02 ]")}</div><figcaption class="micro muted">${ex(3).cap || "Exhibit 2"}</figcaption></figure>
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
-      <figure class="polaroid"><div class="ph">${img("", "[ slide 03 ]")}</div><figcaption class="micro muted">Exhibit 3</figcaption></figure>
+      <figure class="polaroid"><div class="ph">${img(ex(4).src, "[ slide 03 ]")}</div><figcaption class="micro muted">${ex(4).cap || "Exhibit 3"}</figcaption></figure>
     </div>
 
     ${L.decks && window.DECKS ? `

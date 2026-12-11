@@ -23,21 +23,6 @@ window.DECKS = [
     learned: "Belonging and advancement aren't the same thing: people can love their team and still not see a future there. Opportunity tends to flow through whoever already knows whom, so fairness has to be designed into the process. It also taught me that a $400K budget forces better ideas than an unlimited one. And our persona, Cynthia the claims adjuster, became the fifth member of the team."
   },
   {
-    id: "impact-ehc-lbo",
-    t: "Encompass Health: an <i>LBO</i>",
-    full: "Encompass Health (NYSE: EHC): Leveraged Buyout Pitch",
-    co: "Ares x Ivey Private Capital Global LBO Competition", year: "2026", note: "LBO pitch", team: "Team IMPACT",
-    with: "Clarissa Chen, Preston Cole, Asa Nichols", p: 22,
-    problem: "Encompass Health, the largest operator of inpatient rehabilitation hospitals in the US, fell 17.4% after Q3 earnings, even though it beat on revenue and EPS. Was the market's reaction a mispricing that a private equity buyer could take advantage of?",
-    rec: "Take Encompass private with 5.0x leverage, hold it for eight years, and grow it on two levers.",
-    pillars: [
-      ["In-house dialysis", "Roll out Tablo dialysis across its rehab hospitals, so patients don't lose therapy time to outside treatment and Encompass keeps about $300 per treatment."],
-      ["Geographic expansion", "Enter underserved regions, starting with Grand Rapids, Michigan (no Encompass hospitals yet, and demand protected by Certificate of Need laws) and California (a large 65+ population and no CON laws)."]
-    ],
-    metrics: [["3.9x", "MOIC"], ["18.6%", "IRR"], ["8 yrs", "Hold period"]],
-    learned: "An aging population is one of the most predictable trends in business: more people over 65 means more demand for rehab care, and Medicare spending to match. I also learned the market can punish a company for its sector's problems even when it beats earnings, and that's exactly where a buyer finds value. Building the debt schedule taught me patience; nothing humbles you like a circular reference at 2 a.m."
-  },
-  {
     id: "nscc-2026-ledcor-finals",
     t: "Ledcor: <i>Building Bridges</i>",
     full: "Building Bridges to Connect Projects",
@@ -56,7 +41,7 @@ window.DECKS = [
     id: "nscc-2026-uniqlo",
     t: "Location, Location, <i>LifeWear</i>",
     full: "Location, Location, LifeWear with Uniqlo",
-    co: "National Strategy Consulting Competition", year: "2026", note: "Uniqlo case", team: "Team BOGO",
+    co: "National Strategy Consulting Competition", year: "2026", note: "Prelims · Uniqlo", team: "Team BOGO",
     with: "Amanda Li, Max Bratch Dohle, Samuel Wu", p: 79,
     problem: "Uniqlo's growth in Canada came from clustering stores in the same malls. Those markets are close to saturated, prime mall rents have climbed to $175–200 per square foot, and Shein and Temu make the mall trip less necessary, so the next mall store risks taking sales from the last one.",
     rec: "Open a 7,000 sq ft Uniqlo on Banff Avenue in Banff, Alberta: a new kind of location with heavy, year-round and diverse tourist traffic that fits Uniqlo's \"Made for All\" philosophy.",
@@ -82,52 +67,6 @@ window.DECKS = [
     ],
     metrics: [["$27.6M", "3-year gross benefit"], ["$15.9M", "3-year net EBITDA impact"], ["135.7%", "Year-3 cumulative ROI"]],
     learned: "Everyone in fashion says they use AI, but most of it lives in silos. The real value shows up when the front end (what you recommend) and the back end (what you stock) learn from each other. Personalization is only as good as the inventory behind it."
-  },
-  {
-    id: "vision-2026-harborfield",
-    t: "HarborField: a <i>better</i> straw",
-    full: "Building a Better Plastic Straw",
-    co: "Vision Case Competition", year: "2026", note: "Investment case", team: "Team 7",
-    with: "", p: 44,
-    also: { id: "vision-2026-harborfield-presented", l: "Presented version (53 slides)" },
-    problem: "HarborField, an early-stage sustainable food-packaging company, was raising $1M for 20%. Our team had to decide whether it was the right bet over the other startups in play, like GameMetric AI and Eunoia Therapeutics.",
-    rec: "Back HarborField, and grow it on two pillars.",
-    pillars: [
-      ["PFAS & go-to-market", "Capitalize on the moat that new PFAS regulations will create in food packaging."],
-      ["Clownfish & Anemone", "Partner with Coors Light and Ocean Spray in a relationship that benefits both sides."]
-    ],
-    metrics: [["5–10%", "Lower cost of goods"], ["$60K", "Year-3 operating profit"], ["$2.1M", "Revenue by 2027"]],
-    learned: "Regulation can be a moat. New PFAS rules turned a compliance headache into HarborField's biggest advantage. And I learned that opening an investment pitch with Andrew Wiggins is, apparently, a valid strategy."
-  },
-  {
-    id: "ardency-layerone-series-a",
-    t: "LayerOne: <i>Series A</i> memo",
-    full: "LayerOne: Series A Investment Memo",
-    co: "Ardency", year: "2026", note: "Investment memo", team: "",
-    with: "", p: 70,
-    problem: "Should RedPine Ventures, already a small pre-seed investor, increase its stake in LayerOne, a generative engine optimization (GEO) platform? AI is changing search fast: about 60% of searches now end without a single click to a website.",
-    rec: "Invest in LayerOne's Series A and co-lead the round.",
-    pillars: [
-      ["Concentration is a strength", "The top 5 enterprise accounts drive over half of contract value: evidence of land-and-expand, and of the power-law revenue venture outcomes follow."],
-      ["It strengthens RedPine's thesis", "A $100K pre-seed stake can't move the fund. Co-leading the Series A creates fund-level impact in a category backed by Lightspeed, Sequoia and KP."]
-    ],
-    metrics: [["$30.2M", "Obtainable market"], ["$15.1B", "Serviceable market"], ["0.27x", "Burn multiple"]],
-    learned: "Thinking like an investor flips the question from \"is this a good company?\" to \"does this move the fund?\" A risk on paper, like customer concentration, can be the strongest signal in the deck. Also: search is quietly becoming answers, and someone has to optimize for that."
-  },
-  {
-    id: "catalyze-2025-manulife",
-    t: "Manulife: <i>promoters</i>, not detractors",
-    full: "Revolutionizing Insurance Forever",
-    co: "Catalyze Case Competition", year: "2025", note: "Customer satisfaction", team: "Team SWTH",
-    with: "", p: 33,
-    problem: "Manulife's Net Promoter Score sat at 27. Customers pointed to long wait times, a lack of personalization and difficult online support. How could Manulife turn detractors into promoters?",
-    rec: "Fix the two moments customers feel most: getting help, and filing.",
-    pillars: [
-      ["Digital Support Overhaul", "Use similar past cases to give faster, better advice and lift customer satisfaction."],
-      ["Processing Partners", "Streamline the filing process so claims move faster and feel easier."]
-    ],
-    metrics: [["37", "NPS by 2027"], ["$23.8M", "Net profit by 2027"], ["56.2%", "Lifetime ROI"]],
-    learned: "Customer satisfaction lives in the boring moments: hold music, claim forms, a chatbot that doesn't get it. Fixing the unglamorous parts of insurance moves the score more than any campaign could."
   },
   {
     id: "iccc-2026-small-beer",
@@ -159,5 +98,66 @@ window.DECKS = [
     ],
     metrics: [["50K", "Users already in Toronto"], ["1", "Next city: Vancouver"], ["2", "New revenue streams"]],
     learned: "Before fixing the marketing, check the product. SoundBound didn't need more fans; it needed more artists. A marketplace is only as strong as its thinner side, and the city you pick can fix that."
+  },
+  {
+    id: "ardency-layerone-series-a",
+    t: "LayerOne: <i>Series A</i> memo",
+    full: "LayerOne: Series A Investment Memo",
+    co: "Ardency", year: "2026", note: "Investment memo", team: "",
+    with: "", p: 70,
+    problem: "Should RedPine Ventures, already a small pre-seed investor, increase its stake in LayerOne, a generative engine optimization (GEO) platform? AI is changing search fast: about 60% of searches now end without a single click to a website.",
+    rec: "Invest in LayerOne's Series A and co-lead the round.",
+    pillars: [
+      ["Concentration is a strength", "The top 5 enterprise accounts drive over half of contract value: evidence of land-and-expand, and of the power-law revenue venture outcomes follow."],
+      ["It strengthens RedPine's thesis", "A $100K pre-seed stake can't move the fund. Co-leading the Series A creates fund-level impact in a category backed by Lightspeed, Sequoia and KP."]
+    ],
+    metrics: [["$30.2M", "Obtainable market"], ["$15.1B", "Serviceable market"], ["0.27x", "Burn multiple"]],
+    learned: "Thinking like an investor flips the question from \"is this a good company?\" to \"does this move the fund?\" A risk on paper, like customer concentration, can be the strongest signal in the deck. Also: search is quietly becoming answers, and someone has to optimize for that."
+  },
+  {
+    id: "vision-2026-harborfield",
+    t: "HarborField: a <i>better</i> straw",
+    full: "Building a Better Plastic Straw",
+    co: "Vision Case Competition", year: "2026", note: "Investment case", team: "Team 7",
+    with: "", p: 44,
+    also: { id: "vision-2026-harborfield-presented", l: "Presented version (53 slides)" },
+    problem: "HarborField, an early-stage sustainable food-packaging company, was raising $1M for 20%. Our team had to decide whether it was the right bet over the other startups in play, like GameMetric AI and Eunoia Therapeutics.",
+    rec: "Back HarborField, and grow it on two pillars.",
+    pillars: [
+      ["PFAS & go-to-market", "Capitalize on the moat that new PFAS regulations will create in food packaging."],
+      ["Clownfish & Anemone", "Partner with Coors Light and Ocean Spray in a relationship that benefits both sides."]
+    ],
+    metrics: [["5–10%", "Lower cost of goods"], ["$60K", "Year-3 operating profit"], ["$2.1M", "Revenue by 2027"]],
+    learned: "Regulation can be a moat. New PFAS rules turned a compliance headache into HarborField's biggest advantage. And I learned that opening an investment pitch with Andrew Wiggins is, apparently, a valid strategy."
+  },
+  {
+    id: "impact-ehc-lbo",
+    t: "Encompass Health: an <i>LBO</i>",
+    full: "Encompass Health (NYSE: EHC): Leveraged Buyout Pitch",
+    co: "Ares x Ivey Private Capital Global LBO Competition", year: "2026", note: "LBO pitch", team: "Team IMPACT",
+    with: "Clarissa Chen, Preston Cole, Asa Nichols", p: 22,
+    problem: "Encompass Health, the largest operator of inpatient rehabilitation hospitals in the US, fell 17.4% after Q3 earnings, even though it beat on revenue and EPS. Was the market's reaction a mispricing that a private equity buyer could take advantage of?",
+    rec: "Take Encompass private with 5.0x leverage, hold it for eight years, and grow it on two levers.",
+    pillars: [
+      ["In-house dialysis", "Roll out Tablo dialysis across its rehab hospitals, so patients don't lose therapy time to outside treatment and Encompass keeps about $300 per treatment."],
+      ["Geographic expansion", "Enter underserved regions, starting with Grand Rapids, Michigan (no Encompass hospitals yet, and demand protected by Certificate of Need laws) and California (a large 65+ population and no CON laws)."]
+    ],
+    metrics: [["3.9x", "MOIC"], ["18.6%", "IRR"], ["8 yrs", "Hold period"]],
+    learned: "An aging population is one of the most predictable trends in business: more people over 65 means more demand for rehab care, and Medicare spending to match. I also learned the market can punish a company for its sector's problems even when it beats earnings, and that's exactly where a buyer finds value. Building the debt schedule taught me patience; nothing humbles you like a circular reference at 2 a.m."
+  },
+  {
+    id: "catalyze-2025-manulife",
+    t: "Manulife: <i>promoters</i>, not detractors",
+    full: "Revolutionizing Insurance Forever",
+    co: "Catalyze Case Competition", year: "2025", note: "Customer satisfaction", team: "Team SWTH",
+    with: "", p: 33,
+    problem: "Manulife's Net Promoter Score sat at 27. Customers pointed to long wait times, a lack of personalization and difficult online support. How could Manulife turn detractors into promoters?",
+    rec: "Fix the two moments customers feel most: getting help, and filing.",
+    pillars: [
+      ["Digital Support Overhaul", "Use similar past cases to give faster, better advice and lift customer satisfaction."],
+      ["Processing Partners", "Streamline the filing process so claims move faster and feel easier."]
+    ],
+    metrics: [["37", "NPS by 2027"], ["$23.8M", "Net profit by 2027"], ["56.2%", "Lifetime ROI"]],
+    learned: "Customer satisfaction lives in the boring moments: hold music, claim forms, a chatbot that doesn't get it. Fixing the unglamorous parts of insurance moves the score more than any campaign could."
   }
 ];
