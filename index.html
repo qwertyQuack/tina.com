@@ -291,8 +291,6 @@
   /* first screen: labels tucked under the nav, board centred in the space left */
   .flip {
     padding-top: 12px;
-    min-height: calc(100vh - 56px);
-    min-height: calc(100svh - 56px);
     display: flex; flex-direction: column;
   }
   .flip__meta { margin-bottom: 0; }
@@ -301,11 +299,11 @@
   .flip__stage {
     flex: 1;
     display: flex; flex-direction: column; justify-content: center;
-    padding: clamp(18px, 4vh, 44px) 0 clamp(26px, 6vh, 64px);
+    padding: clamp(14px, 2.5vh, 28px) 0 0;
   }
   .flip__meta a { text-decoration: none; }
   .flip__meta a:hover { color: var(--oxblood); }
-  .flip__head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px; }
+  .flip__head { display: flex; justify-content: flex-end; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px; }
   .flip__head .dots { display: inline-flex; gap: 6px; margin-left: 10px; vertical-align: middle; }
   .flip__head .dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink); }
   .flip__head .dots i.on { background: var(--ink); }
@@ -356,7 +354,7 @@
   @keyframes flipTop { from { transform: rotateX(0); } to { transform: rotateX(-90deg); } }
   @keyframes flipBot { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
   .t.hi { color: #E7C987; } /* accent letters */
-  .flip__foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; }
+  .flip__foot { display: flex; justify-content: flex-end; gap: 16px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -383,13 +381,11 @@
     </div>
     <div class="flip__stage">
     <div class="flip__head micro">
-      <span>Now showing // Arrivals</span>
       <span><span id="flip-count">01 / 03</span><span class="dots" aria-hidden="true" id="flip-dots"></span></span>
     </div>
     <div class="board" id="board" aria-hidden="true"></div>
     <p class="sr-only" id="flip-live" aria-live="polite"></p>
     <div class="flip__foot micro muted">
-      <span>Gate 01 — The Sketchbook</span>
       <span>Scroll to read ↓</span>
     </div>
     </div>
@@ -509,8 +505,9 @@
   </div>
   <div class="footer__links">
     <a href="mailto:tjia42@uwo.ca">tjia42<i>@</i>uwo.ca</a>
+    <a href="https://www.linkedin.com/in/tinajia/" target="_blank" rel="noopener">Linked<i>In</i> ↗</a>
     <a href="https://ratelier.org" target="_blank" rel="noopener">R'<i>ATELIER</i> ↗</a>
-    <!-- add when ready: LinkedIn and résumé, e.g. <a href="assets/resume.pdf">Résumé <i>(pdf)</i> ↓</a> -->
+    <!-- add when ready: résumé, e.g. <a href="assets/resume.pdf">Résumé <i>(pdf)</i> ↓</a> -->
   </div>
   <div class="meta-row micro">
     <div>Visual exploration<br>The Sketchbook</div>
