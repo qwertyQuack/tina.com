@@ -15,18 +15,48 @@
 <style>
   /* ───── STATEMENT ───── */
   .statement {
-    display: grid; grid-template-columns: 1fr 3fr; gap: 24px;
+    display: grid; grid-template-columns: 1fr 6fr; gap: 24px;
     padding-top: clamp(80px, 11vw, 160px);
   }
   .statement p {
     font-family: var(--serif);
-    font-size: clamp(38px, 5.8vw, 92px);
-    line-height: .98;
-    letter-spacing: -.03em;
+    font-size: clamp(46px, 8.6vw, 152px);
+    line-height: .96;
+    letter-spacing: -.035em;
     max-width: 15ch;
   }
   .statement p i { font-style: italic; }
   .statement p .script { font-size: .92em; }
+
+  /* dictionary pop-ups on the two roles */
+  .def { position: relative; cursor: help; outline: none;
+    background-image: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 9px);
+    background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 94%; }
+  .def__card {
+    position: absolute; left: 0; top: calc(100% + 16px); z-index: 30;
+    width: min(400px, 82vw); padding: 20px 22px 18px;
+    background-color: #F8F4EA; background-image: var(--grain); color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 22px 40px -18px rgba(0,0,0,.5);
+    font-family: var(--sans, Inter, sans-serif); font-style: normal; letter-spacing: 0; line-height: 1.45; text-align: left;
+    opacity: 0; visibility: hidden; transform: translateY(8px) rotate(-1deg);
+    transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+    pointer-events: none;
+  }
+  .def__card::before { content: ""; position: absolute; top: -7px; left: 34px; width: 14px; height: 14px; background: #F8F4EA; transform: rotate(45deg); }
+  .def:hover .def__card, .def:focus .def__card { opacity: 1; visibility: visible; transform: translateY(0) rotate(-1deg); }
+  .def__word { display: block; font-family: var(--serif); font-size: 30px; line-height: 1; letter-spacing: -.02em; }
+  .def__word i { font-style: italic; }
+  .def__pron { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: #6b6964; margin: 6px 0 12px; }
+  .def__pron em { font-style: italic; color: var(--oxblood); margin-left: 6px; }
+  .def__card span { display: block; }
+  .def__card .def__senses { font-size: 14px; color: #2b2b28; }
+  .def__sense { padding-left: 18px; text-indent: -18px; }
+  .def__sense b { display: inline-block; width: 18px; text-indent: 0; font-weight: 600; }
+  .def__sense + .def__sense { margin-top: 6px; }
+  .def__card .def__word i, .def__card .def__pron em { display: inline; }
+  .def__card .hand { display: block; margin-top: 12px; font-size: 21px; line-height: 1.1; color: var(--oxblood); }
+  .def--right .def__card { left: auto; right: 0; }
+  .def--right .def__card::before { left: auto; right: 34px; }
   @media (max-width: 760px) { .statement { grid-template-columns: 1fr; } }
 
   /* ───── BIO (ref: binder-ringed polaroids) ───── */
@@ -361,7 +391,16 @@
       <div>Fig. 01 //</div>
       <div class="muted">The thesis</div>
     </div>
-    <p class="reveal">I think like a <i>strategist</i> and see like a creative <span class="script">d</span>irector.</p>
+    <p class="reveal">I think like a <span class="def def--right" tabindex="0" aria-describedby="def-strat"><i>strategist</i><span class="def__card" role="tooltip" id="def-strat">
+        <span class="def__word">strat·e·gist</span>
+        <span class="def__pron">/ˈstratəjəst/ <em>noun</em></span>
+        <span class="def__senses"><span class="def__sense"><b>1.</b> A person who works out where to play and how to win, and what to say no to along the way.</span><span class="def__sense"><b>2.</b> One who starts with the answer as a hypothesis, then tests it with numbers until it holds.</span></span>
+        <span class="hand">see also: case decks, spreadsheets at 2 a.m.</span></span></span>
+      and see like a <span class="def" tabindex="0" aria-describedby="def-cd">creative <span class="script">d</span>irector<span class="def__card" role="tooltip" id="def-cd">
+        <span class="def__word">cre·a·tive <i>di·rec·tor</i></span>
+        <span class="def__pron">/krēˈādiv dəˈrektər/ <em>noun</em></span>
+        <span class="def__senses"><span class="def__sense"><b>1.</b> The person who decides how something should look, feel and sound, so every piece tells the same story.</span><span class="def__sense"><b>2.</b> One with an eye for taste, rhythm and restraint: knowing what to leave out.</span></span>
+        <span class="hand">see also: moodboards, R'ATELIER</span></span></span>.</p>
   </section>
 
   <!-- BIO -->
