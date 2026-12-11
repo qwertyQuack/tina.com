@@ -4,7 +4,7 @@
    Files: assets/decks/<id>.pdf, cover: assets/decks/covers/<id>.jpg
 
    problem / rec / pillars / metrics are drafted from the decks themselves.
-   learned and role are yours to write: replace the [bracketed] text.
+   learned is the "What I learned" note on each page.
    ───────────────────────────────────────────────────────────── */
 window.DECKS = [
   {
@@ -12,7 +12,7 @@ window.DECKS = [
     t: "Definity: <i>Cracking the Code</i>",
     full: "Cracking the Code: Opening the Door to Equitable Advancement",
     co: "Invested in Inclusion Case Competition", year: "2026", note: "Definity case", team: "WAH Advisory",
-    with: "Cindy Chen, Max Bratch Dohle, Erick Yang", role: "[Your role]", p: 94,
+    with: "Cindy Chen, Max Bratch Dohle, Erick Yang", p: 94,
     problem: "Definity's people feel they belong, but they can't see a path up. Only 43 of 150 eligible employees got stretch work, and just 17 were promoted last year. Stretch opportunities moved through managers' personal networks, so newer and underrepresented staff stayed invisible. How could Definity make career development transparent and accessible for its Ontario teams, with $400K and four hours a month per manager?",
     rec: "Two linked fixes that turn belonging into promotion.",
     pillars: [
@@ -27,7 +27,7 @@ window.DECKS = [
     t: "Encompass Health: an <i>LBO</i>",
     full: "Encompass Health (NYSE: EHC): Leveraged Buyout Pitch",
     co: "Ares x Ivey Private Capital Global LBO Competition", year: "2026", note: "LBO pitch", team: "Team IMPACT",
-    with: "Clarissa Chen, Preston Cole, Asa Nichols", role: "[Your role]", p: 22,
+    with: "Clarissa Chen, Preston Cole, Asa Nichols", p: 22,
     problem: "Encompass Health, the largest operator of inpatient rehabilitation hospitals in the US, fell 17.4% after Q3 earnings, even though it beat on revenue and EPS. Was the market's reaction a mispricing that a private equity buyer could take advantage of?",
     rec: "Take Encompass private with 5.0x leverage, hold it for eight years, and grow it on two levers.",
     pillars: [
@@ -42,7 +42,7 @@ window.DECKS = [
     t: "Ledcor: <i>Building Bridges</i>",
     full: "Building Bridges to Connect Projects",
     co: "National Strategy Consulting Competition", year: "2026", note: "Finals", team: "Team BOGO",
-    with: "Amanda Li, Max Bratch Dohle, Samuel Wu", role: "[Your role]", p: 83,
+    with: "Amanda Li, Max Bratch Dohle, Samuel Wu", p: 83,
     problem: "Ledcor struggles to keep and develop its apprentices. Construction work is short-term and project-based, while an apprenticeship is a multi-year commitment that is expensive for the apprentice: 63% face financial barriers and 40% drop out within two years.",
     rec: "The Ledcor Apprenticeship Pathway: two programs rolled out over three years, with four KPI-based decision gates so expansion only happens when training progression, retention and the finances hold up.",
     pillars: [
@@ -57,7 +57,7 @@ window.DECKS = [
     t: "Location, Location, <i>LifeWear</i>",
     full: "Location, Location, LifeWear with Uniqlo",
     co: "National Strategy Consulting Competition", year: "2026", note: "Uniqlo case", team: "Team BOGO",
-    with: "Amanda Li, Max Bratch Dohle, Samuel Wu", role: "[Your role]", p: 79,
+    with: "Amanda Li, Max Bratch Dohle, Samuel Wu", p: 79,
     problem: "Uniqlo's growth in Canada came from clustering stores in the same malls. Those markets are close to saturated, prime mall rents have climbed to $175–200 per square foot, and Shein and Temu make the mall trip less necessary, so the next mall store risks taking sales from the last one.",
     rec: "Open a 7,000 sq ft Uniqlo on Banff Avenue in Banff, Alberta: a new kind of location with heavy, year-round and diverse tourist traffic that fits Uniqlo's \"Made for All\" philosophy.",
     pillars: [
@@ -73,7 +73,7 @@ window.DECKS = [
     t: "ATHA: <i>AI-synced</i> retail",
     full: "AI Optimization of Touchpoint & Supply Chain Ops",
     co: "Deloitte National Case Competition", year: "2026", note: "Touchpoints & supply chain", team: "Team ATHA",
-    with: "", role: "[Your role]", p: 34,
+    with: "", p: 34,
     problem: "ATHA, a Canadian luxury sportswear brand for health-conscious customers, wanted to put AI to work across its customer touchpoints and supply chain. Most fashion companies (about 73%) already use AI, but only in fragmented functions, and customers shop by activity or goal rather than by product type.",
     rec: "AI Sync: one connected system that links a personalized shopping experience to the operations behind it.",
     pillars: [
@@ -88,7 +88,7 @@ window.DECKS = [
     t: "HarborField: a <i>better</i> straw",
     full: "Building a Better Plastic Straw",
     co: "Vision Case Competition", year: "2026", note: "Investment case", team: "Team 7",
-    with: "", role: "[Your role]", p: 44,
+    with: "", p: 44,
     also: { id: "vision-2026-harborfield-presented", l: "Presented version (53 slides)" },
     problem: "HarborField, an early-stage sustainable food-packaging company, was raising $1M for 20%. Our team had to decide whether it was the right bet over the other startups in play, like GameMetric AI and Eunoia Therapeutics.",
     rec: "Back HarborField, and grow it on two pillars.",
@@ -104,7 +104,7 @@ window.DECKS = [
     t: "LayerOne: <i>Series A</i> memo",
     full: "LayerOne: Series A Investment Memo",
     co: "Ardency", year: "[Year]", note: "Investment memo", team: "",
-    with: "", role: "[Your role]", p: 70,
+    with: "", p: 70,
     problem: "Should RedPine Ventures, already a small pre-seed investor, increase its stake in LayerOne, a generative engine optimization (GEO) platform? AI is changing search fast: about 60% of searches now end without a single click to a website.",
     rec: "Invest in LayerOne's Series A and co-lead the round.",
     pillars: [
@@ -119,7 +119,7 @@ window.DECKS = [
     t: "Manulife: <i>promoters</i>, not detractors",
     full: "Revolutionizing Insurance Forever",
     co: "Catalyze Case Competition", year: "2025", note: "Customer satisfaction", team: "Team SWTH",
-    with: "", role: "[Your role]", p: 33,
+    with: "", p: 33,
     problem: "Manulife's Net Promoter Score sat at 27. Customers pointed to long wait times, a lack of personalization and difficult online support. How could Manulife turn detractors into promoters?",
     rec: "Fix the two moments customers feel most: getting help, and filing.",
     pillars: [
@@ -134,7 +134,7 @@ window.DECKS = [
     t: "Small Beer: <i>Small, but Mighty</i>",
     full: "Small, but Mighty",
     co: "Ivey Case Competition Club", year: "2026", note: "Application case", team: "",
-    with: "", role: "Solo", p: 5,
+    with: "", p: 5,
     problem: "Small Beer, a low-alcohol craft brewer, was weighing whether to diversify. The US alcohol market is shrinking, younger drinkers want moderation, and big brewers could launch their own low-ABV lines within 18–24 months.",
     rec: "The real question is sequencing, not diversification. Capture the advantages that can't be won back later first, and only add products once scale thresholds are met.",
     pillars: [
@@ -150,7 +150,7 @@ window.DECKS = [
     t: "SoundBound: <i>growth</i> plan",
     full: "SoundBound: Growth Strategy",
     co: "The Aleph Group", year: "[Year]", note: "Consulting analyst case", team: "",
-    with: "", role: "Solo", p: 4,
+    with: "", p: 4,
     problem: "SoundBound, an app that connects music fans with local artists, couldn't reach its target LTV/CAC and was losing users to churn. The diagnosis: a product problem, not a marketing one. With too few artists on the platform, fans weren't getting enough value to stay.",
     rec: "Expand to Vancouver rather than London, Ontario. Its dense indie-music scene fixes the supply problem and proves the model to Series A investors.",
     pillars: [

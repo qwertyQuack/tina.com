@@ -28,6 +28,7 @@
   .d-head__cover .tape { top: -10px; left: 40%; transform: rotate(-4deg); }
   .d-head .meta-row { margin-top: 26px; border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
   .d-head .meta-row b { display: block; font-family: var(--serif); font-weight: 400; font-size: 17px; text-transform: none; letter-spacing: 0; margin-top: 4px; }
+  .d-head .meta-row { grid-template-columns: repeat(3, 1fr); }
   .d-head .meta-row > :last-child { text-align: left; }
   @media (max-width: 700px) { .d-head__top { grid-template-columns: 1fr; } .d-head__cover { justify-self: end; margin-top: -6px; } }
 
@@ -141,7 +142,6 @@
           <div>Competition<b>${D.co}</b></div>
           <div>Year · round<b>${D.year} · ${D.note}</b></div>
           <div>Team<b>${D.team ? D.team : "—"}${D.with ? `<br><span style="font-size:14px;opacity:.85">with ${D.with}</span>` : ""}</b></div>
-          <div>My role<b>${D.role}</b></div>
         </div>
       </div>
     </header>
