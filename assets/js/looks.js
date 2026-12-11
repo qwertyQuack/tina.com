@@ -2,7 +2,8 @@
    YOUR WORK — edit this one file to add/change projects.
    Each entry = one folder in the Catalogue + one project page
    (project.html?look=01, ?look=02 …).
-   Text in [brackets] is placeholder: replace with your real content.
+   intro = the paragraphs on the project page. Looks without a case write-up
+   (situation / metrics …) simply skip that section.
    HTML like <i>…</i> is allowed for italic swaps.
    Images: put files in assets/img/ and set cover: "assets/img/xyz.jpg"
    ═══════════════════════════════════════════════ */
@@ -11,22 +12,26 @@ window.LOOKS = [
   {
     id: "01",
     code: "CODE_001 // STRATEGY",
-    name: "Case <i>Competition</i> Decks",
+    name: "Case <i>Competitions</i>",
     big: "Ca<i>s</i>es",
-    year: "2025",
-    desc: "Market entry, growth & turnaround cases built under the clock.",
-    stamp: "Confidential",
+    year: "2025—",
+    desc: "Complex problems, commercial hypotheses, and recommendations built under the clock.",
+    stamp: "Strategy",
     sheet: "Hypothesis <i>first.</i>",
-    lines: ["<b>Format</b> — [Competition name], [placement]", "<b>Role</b> — [Your role on the team]", "<b>Question</b> — [The client problem in one line]"],
-    note: "← [the insight that won it]",
+    lines: ["<b>Decks</b> — Ten and counting", "<b>Industries</b> — Financial services, retail, healthcare", "<b>Method</b> — Research · Analysis · Storytelling"],
+    note: "← every deck starts as a blank slide",
     c: "#A8875E", fg: "#141414", img: "linear-gradient(135deg,#7a5c3a,#d6bf98)",
-    cover: "",
+    cover: "assets/img/how-i-work/case-comp-first-place.jpg",
+    intro: [
+      "Case competitions are where my curiosity, competitiveness, and love of structured problem-solving converge. I've explored commercial challenges across industries, including financial services, retail, consumer goods, and healthcare, developing recommendations through market research, quantitative analysis, and collaborative problem-solving.",
+      "Beyond arriving at the answer, I enjoy the challenge of communicating it clearly and persuasively."
+    ],
 
     // project page
-    role: "[Team lead / Analyst]",
-    team: "[4 people]",
-    timeline: "[48 hours]",
-    tools: "[Excel · PowerPoint · Survey design]",
+    role: "",
+    team: "Solo and in teams of four",
+    timeline: "",
+    tools: "Research · Analysis · Storytelling",
     situation: "I'm a business student who can't pick just one industry, so I found the format that lets me try them all. Case competitions hand you a real company, a real problem and a deadline, and ask what you'd do.",
     complication: "In a few days I go from knowing nothing about apprenticeships, rehab hospitals or low-alcohol beer to defending a recommendation in front of judges. It's equal parts research sprint, team sport and very late nights.",
     resolution: "I love them for three reasons: I get to explore industries I'd never otherwise touch, I meet really cool people (teammates, judges and the other teams), and I have a completely legitimate excuse to order food on UberEats.",
@@ -49,103 +54,59 @@ window.LOOKS = [
     code: "CODE_002 // EDITORIAL",
     name: "R'<i>ATELIER</i>",
     big: "R'<i>At</i>elier",
-    year: "2024—",
-    desc: "A publication on fashion ethics: who makes our clothes, and at what cost.",
-    stamp: "In print",
-    sheet: "Fashion, <i>examined.</i>",
-    lines: ["<b>Role</b> — [Founder / Editor-in-chief]", "<b>Issues</b> — [No. of issues / articles]", "<b>Reach</b> — [Readers, contributors, partners]"],
-    note: "[favourite story] →",
+    year: "2022—",
+    desc: "An exploration of the systems, stories, and ethics behind what we wear.",
+    stamp: "Editorial",
+    sheet: "An independent <i>fashion publication.</i>",
+    lines: ["<b>Role</b> — Co-founder & Editor-in-Chief", "<b>Focus</b> — Fashion, culture, commerce, ethics", "<b>Read</b> — ratelier.org"],
+    note: "Lagerfeld's Ladies →",
     c: "#141414", fg: "#EFEBE3", img: "linear-gradient(160deg,#2b2b2b,#9a9a92)",
-    cover: "",
-
-    role: "[Founder / Editor-in-chief]",
-    team: "[No. of writers / editors]",
-    timeline: "[2024 — present]",
-    tools: "[Editorial · Layout · Social]",
-    situation: "[Why R'ATELIER exists. The gap you saw in how fashion ethics is talked about.]",
-    complication: "[What was hard about building it: audience, sourcing stories, staying rigorous and still beautiful.]",
-    resolution: "[How you shaped the publication: editorial pillars, format, the voice.]",
-    impact: "[Readership, contributors, partnerships, a piece you're proud of.]",
-    metrics: [{ v: "[00]", l: "[Issues published]" }, { v: "[0k]", l: "[Readers]" }, { v: "[00]", l: "[Contributors]" }],
-    margin: ["← [read this one first]", "[a line from a reader] ↗"]
+    cover: "assets/img/how-i-work/lagerfelds-ladies.jpg",
+    link: { href: "https://ratelier.org", label: "Read R'ATELIER" },
+    intro: [
+      "I founded R'ATELIER to explore the relationship between fashion, culture, commerce, and responsibility. What began as an interest in the ethical implications of the fashion industry evolved into an independent publication and a lesson in building something from the ground up.",
+      "Through research, editorial direction, visual storytelling, and team leadership, R'ATELIER became a space for examining the questions that exist beneath the surface of the clothes we wear."
+    ],
+    role: "Co-founder & Editor-in-Chief", team: "", timeline: "2022 — present", tools: "Research · Editorial direction · Design"
   },
   {
     id: "03",
-    code: "CODE_003 // BEAUTY",
-    name: "Brand <i>Teardown</i>",
-    big: "Be<i>au</i>ty",
-    year: "[Year]",
-    desc: "[A beauty brand or category, and the strategic question you took on.]",
-    stamp: "Draft",
-    sheet: "The <i>shelf</i> test.",
-    lines: ["<b>Brand</b> — [Brand / category]", "<b>Lens</b> — [Positioning, pricing, channel…]", "<b>Takeaway</b> — [One-line recommendation]"],
-    note: "← [what surprised you]",
+    code: "CODE_003 // CONSUMER & RETAIL",
+    name: "Consumer <i>&amp;</i> Retail",
+    big: "Re<i>t</i>ail",
+    year: "Ongoing",
+    desc: "Beauty, fashion, and the business and psychology behind what we choose to buy.",
+    stamp: "Ongoing",
+    sheet: "Beyond <i>the packaging.</i>",
+    lines: ["<b>Beauty</b> — Brand & consumer explorations", "<b>Fashion</b> — Retail & brand strategy", "<b>Status</b> — An ongoing exploration"],
+    note: "← where aesthetics meet commerce",
     c: "#C9B9A6", fg: "#141414", img: "linear-gradient(135deg,#b98c80,#efd8cc)",
-    cover: "",
-
-    role: "[Independent analysis]", team: "[Solo]", timeline: "[3 weeks]", tools: "[Category data · Store visits]",
-    situation: "[The brand and where it sits in the category.]",
-    complication: "[The strategic question.]",
-    resolution: "[Your recommendation.]",
-    impact: "[What you learned / where it was shared.]",
-    metrics: [{ v: "[0]", l: "[Metric]" }, { v: "[0]", l: "[Metric]" }, { v: "[0]", l: "[Metric]" }],
-    margin: ["← [note]", "[note] ↑"]
+    cover: "assets/img/how-i-work/moodboard.jpg",
+    intro: [
+      "My interest in beauty extends beyond the products themselves. I'm fascinated by formulation, brand identity, consumer perception, and the seemingly intangible qualities that make certain products desirable.",
+      "I've also long been drawn to fashion as both a form of expression and a complex commercial ecosystem. I'm interested in how brands develop distinctive identities, navigate changing consumer preferences, and balance creative integrity with commercial realities.",
+      "This is an ongoing collection of independent explorations into both industries, from product positioning and consumer trends to the commercial strategies behind the brands that capture our attention."
+    ],
+    role: "", team: "", timeline: "Ongoing", tools: "Research · Observation · Brand analysis"
   },
   {
     id: "04",
-    code: "CODE_004 // FASHION",
-    name: "Retail <i>Strategy</i>",
-    big: "Fa<i>sh</i>ion",
-    year: "[Year]",
-    desc: "[A fashion business problem: retail, resale, a collection's commercial logic.]",
-    stamp: "Look 04",
-    sheet: "Taste, <i>quantified.</i>",
-    lines: ["<b>Brief</b> — [What you set out to answer]", "<b>Method</b> — [Data, interviews, store visits]", "<b>Result</b> — [Metric or outcome]"],
-    note: "[key number] ↑",
-    c: "#6E6B58", fg: "#EFEBE3", img: "linear-gradient(150deg,#3f4a3a,#b7b59c)",
-    cover: "",
-
-    role: "[Role]", team: "[Team]", timeline: "[Timeline]", tools: "[Tools]",
-    situation: "[Situation.]", complication: "[Complication.]", resolution: "[Resolution.]", impact: "[Impact.]",
-    metrics: [{ v: "[0]", l: "[Metric]" }, { v: "[0]", l: "[Metric]" }, { v: "[0]", l: "[Metric]" }],
-    margin: ["← [note]", "[note] ↑"]
-  },
-  {
-    id: "05",
-    code: "CODE_005 // VENTURES",
-    name: "Clubs <i>&amp;</i> Leadership",
-    big: "Ven<i>t</i>ures",
-    year: "[Year]",
-    desc: "[Organisations you've led or built, and what changed because of you.]",
-    stamp: "Ongoing",
-    sheet: "Built, <i>not</i> joined.",
-    lines: ["<b>Org</b> — [Club / venture]", "<b>Role</b> — [Title]", "<b>Impact</b> — [Members, revenue, events]"],
-    note: "← [proudest moment]",
-    c: "#8A877F", fg: "#141414", img: "linear-gradient(135deg,#55534d,#cfccc4)",
-    cover: "",
-
-    role: "[Title]", team: "[Team size]", timeline: "[Years]", tools: "[Leadership · Ops · Events]",
-    situation: "[Situation.]", complication: "[Complication.]", resolution: "[Resolution.]", impact: "[Impact.]",
-    metrics: [{ v: "[0]", l: "[Members]" }, { v: "[0]", l: "[Events]" }, { v: "[0]", l: "[Raised]" }],
-    margin: ["← [note]", "[note] ↑"]
-  },
-  {
-    id: "06",
-    code: "CODE_006 // AFTER HOURS",
-    name: "Side <i>Interests</i>",
+    code: "CODE_004 // PERSONAL",
+    name: "Out of <i>Curiosity</i>",
     big: "Af<i>t</i>er <span class='script'>h</span>ours",
     year: "Always",
-    desc: "[Photography, styling, writing: the things you do when no one's grading.]",
+    desc: "The things I do when nobody is grading, evaluating, or paying me.",
     stamp: "Personal",
-    sheet: "Off <i>the clock.</i>",
-    lines: ["<b>Medium</b> — [Photography / styling / …]", "<b>Why</b> — [What it teaches you]", "<b>See</b> — [Link or series name]"],
-    note: "[a favourite frame] ↗",
+    sheet: "Not everything needs <i>a business case.</i>",
+    lines: ["<b>Kitchen</b> — Recipes and experiments", "<b>Off hours</b> — Sketching, volleyball, museums", "<b>Ongoing</b> — Toronto's best baguette"],
+    note: "the baguette search continues ↗",
     c: "#6B2A2A", fg: "#EFEBE3", img: "linear-gradient(160deg,#3a1a1a,#c49a7a)",
-    cover: "",
-
-    role: "[Just me]", team: "—", timeline: "[Ongoing]", tools: "[Camera · Notebook]",
-    situation: "[What you make.]", complication: "[Why it matters to you.]", resolution: "[A few favourite pieces.]", impact: "[How it feeds your other work.]",
-    metrics: [{ v: "[0]", l: "[Metric]" }, { v: "[0]", l: "[Metric]" }, { v: "[0]", l: "[Metric]" }],
-    margin: ["← [note]", "[note] ↑"]
+    cover: "assets/img/how-i-work/resin-sculpture.jpg",
+    intro: [
+      "Not everything needs a business case.",
+      "Outside of my professional interests, I'm an enthusiastic home cook, recreational artist, volleyball player, fashion enthusiast, and unapologetically curious museum visitor. I enjoy collecting fragrances, exploring art history, experimenting with recipes, and finding beauty in seemingly ordinary things.",
+      "I'm also perpetually searching for Toronto's best baguette. Consider this section a collection of the things that make life interesting."
+    ],
+    role: "", team: "", timeline: "Always", tools: "Kitchen · Sketchbook · Museum pass"
   }
 ];

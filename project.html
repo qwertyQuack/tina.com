@@ -117,6 +117,14 @@
   .deck .open { margin-top: 4px; display: inline-block; border-bottom: 1px solid currentColor; }
   .deck .also { margin-left: 14px; opacity: .7; }
 
+  /* introduction */
+  .intro { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; margin-top: clamp(60px, 7vw, 100px); }
+  .intro__text { max-width: 62ch; }
+  .intro__text p { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.5; }
+  .intro__text p:first-child { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.35; letter-spacing: -.01em; }
+  .intro__text p + p { margin-top: 16px; }
+  .intro__text .link-arrow { display: inline-block; margin-top: 22px; }
+
   /* prev / next folders */
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 110px; }
   .pager a {
@@ -136,6 +144,12 @@
   .pager a:last-child { text-align: right; }
   .pager a:last-child::before { left: auto; right: 0; }
   .back { text-align: center; margin-top: 40px; }
+  @media (max-width: 760px) {
+    .intro { grid-template-columns: 1fr; }
+    .collage .hand { white-space: normal; left: 8%; right: 4%; }
+    .pager { grid-template-columns: 1fr; }
+    .pager a, .pager .t { min-width: 0; overflow-wrap: anywhere; }
+  }
 </style>
 </head>
 <body>
@@ -198,21 +212,26 @@
           </div>
         </div>
         <div class="meta-row micro">
-          <div>Role<b>${L.role}</b></div>
-          <div>Team<b>${L.team}</b></div>
-          <div>Timeline<b>${L.timeline}</b></div>
-          <div>Tools<b>${L.tools}</b></div>
+          ${[["Role", L.role], ["Team", L.team], ["Timeline", L.timeline], ["Tools", L.tools]].filter(([, v]) => v).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("")}
         </div>
       </div>
     </header>
 
-    <figure class="cover reveal">
+    ${L.cover ? `    <figure class="cover reveal">
       <span class="tape" style="top:-9px;left:10%;transform:rotate(-5deg);z-index:2"></span>
       <span class="tape" style="top:-9px;right:12%;transform:rotate(4deg);z-index:2"></span>
       <div class="ph">${img(L.cover, "[ cover image — assets/img/look-" + L.id + ".jpg ]")}</div>
       <figcaption class="micro"><span>Fig. ${L.id}.0 — ${strip(L.name)}</span><span>${L.desc}</span></figcaption>
-    </figure>
+    </figure>` : ""}
 
+    ${L.intro ? `
+    <section class="intro reveal">
+      <div class="micro">Introduction //</div>
+      <div class="intro__text">${L.intro.map(t => `<p>${t}</p>`).join("")}
+        ${L.link ? `<a class="link-arrow micro" href="${L.link.href}" target="_blank" rel="noopener">${L.link.label} <span>↗</span></a>` : ""}</div>
+    </section>` : ""}
+
+    ${L.situation ? `
     <div class="spread-head">
       <div>
         <div class="micro">The case //</div>
@@ -244,6 +263,9 @@
       </section>
     </article>
 
+    ` : ""}
+
+    ${L.exhibits ? `
     <div class="strip reveal" aria-label="More exhibits">
       <figure class="polaroid"><div class="ph">${img(ex(2).src, "[ slide 01 ]")}</div><figcaption class="micro muted">${ex(2).cap || "Exhibit 1"}</figcaption></figure>
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
@@ -251,6 +273,7 @@
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
       <figure class="polaroid"><div class="ph">${img(ex(4).src, "[ slide 03 ]")}</div><figcaption class="micro muted">${ex(4).cap || "Exhibit 3"}</figcaption></figure>
     </div>
+    ` : ""}
 
     ${L.decks && window.DECKS ? `
     <section class="decks reveal" id="decks" aria-labelledby="decks-h">
