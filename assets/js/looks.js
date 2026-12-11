@@ -34,18 +34,7 @@ window.LOOKS = [
     metrics: [{ v: "[1st]", l: "[Placement]" }, { v: "[$40M]", l: "[Revenue opportunity sized]" }, { v: "[3]", l: "[Strategic pillars]" }],
     margin: ["← [the slide judges asked about]", "[the number that mattered] ↑"],
 
-    // the deck shelf: files live in assets/decks/, covers in assets/decks/covers/ (same name, .jpg)
-    decks: [
-      { f: "nscc-2026-ledcor-finals", t: "Ledcor: <i>Building Bridges</i>", co: "National Strategy Consulting Competition 2026", note: "Finals · Team BOGO", p: 83 },
-      { f: "nscc-2026-uniqlo", t: "Location, Location, <i>LifeWear</i>", co: "National Strategy Consulting Competition 2026", note: "Uniqlo · Team BOGO", p: 79 },
-      { f: "deloitte-2026-atha", t: "ATHA: <i>AI-synced</i> retail", co: "Deloitte National Case Competition 2026", note: "Touchpoints & supply chain", p: 34 },
-      { f: "vision-2026-harborfield", t: "HarborField: a <i>better</i> straw", co: "Vision Case Competition 2026", note: "Team 7", p: 44,
-        also: { f: "vision-2026-harborfield-presented", l: "Presented version" } },
-      { f: "ardency-layerone-series-a", t: "LayerOne: <i>Series A</i> memo", co: "Ardency", note: "Investment memo", p: 70 },
-      { f: "catalyze-2025-manulife", t: "Manulife: <i>promoters</i>, not detractors", co: "Catalyze Case Competition 2025", note: "Team SWTH", p: 33 },
-      { f: "iccc-2026-small-beer", t: "Small Beer: <i>Small, but Mighty</i>", co: "Ivey Case Competition Club", note: "Application case", p: 5 },
-      { f: "aleph-group-soundbound", t: "SoundBound: <i>growth</i> plan", co: "The Aleph Group", note: "Consulting analyst case", p: 4 },
-    ]
+    decks: true // the shelf reads assets/js/decks.js
   },
   {
     id: "02",

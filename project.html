@@ -160,6 +160,7 @@
 </footer>
 
 <script src="assets/js/looks.js"></script>
+<script src="assets/js/decks.js"></script>
 <script>
   const q = new URLSearchParams(location.search).get("look");
   let idx = LOOKS.findIndex(L => L.id === q);
@@ -249,27 +250,26 @@
       <figure class="polaroid"><div class="ph">${img("", "[ slide 03 ]")}</div><figcaption class="micro muted">Exhibit 3</figcaption></figure>
     </div>
 
-    ${L.decks ? `
-    <section class="decks reveal" aria-labelledby="decks-h">
+    ${L.decks && window.DECKS ? `
+    <section class="decks reveal" id="decks" aria-labelledby="decks-h">
       <div class="spread-head">
         <div>
           <div class="micro">The files //</div>
           <h2 class="display" id="decks-h">The <i>decks</i></h2>
         </div>
-        <span class="micro muted">${L.decks.length} decks · click to open the PDF</span>
+        <span class="micro muted">${DECKS.length} decks · click one to open it</span>
       </div>
       <ul class="shelf">
-        ${L.decks.map((D, i) => `<li class="deck" style="--r:${[-1.2, .9, -.6, 1.4][i % 4]}deg;--tr:${[-4, 3, -2, 5][i % 4]}deg">
-          <a href="assets/decks/${D.f}.pdf" target="_blank" rel="noopener">
+        ${DECKS.map((D, i) => `<li class="deck" style="--r:${[-1.2, .9, -.6, 1.4][i % 4]}deg;--tr:${[-4, 3, -2, 5][i % 4]}deg">
+          <a href="deck.html?d=${D.id}">
             <div class="print"><span class="tape"></span>
-              <img src="assets/decks/covers/${D.f}.jpg" alt="Cover slide of ${strip(D.t)}" loading="lazy">
+              <img src="assets/decks/covers/${D.id}.jpg" alt="Cover slide of ${strip(D.t)}" loading="lazy">
               <div class="pages micro muted"><span>${String(i + 1).padStart(2, "0")} //</span><span>${D.p} slides</span></div>
             </div>
-            <span class="co micro">${D.co} · ${D.note}</span>
+            <span class="co micro">${D.co} ${D.year} · ${D.note}</span>
             <h3>${D.t}</h3>
-            <span class="open micro">Open deck ↗</span>
+            <span class="open micro">Read the case →</span>
           </a>
-          ${D.also ? `<a class="also micro" href="assets/decks/${D.also.f}.pdf" target="_blank" rel="noopener">${D.also.l} ↗</a>` : ""}
         </li>`).join("")}
       </ul>
     </section>` : ""}

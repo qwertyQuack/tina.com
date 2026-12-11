@@ -1,0 +1,133 @@
+/* ─────────────────────────────────────────────────────────────
+   DECKS: one entry per case competition deck.
+   Each deck gets its own page: deck.html?d=<id>
+   Files: assets/decks/<id>.pdf, cover: assets/decks/covers/<id>.jpg
+
+   problem / rec / pillars / metrics are drafted from the decks themselves.
+   learned and role are yours to write: replace the [bracketed] text.
+   ───────────────────────────────────────────────────────────── */
+window.DECKS = [
+  {
+    id: "nscc-2026-ledcor-finals",
+    t: "Ledcor: <i>Building Bridges</i>",
+    full: "Building Bridges to Connect Projects",
+    co: "National Strategy Consulting Competition", year: "2026", note: "Finals", team: "Team BOGO",
+    with: "Amanda Li, Max Bratch Dohle, Samuel Wu", role: "[Your role]", p: 83,
+    problem: "Ledcor struggles to keep and develop its apprentices. Construction work is short-term and project-based, while an apprenticeship is a multi-year commitment that is expensive for the apprentice: 63% face financial barriers and 40% drop out within two years.",
+    rec: "The Ledcor Apprenticeship Pathway: two programs rolled out over three years, with four KPI-based decision gates so expansion only happens when training progression, retention and the finances hold up.",
+    pillars: [
+      ["Ledcor Support Program", "Accessible financial support for apprentices, with forgiveness tied to their progression and to staying with Ledcor."],
+      ["One Ledcor Workforce", "Use Ledcor's other business sectors to keep apprentices working between projects and cut shortage-of-work layoffs."]
+    ],
+    metrics: [["$756K", "Saved every year"], ["3 yrs", "Phased rollout"], ["4", "KPI decision gates"]],
+    learned: "[What did this case teach you? A sentence or two on the problem, the team, or presenting in the finals.]"
+  },
+  {
+    id: "nscc-2026-uniqlo",
+    t: "Location, Location, <i>LifeWear</i>",
+    full: "Location, Location, LifeWear with Uniqlo",
+    co: "National Strategy Consulting Competition", year: "2026", note: "Uniqlo case", team: "Team BOGO",
+    with: "Amanda Li, Max Bratch Dohle, Samuel Wu", role: "[Your role]", p: 79,
+    problem: "Uniqlo's growth in Canada came from clustering stores in the same malls. Those markets are close to saturated, prime mall rents have climbed to $175–200 per square foot, and Shein and Temu make the mall trip less necessary, so the next mall store risks taking sales from the last one.",
+    rec: "Open a 7,000 sq ft Uniqlo on Banff Avenue in Banff, Alberta: a new kind of location with heavy, year-round and diverse tourist traffic that fits Uniqlo's \"Made for All\" philosophy.",
+    pillars: [
+      ["A store built for Banff", "Seasonal hero zone up front, HEATTECH and fleece in winter, AIRism in summer, and a layout that keeps visitors wandering."],
+      ["UHere Patches", "Free Banff-inspired patches (the Gondola, Johnston Canyon, Lake Louise) on select purchases, so basics become souvenirs."],
+      ["A phased launch", "Soft open in the off-season to train the team, grand opening ahead of the peak, and staff housing for a 13-person year-round team."]
+    ],
+    metrics: [["$6.3M", "Year-1 sales"], ["$0.94M", "Year-1 EBITDA"], ["3 / 3", "Bear, base and bull cases profitable"]],
+    learned: "[What did this case teach you?]"
+  },
+  {
+    id: "deloitte-2026-atha",
+    t: "ATHA: <i>AI-synced</i> retail",
+    full: "AI Optimization of Touchpoint & Supply Chain Ops",
+    co: "Deloitte National Case Competition", year: "2026", note: "Touchpoints & supply chain", team: "Team ATHA",
+    with: "", role: "[Your role]", p: 34,
+    problem: "ATHA, a Canadian luxury sportswear brand for health-conscious customers, wanted to put AI to work across its customer touchpoints and supply chain. Most fashion companies (about 73%) already use AI, but only in fragmented functions, and customers shop by activity or goal rather than by product type.",
+    rec: "AI Sync: one connected system that links a personalized shopping experience to the operations behind it.",
+    pillars: [
+      ["Style Sync", "Personalized, routine-based product recommendations built around how each customer trains and lives."],
+      ["Stock Sync", "A closed-loop machine-learning inventory engine that feeds demand back into operations."]
+    ],
+    metrics: [["$27.6M", "3-year gross benefit"], ["$15.9M", "3-year net EBITDA impact"], ["135.7%", "Year-3 cumulative ROI"]],
+    learned: "[What did this case teach you?]"
+  },
+  {
+    id: "vision-2026-harborfield",
+    t: "HarborField: a <i>better</i> straw",
+    full: "Building a Better Plastic Straw",
+    co: "Vision Case Competition", year: "2026", note: "Investment case", team: "Team 7",
+    with: "", role: "[Your role]", p: 44,
+    also: { id: "vision-2026-harborfield-presented", l: "Presented version (53 slides)" },
+    problem: "HarborField, an early-stage sustainable food-packaging company, was raising $1M for 20%. Our team had to decide whether it was the right bet over the other startups in play, like GameMetric AI and Eunoia Therapeutics.",
+    rec: "Back HarborField, and grow it on two pillars.",
+    pillars: [
+      ["PFAS & go-to-market", "Capitalize on the moat that new PFAS regulations will create in food packaging."],
+      ["Clownfish & Anemone", "Partner with Coors Light and Ocean Spray in a relationship that benefits both sides."]
+    ],
+    metrics: [["5–10%", "Lower cost of goods"], ["$60K", "Year-3 operating profit"], ["$2.1M", "Revenue by 2027"]],
+    learned: "[What did this case teach you?]"
+  },
+  {
+    id: "ardency-layerone-series-a",
+    t: "LayerOne: <i>Series A</i> memo",
+    full: "LayerOne: Series A Investment Memo",
+    co: "Ardency", year: "[Year]", note: "Investment memo", team: "",
+    with: "", role: "[Your role]", p: 70,
+    problem: "Should RedPine Ventures, already a small pre-seed investor, increase its stake in LayerOne, a generative engine optimization (GEO) platform? AI is changing search fast: about 60% of searches now end without a single click to a website.",
+    rec: "Invest in LayerOne's Series A and co-lead the round.",
+    pillars: [
+      ["Concentration is a strength", "The top 5 enterprise accounts drive over half of contract value: evidence of land-and-expand, and of the power-law revenue venture outcomes follow."],
+      ["It strengthens RedPine's thesis", "A $100K pre-seed stake can't move the fund. Co-leading the Series A creates fund-level impact in a category backed by Lightspeed, Sequoia and KP."]
+    ],
+    metrics: [["$30.2M", "Obtainable market"], ["$15.1B", "Serviceable market"], ["0.27x", "Burn multiple"]],
+    learned: "[What did this case teach you?]"
+  },
+  {
+    id: "catalyze-2025-manulife",
+    t: "Manulife: <i>promoters</i>, not detractors",
+    full: "Revolutionizing Insurance Forever",
+    co: "Catalyze Case Competition", year: "2025", note: "Customer satisfaction", team: "Team SWTH",
+    with: "", role: "[Your role]", p: 33,
+    problem: "Manulife's Net Promoter Score sat at 27. Customers pointed to long wait times, a lack of personalization and difficult online support. How could Manulife turn detractors into promoters?",
+    rec: "Fix the two moments customers feel most: getting help, and filing.",
+    pillars: [
+      ["Digital Support Overhaul", "Use similar past cases to give faster, better advice and lift customer satisfaction."],
+      ["Processing Partners", "Streamline the filing process so claims move faster and feel easier."]
+    ],
+    metrics: [["37", "NPS by 2027"], ["$23.8M", "Net profit by 2027"], ["56.2%", "Lifetime ROI"]],
+    learned: "[What did this case teach you?]"
+  },
+  {
+    id: "iccc-2026-small-beer",
+    t: "Small Beer: <i>Small, but Mighty</i>",
+    full: "Small, but Mighty",
+    co: "Ivey Case Competition Club", year: "2026", note: "Application case", team: "",
+    with: "", role: "Solo", p: 5,
+    problem: "Small Beer, a low-alcohol craft brewer, was weighing whether to diversify. The US alcohol market is shrinking, younger drinkers want moderation, and big brewers could launch their own low-ABV lines within 18–24 months.",
+    rec: "The real question is sequencing, not diversification. Capture the advantages that can't be won back later first, and only add products once scale thresholds are met.",
+    pillars: [
+      ["Focus first", "Enter three priority markets through existing relationships, with lean fixed costs and contract brewing."],
+      ["Diversify on a trigger", "Add products only once velocity holds above target for two straight quarters and volume reaches 20,000 cases by month 18."],
+      ["A 3-year roadmap", "Grow state by state toward a dominant category position and a premium acquisition."]
+    ],
+    metrics: [["18–24 mo", "Window before incumbents"], ["20,000", "Cases by month 18"], ["3", "Priority markets first"]],
+    learned: "[What did this case teach you?]"
+  },
+  {
+    id: "aleph-group-soundbound",
+    t: "SoundBound: <i>growth</i> plan",
+    full: "SoundBound: Growth Strategy",
+    co: "The Aleph Group", year: "[Year]", note: "Consulting analyst case", team: "",
+    with: "", role: "Solo", p: 4,
+    problem: "SoundBound, an app that connects music fans with local artists, couldn't reach its target LTV/CAC and was losing users to churn. The diagnosis: a product problem, not a marketing one. With too few artists on the platform, fans weren't getting enough value to stay.",
+    rec: "Expand to Vancouver rather than London, Ontario. Its dense indie-music scene fixes the supply problem and proves the model to Series A investors.",
+    pillars: [
+      ["Live events ticketing", "Organize and ticket events for local artists, giving fans a reason to come back."],
+      ["Artist subscription tier", "A paid tier for artists that rebuilds lifetime value from the supply side."]
+    ],
+    metrics: [["50K", "Users already in Toronto"], ["1", "Next city: Vancouver"], ["2", "New revenue streams"]],
+    learned: "[What did this case teach you?]"
+  }
+];
