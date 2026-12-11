@@ -63,25 +63,122 @@
     .bio__text { margin-top: 40px; }
   }
 
-  /* ───── APPROACH (ref: keywords across an image) ───── */
+  /* ───── HOW I WORK: pinboard with threads (ref: string-and-swatch moodboard) ───── */
   .approach { padding-top: clamp(100px, 12vw, 170px); }
-  .approach__frame {
-    position: relative;
-    height: clamp(460px, 46vw, 640px);
-    background: #1b1b1a;
-    color: var(--paper);
-    overflow: hidden;
+  .approach__head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  .approach__head h2 { font-size: clamp(54px, 8vw, 128px); margin-top: 6px; }
+  .approach__intro { font-family: var(--mono); font-size: 12.5px; line-height: 1.55; max-width: 320px; text-align: right; color: #3a3a36; }
+  @media (max-width: 760px) {
+    .approach__head { grid-template-columns: 1fr; }
+    .approach__intro { text-align: left; }
   }
-  .approach__frame .ph { position: absolute; inset: 0; --img: radial-gradient(120% 90% at 60% 60%, #6b6963 0%, #2a2928 55%, #121212 100%); opacity: .85; }
-  .approach__frame .ph span { position: absolute; right: 16px; bottom: 12px; }
-  .approach__intro { position: absolute; left: 28px; top: 26px; max-width: 320px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
-  .approach__h { position: absolute; left: 28px; top: 50%; font-family: var(--mono); font-size: 14px; }
-  .approach__q { position: absolute; left: 50%; top: 50%; font-family: var(--mono); font-size: 14px; }
-  .kw { position: absolute; font-family: var(--mono); font-size: 11px; opacity: 0; transition: opacity .8s var(--ease); }
-  .approach__frame.is-in .kw { opacity: .9; }
-  .approach__frame.is-in .kw:nth-of-type(2n) { transition-delay: .25s; }
-  .approach__frame.is-in .kw:nth-of-type(3n) { transition-delay: .5s; }
-  .approach__foot { position: absolute; left: 50%; bottom: 22px; font-family: var(--mono); font-size: 12.5px; line-height: 1.4; }
+
+  .pinboard {
+    position: relative;
+    height: clamp(760px, 62vw, 880px);
+    margin-top: 26px;
+    background-color: #F1EFEA;
+    background-image: var(--grain), radial-gradient(120% 90% at 50% 40%, #FAF9F6 0%, #E7E4DC 100%);
+    box-shadow: inset 0 0 0 1px rgba(20,20,20,.08);
+    overflow: hidden;
+    list-style: none;
+  }
+  .threads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+  .threads line {
+    stroke-width: 1.5; stroke-linecap: round;
+    stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+    transition: stroke-dashoffset 1.5s var(--ease), opacity .35s, stroke-width .35s;
+  }
+  .threads .shadow line { stroke: rgba(0,0,0,.12); stroke-width: 1.8; }
+  .pinboard.is-in .threads line { stroke-dashoffset: 0; }
+  .pinboard.has-focus .threads line { opacity: .18; }
+  .pinboard.has-focus .threads line.hot { opacity: 1; stroke-width: 2.4; }
+  .pinboard.has-focus .threads .shadow line.hot { opacity: 1; }
+
+  .swatch {
+    position: absolute;
+    left: var(--x); top: var(--y);
+    width: var(--w, 172px);
+    padding: 26px 16px 16px;
+    transform: translate(-50%, -50%) rotate(var(--r));
+    z-index: 2;
+    isolation: isolate;
+    cursor: default;
+    opacity: 0;
+    transition: transform .45s var(--ease), opacity .6s var(--ease);
+    transition-delay: 0s, var(--delay, 0s);
+  }
+  .pinboard.is-in .swatch { opacity: 1; }
+  .swatch:hover, .swatch:focus-within, .swatch.is-hot { transform: translate(-50%, calc(-50% - 5px)) rotate(calc(var(--r) * .4)); z-index: 4; }
+  .swatch::before { /* the material */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 22px -14px rgba(0,0,0,.45);
+  }
+  .pin {
+    position: absolute; top: -5px; left: 50%;
+    width: 11px; height: 11px; margin-left: -5.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c9c7c1 38%, #6e6c67 100%);
+    box-shadow: 1px 2px 2px rgba(0,0,0,.35);
+    z-index: 3;
+  }
+  .sw-k { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+  .sw-w { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.05; letter-spacing: -.01em; }
+  .sw-w i { font-style: italic; }
+
+  /* materials */
+  .m-paper::before { background-color: #F8F4EA; background-image: var(--grain); }
+  .m-tweed::before {
+    background-color: #B8CBD7;
+    background-image: var(--grain),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.38) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(55,80,98,.22) 0 2px, transparent 2px 6px);
+  }
+  .m-foil::before { background: linear-gradient(118deg, #9a9a97 0%, #e9e9e6 32%, #a6a6a3 52%, #dededb 74%, #8c8c89 100%); }
+  .m-mesh { color: var(--paper); }
+  .m-mesh::before { background-color: #1c1c1b; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.5px); background-size: 5px 5px; }
+  .m-pleat::before {
+    background-color: #EEE8DA;
+    background-image: var(--grain), repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 13px, rgba(255,255,255,.65) 13px 14px, transparent 14px 20px);
+  }
+  .m-tracing::before {
+    background-color: rgba(150,148,142,.42);
+    background-image: var(--grain), repeating-linear-gradient(90deg, transparent 0 36px, rgba(20,20,20,.16) 36px 37px);
+    clip-path: polygon(0 4%, 9% 0, 24% 3%, 41% 0, 62% 4%, 79% 0, 100% 3%, 98% 38%, 100% 71%, 97% 100%, 72% 96%, 46% 100%, 21% 96%, 0 100%, 2% 58%);
+    box-shadow: none;
+  }
+
+  /* photo prints: scattered between the word cards, cropped in close */
+  .swatch.print { padding: 7px 7px 16px; cursor: default; }
+  .print::before { background: #FBFAF7; }
+  .photo { position: relative; aspect-ratio: var(--ar, 1); overflow: hidden; background: #ddd; margin: 0; }
+  .photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    object-position: var(--op, 50% 50%);
+    transform: scale(var(--z, 1)); transform-origin: var(--op, 50% 50%);
+    filter: saturate(.75) contrast(1.03);
+    transition: filter .5s var(--ease), transform .8s var(--ease);
+  }
+  .swatch:hover .photo img, .swatch:focus .photo img, .swatch.is-hot .photo img { filter: none; transform: scale(calc(var(--z, 1) * 1.05)); }
+
+  .swatch.hub { --w: 290px; padding: 34px 24px 22px; }
+  .hub h3 { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: .9; letter-spacing: -.03em; margin: 2px 0 12px; }
+  .hub h3 i { font-style: italic; }
+  .hub p { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; }
+  .hub .hand { display: block; margin-top: 10px; font-size: 21px; color: var(--oxblood); transform: rotate(-2deg); }
+
+  @media (max-width: 760px) {
+    .pinboard { height: 2000px; } /* the script sets the exact height on phones */
+    .swatch { --w: 140px; padding: 22px 12px 12px; }
+    .swatch.print { padding: 5px 5px 12px; }
+    .sw-w { font-size: 19px; }
+    .swatch.hub { --w: 250px; }
+    .hub h3 { font-size: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .threads line { stroke-dashoffset: 0; }
+    .swatch { opacity: 1; }
+  }
 
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
   .principles article { border-top: 1px solid var(--ink); padding-top: 12px; }
@@ -90,9 +187,6 @@
   .principles p { font-size: 14.5px; line-height: 1.55; color: #33332f; max-width: 34ch; }
   @media (max-width: 760px) {
     .principles { grid-template-columns: 1fr; }
-    .approach__q { left: 28px; top: 60%; }
-    .approach__foot { left: 28px; }
-    .kw:nth-of-type(n+5) { display: none; }
   }
 
   /* ───── INSIDE THE SKETCHBOOK (ref: tabbed dividers) ───── */
@@ -304,21 +398,18 @@
 
   <!-- APPROACH -->
   <section class="approach wrap" aria-label="How I work">
-    <div class="approach__frame reveal" style="opacity:1;transform:none">
-      <div class="ph"><span class="micro">[ b&amp;w image — assets/img/approach.jpg ]</span></div>
-      <p class="approach__intro">Strategy built through<br>structure, insight and taste.<br>Rigour as the frame, not the finish.</p>
-      <p class="approach__h">How I work</p>
-      <p class="approach__q">Find the answer before the deck</p>
-      <span class="kw" style="left:24%;top:24%">Hypothesis-driven</span>
-      <span class="kw" style="left:16%;top:36%">Consumer insight</span>
-      <span class="kw" style="left:36%;top:41%">Brand equity</span>
-      <span class="kw" style="left:66%;top:20%">Market sizing</span>
-      <span class="kw" style="left:78%;top:33%">Visual rhythm</span>
-      <span class="kw" style="left:70%;top:64%">Ethics</span>
-      <span class="kw" style="left:24%;top:70%">Structure</span>
-      <span class="kw" style="left:84%;top:74%">Restraint</span>
-      <span class="kw" style="left:46%;top:76%">Storytelling</span>
-      <p class="approach__foot">Strategy, Fashion &amp; Beauty<br>The Sketchbook — 2026</p>
+    <div class="approach__head">
+      <div>
+        <div class="micro">Fig. 03 // How I work</div>
+        <h2 class="display">How I <i>w</i>ork</h2>
+      </div>
+      <p class="approach__intro">Strategy built through structure, insight and taste. Rigour as the frame, not the finish.</p>
+    </div>
+
+    <!-- the pinboard is drawn by the script near the bottom of this file (WAYS) -->
+    <div class="pinboard" id="pinboard">
+      <svg class="threads" id="threads" aria-hidden="true"><g class="shadow" transform="translate(1.5 2.5)"></g><g class="lines"></g></svg>
+      <ul id="swatches" style="list-style:none"></ul>
     </div>
 
     <div class="principles">
@@ -531,6 +622,151 @@
     }
     let rz;
     addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+  })();
+</script>
+<script>
+  /* ── How I work: pinboard + threads ──
+     WAYS = the cards. x / y are percentages of the board (desktop, then phone); r = tilt.
+     LINKS = extra threads between cards (every card is also tied to the centre card). */
+  (() => {
+    const WAYS = [
+      { id: "hyp",   k: "01", w: "Hypothesis-<i>driven</i>", mat: "paper",   d: [13, 19, -3],  m: [27, 28, -3] },
+      { id: "mkt",   k: "02", w: "Market <i>sizing</i>",     mat: "tracing", d: [37, 14, 2],   m: [73, 28, 3] },
+      { id: "vis",   k: "03", w: "Visual <i>rhythm</i>",     mat: "pleat",   d: [63, 17, -2],  m: [27, 43, 2] },
+      { id: "eth",   k: "04", w: "<i>Ethics</i>",            mat: "mesh",    d: [87, 22, 4],   m: [73, 43, -3] },
+      { id: "con",   k: "05", w: "Consumer <i>insight</i>",  mat: "tweed",   d: [11, 58, 3],   m: [27, 58, -2] },
+      { id: "res",   k: "06", w: "<i>Restraint</i>",         mat: "foil",    d: [89, 60, -4],  m: [73, 58, 3] },
+      { id: "brand", k: "07", w: "Brand <i>equity</i>",      mat: "foil",    d: [24, 86, -2],  m: [27, 73, 2] },
+      { id: "story", k: "08", w: "<i>Story</i>telling",      mat: "tweed",   d: [52, 89, 2],   m: [73, 73, -2] },
+      { id: "str",   k: "09", w: "<i>Structure</i>",         mat: "tracing", d: [77, 86, -3],  m: [50, 88, 2] },
+    ];
+    const HUB = { d: [50, 50, -1], m: [50, 11, -1] };
+    const LINKS = [["hyp", "mkt"], ["con", "brand"], ["vis", "res"], ["eth", "brand"], ["story", "str"], ["con", "story"], ["mkt", "eth"]];
+
+    /* PHOTOS = prints scattered between the cards. d = [x %, y %, tilt] on desktop; w / wm = width on desktop / phone.
+       ar = crop shape, z = zoom, op = where the zoom centres. to = the ways of working each photo is threaded to.
+       after = which card it follows in the phone stack. */
+    const IMG = "assets/img/how-i-work/";
+    const PHOTOS = [
+      { id: "p-team",  img: "case-comp-first-place.jpg", ar: "3 / 2", z: 1.15, op: "50% 60%", d: [29, 37, -4], w: 200, wm: 150,
+        to: ["hyp", "mkt", "story"], after: "hyp", alt: "Tina and her case competition team on stage holding first-place certificates" },
+      { id: "p-maison", img: "maison-election.jpg",     ar: "1 / 1", z: 1.35, op: "30% 50%", d: [50, 21, 5],  w: 104, wm: 96,
+        to: ["vis", "brand", "mkt"], after: "vis", alt: "Black type reading maison élection on a lime green square" },
+      { id: "p-ratelier", img: "ratelier-post.jpg",     ar: "1 / 1", z: 1.1,  op: "50% 50%", d: [73, 41, 3],  w: 170, wm: 150,
+        to: ["eth", "story", "con"], after: "eth", alt: "R'ATELIER post about fast fashion greenwashing, over a mountain of discarded clothes" },
+      { id: "p-jars",  img: "specimen-jars.jpg",         ar: "3 / 4", z: 1.25, op: "45% 70%", d: [10, 38, 2],  w: 112, wm: 120,
+        to: ["con", "hyp", "str"], after: "con", alt: "Shelves of specimen jars in a museum archive" },
+      { id: "p-pears", img: "poached-pears.jpg",         ar: "4 / 5", z: 1.6,  op: "55% 46%", d: [91, 40, -3], w: 104, wm: 110,
+        to: ["res", "vis"], after: "res", alt: "Poached pears with crushed pistachios in a ceramic bowl" },
+      { id: "p-queen", img: "elizabeth-portrait.jpg",    ar: "4 / 5", z: 1.8,  op: "50% 18%", d: [31, 69, 3],  w: 128, wm: 130,
+        to: ["brand", "story", "con"], after: "brand", alt: "Detail of Elizabeth I's coronation portrait: crown, pearls and ermine" },
+      { id: "p-resin", img: "resin-sculpture.jpg",       ar: "1 / 1", z: 1.45, op: "38% 42%", d: [67, 71, -2], w: 136, wm: 130,
+        to: ["str", "vis", "res"], after: "str", alt: "Translucent resin figure sculpture on a white plinth" },
+    ];
+    const COLORS = ["#2E2E2C", "#9FB8C7", "#D8CFB8", "#8E8C86", "#C7BFA8", "#5E5C57"];
+
+    const board = document.getElementById("pinboard");
+    const list = document.getElementById("swatches");
+    const svg = document.getElementById("threads");
+    const gLines = svg.querySelector(".lines"), gShadow = svg.querySelector(".shadow");
+    const NS = "http://www.w3.org/2000/svg";
+
+    // cards
+    list.innerHTML =
+      `<li class="swatch hub m-paper" data-id="hub"><span class="pin"></span>
+         <span class="sw-k">File_03 // the centre</span>
+         <h3>How I <i>work</i></h3>
+         <p>Find the answer before the deck.</p>
+         <span class="hand">everything ties back here</span></li>` +
+      WAYS.map(W => `<li class="swatch m-${W.mat}" data-id="${W.id}" tabindex="0">
+         <span class="pin"></span><span class="sw-k">${W.k} //</span><span class="sw-w">${W.w}</span></li>`).join("") +
+      PHOTOS.map(P => `<li class="swatch print" data-id="${P.id}" tabindex="0">
+         <span class="pin"></span>
+         <figure class="photo" style="--ar:${P.ar};--z:${P.z};--op:${P.op}"><img src="${IMG + P.img}" alt="${P.alt}" loading="lazy"></figure></li>`).join("");
+    const cards = Object.fromEntries([...list.children].map(el => [el.dataset.id, el]));
+
+    // threads: centre to every card, plus the extra links
+    const pairs = [...WAYS.map(W => ["hub", W.id]), ...LINKS, ...PHOTOS.flatMap(P => P.to.map(t => [P.id, t]))];
+    const lines = pairs.map(([a, b], i) => {
+      const mk = g => { const l = document.createElementNS(NS, "line"); g.appendChild(l); return l; };
+      const l = mk(gLines), sh = mk(gShadow);
+      l.setAttribute("stroke", COLORS[i % COLORS.length]);
+      [l, sh].forEach(x => { x.dataset.a = a; x.dataset.b = b; x.style.transitionDelay = `${i * .07}s, 0s, 0s`; });
+      return { a, b, l, sh };
+    });
+
+    function place() {
+      if (matchMedia("(max-width: 760px)").matches) placeMobile();
+      else {
+        board.style.height = "";
+        list.querySelector(".hub").style.cssText = pos(HUB.d);
+        WAYS.forEach((W, i) => cards[W.id].style.cssText = pos(W.d) + `--delay:${.15 + i * .08}s;`);
+        PHOTOS.forEach((P, i) => cards[P.id].style.cssText = pos(P.d) + `--w:${P.w}px;--delay:${.3 + i * .09}s;`);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // phones: centre card on top, then each card followed by its photo, stacked into two staggered columns
+    function placeMobile() {
+      const colW = board.clientWidth / 2, GAP = 26;
+      const hub = list.querySelector(".hub");
+      hub.style.cssText = `--x:50%;--y:0px;--r:${HUB.m[2]}deg;`;
+      hub.style.setProperty("--y", 18 + hub.offsetHeight / 2 + "px");
+      const cols = [18 + hub.offsetHeight + 44, 18 + hub.offsetHeight + 44 + 60];
+      const order = WAYS.flatMap(W => [[W, W.m[2], null], ...PHOTOS.filter(P => P.after === W.id).map(P => [P, P.d[2], P.wm])]);
+      order.forEach(([it, r, w], i) => {
+        const el = cards[it.id];
+        el.style.cssText = `--x:0px;--y:0px;--r:${r}deg;--delay:${.1 + i * .05}s;` + (w ? `--w:${Math.min(w, colW - 20)}px;` : "");
+        const h = el.offsetHeight, c = cols[0] <= cols[1] ? 0 : 1;
+        el.style.setProperty("--x", colW * c + colW / 2 + (c ? -4 : 4) * (i % 3) + "px");
+        el.style.setProperty("--y", cols[c] + h / 2 + "px");
+        cols[c] += h + GAP;
+      });
+      board.style.height = Math.max(...cols) + 14 + "px";
+    }
+    const pos = ([x, y, r]) => `--x:${x}%;--y:${y}%;--r:${r}deg;`;
+
+    // thread ends sit on each card's pin
+    function pinAt(id) {
+      const b = board.getBoundingClientRect(), p = cards[id].querySelector(".pin").getBoundingClientRect();
+      return [p.left + p.width / 2 - b.left, p.top + p.height / 2 - b.top];
+    }
+    function draw() {
+      lines.forEach(({ a, b, l, sh }) => {
+        const [x1, y1] = pinAt(a), [x2, y2] = pinAt(b);
+        const len = Math.ceil(Math.hypot(x2 - x1, y2 - y1)) + 2;
+        [l, sh].forEach(x => {
+          x.setAttribute("x1", x1); x.setAttribute("y1", y1);
+          x.setAttribute("x2", x2); x.setAttribute("y2", y2);
+          x.style.setProperty("--len", len);
+        });
+      });
+    }
+
+    // hover / focus a card: its threads light up, the rest fade
+    function focus(id) {
+      board.classList.toggle("has-focus", !!id);
+      Object.values(cards).forEach(c => c.classList.remove("is-hot"));
+      lines.forEach(({ a, b, l, sh }) => {
+        const hot = id && (a === id || b === id);
+        l.classList.toggle("hot", !!hot); sh.classList.toggle("hot", !!hot);
+        if (hot) cards[a === id ? b : a].classList.add("is-hot");
+      });
+    }
+    Object.entries(cards).forEach(([id, c]) => {
+      c.addEventListener("mouseenter", () => focus(id));
+      c.addEventListener("mouseleave", () => focus(null));
+      c.addEventListener("focus", () => focus(id));
+      c.addEventListener("blur", () => focus(null));
+    });
+
+    place();
+    // card hover lifts move the pins a little; redraw after the lift settles
+    list.addEventListener("transitionend", e => { if (e.propertyName === "transform") draw(); });
+    new ResizeObserver(place).observe(board);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { board.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.25 }).observe(board);
+    } else board.classList.add("is-in");
   })();
 </script>
 <script src="assets/js/site.js"></script>
