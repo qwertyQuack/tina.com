@@ -15,7 +15,7 @@
 <style>
   /* ───── STATEMENT ───── */
   .statement {
-    display: grid; grid-template-columns: 1fr 6fr; gap: 24px;
+    display: grid; grid-template-columns: 1fr; gap: 18px;
     padding-top: clamp(32px, 4vw, 56px);
   }
   .statement p {
@@ -87,7 +87,7 @@
     background: linear-gradient(180deg, rgba(255,255,255,.5), transparent);
     box-shadow: 0 1px 2px rgba(0,0,0,.25);
   }
-  .bio__note { position: absolute; left: 4%; bottom: -36px; font-size: 24px; color: var(--oxblood); transform: rotate(-3deg); }
+  .bio__note { position: absolute; right: 2%; bottom: -44px; text-align: right; font-size: 24px; color: var(--oxblood); transform: rotate(-3deg); }
 
   .bio__text { grid-column: 8 / span 5; grid-row: 1 / span 2; }
 
@@ -116,6 +116,13 @@
   .bio__text h2 { font-size: clamp(44px, 5vw, 74px); margin: 10px 0 26px; }
   .bio__text p { font-family: var(--serif); font-size: 19px; line-height: 1.5; margin-bottom: 16px; }
   .bio__text p i { font-style: italic; }
+  .life { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; margin-top: 46px; padding-bottom: 40px; }
+  .life .polaroid { transform: rotate(var(--r)); }
+  .life .polaroid:nth-child(2n) { margin-top: 34px; }
+  .life .polaroid:nth-child(3) { margin-top: -20px; }
+  .life .ph { aspect-ratio: 4 / 5; }
+  .life .ph img { object-position: 50% 40%; }
+  .life__note { position: absolute; left: 4%; bottom: 0; font-size: 23px; color: var(--oxblood); transform: rotate(-2deg); }
   .facts { margin-top: 30px; border-top: 1px solid var(--ink); }
   .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(20,20,20,.22); }
   .facts dd { font-family: var(--serif); font-size: 16px; text-transform: none; letter-spacing: 0; }
@@ -440,25 +447,25 @@
       <figure class="polaroid">
         <span class="tape" style="top:-9px;left:38%;transform:rotate(-4deg)"></span>
         <div class="ph micro"><img src="assets/img/headshot.jpg" alt="Portrait of Tina Jia outside on campus" loading="lazy" style="object-position:50% 25%"></div>
-        <figcaption class="micro muted">A study in contrasts</figcaption>
+        <figcaption class="micro muted">Hello, it's me</figcaption>
       </figure>
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
       <figure class="polaroid">
         <div class="ph micro"><img src="assets/img/how-i-work/specimen-jars.jpg" alt="Shelves of specimen jars in a museum archive" loading="lazy"></div>
         <figcaption class="micro muted">The things I notice</figcaption>
       </figure>
-      <span class="bio__note hand">↑ not everything I make begins with a spreadsheet.</span>
+      <span class="bio__note hand">not everything I make begins with a spreadsheet ↑</span>
     </div>
 
     <section class="exp" aria-labelledby="exp-h">
       <div class="micro" id="exp-h">Fig. 02b // Experience</div>
       <ol class="exp__list">
-        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>The Shoebox Project</h3><span class="micro muted">Growth Strategy Intern</span><p>Developed growth strategies, supported rebranding, and integrated AI into internal workflows.</p></li>
-        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>180 Degrees Consulting</h3><span class="micro muted">Senior Project Lead</span><p>Led consulting engagements spanning growth strategy, fundraising, and organizational transformation.</p></li>
-        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>The Aleph Group</h3><span class="micro muted">Consulting Analyst</span><p>Analyzed commercial performance and developed revenue growth strategies for Nourish by Medcan.</p></li>
-        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>Viridian Management Consulting</h3><span class="micro muted">Consultant</span><p>Developed go-to-market strategies through market sizing, pricing, and customer acquisition analysis.</p></li>
-        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>KAMADA Startup Solutions</h3><span class="micro muted">Business Development Intern</span><p>Conducted commercial due diligence and market research for emerging ventures.</p></li>
-        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>R'ATELIER</h3><span class="micro muted">Founder &amp; Editor-in-Chief</span><p>Built an independent fashion ethics publication, overseeing editorial strategy, creative direction, and audience growth.</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>The Shoebox Project</h3><span class="micro muted">Growth Strategy Intern</span><p>Developed growth strategies, supported rebranding, and integrated AI into internal workflows</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>180 Degrees Consulting</h3><span class="micro muted">Senior Project Lead</span><p>Led consulting engagements spanning growth strategy, fundraising, and organizational transformation</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>The Aleph Group</h3><span class="micro muted">Consulting Analyst</span><p>Analyzed commercial performance and developed revenue growth strategies for Nourish by Medcan</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>Viridian Management Consulting</h3><span class="micro muted">Consultant</span><p>Developed go-to-market strategies through market sizing, pricing, and customer acquisition analysis</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>KAMADA Startup Solutions</h3><span class="micro muted">Business Development Intern</span><p>Conducted commercial due diligence and market research for emerging ventures</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>R'ATELIER</h3><span class="micro muted">Founder &amp; Editor-in-Chief</span><p>Built an independent fashion ethics publication, overseeing editorial strategy, creative direction, and audience growth</p></li>
       </ol>
       <svg class="exp__thread" viewBox="0 0 520 150" preserveAspectRatio="xMinYMin meet" aria-label="What's next?" role="img">
         <path class="exp__stitch" d="M15 0 V 34"/>
@@ -481,6 +488,14 @@
         <div><dt class="muted">Interests</dt><dd>Strategy · Design · Culture · Consumer Behaviour</dd></div>
         <div><dt class="muted">Looking for</dt><dd>Summer 2027 internship opportunities</dd></div>
       </dl>
+
+      <div class="life">
+        <figure class="polaroid" style="--r:-3deg"><div class="ph"><img src="assets/img/life/london-bridge.jpg" alt="St Paul's dome behind a footbridge over the Thames under grey clouds" loading="lazy"></div><figcaption class="micro muted">London, under grey skies</figcaption></figure>
+        <figure class="polaroid" style="--r:2.5deg"><div class="ph"><img src="assets/img/life/chinatown-lanterns.jpg" alt="Rows of red lanterns strung over a busy street in London's Chinatown" loading="lazy"></div><figcaption class="micro muted">Lanterns, Chinatown</figcaption></figure>
+        <figure class="polaroid" style="--r:2deg"><div class="ph"><img src="assets/img/life/poached-pears.jpg" alt="Poached pears with crushed pistachios in a ceramic bowl" loading="lazy"></div><figcaption class="micro muted">Poached pears, from my kitchen</figcaption></figure>
+        <figure class="polaroid" style="--r:-2.5deg"><div class="ph"><img src="assets/img/life/runway.jpg" alt="A model in a tiered white gown and feathered hat on a runway" loading="lazy"></div><figcaption class="micro muted">From the front row</figcaption></figure>
+        <span class="life__note hand">an ongoing collection of curiosities ↗</span>
+      </div>
     </div>
   </section>
 
@@ -581,7 +596,7 @@
     const PHRASES = [
       "Tina Jia",
       "Business student chasing her curiosity",
-      "Nerd of all trades",
+      "Nerd of all trades | Always ask why",   // | forces a new line
     ];
     const HOLD = 4200;   // ms each phrase stays up
     const STEP = 62;     // ms per flap
@@ -598,6 +613,7 @@
 
     // wrap words into lines of at most `cols` characters
     function wrap(text, n) {
+      if (text.includes("|")) return text.split("|").flatMap(part => wrap(part.trim(), n));
       const lines = [];
       let line = "";
       text.toUpperCase().split(/\s+/).forEach(w => {
