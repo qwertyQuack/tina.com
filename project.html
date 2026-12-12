@@ -67,13 +67,13 @@
   .block .k b { font-family: var(--serif); font-weight: 400; font-size: 30px; font-style: italic; line-height: 1; }
   .block p { font-family: var(--serif); font-size: 18px; line-height: 1.55; }
 
-  .collage { position: relative; height: 300px; margin-top: 10px; }
+  .collage { position: relative; height: 340px; margin-top: 10px; }
   .exhibit { position: absolute; background: #fff; padding: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
   .exhibit .ph { width: 100%; height: auto; aspect-ratio: auto; }
   .exhibit .ph img { height: auto !important; object-fit: contain !important; }
   .exhibit .ph img, .strip .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: none; }
-  .exhibit:nth-child(1) { left: 0; top: 0; width: 66%; transform: rotate(-2.5deg); z-index: 1; }
-  .exhibit:nth-child(2) { right: 0; top: 118px; width: 40%; transform: rotate(3.5deg); z-index: 2; }
+  .exhibit:nth-child(1) { left: 0; top: 0; width: 60%; transform: rotate(-2.5deg); z-index: 1; }
+  .exhibit:nth-child(2) { right: 0; top: 96px; width: 50%; transform: rotate(4deg); z-index: 2; }
   .collage .hand { position: absolute; left: 34%; bottom: -26px; font-size: 24px; color: var(--oxblood); transform: rotate(-4deg); white-space: nowrap; }
 
   .metrics { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 0 16px; margin: 6px 0 34px; }
@@ -81,7 +81,7 @@
   .metrics b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -.03em; margin-bottom: 8px; }
   .margin-note { position: absolute; right: clamp(14px, 3vw, 40px); bottom: 54px; width: 170px; font-size: 23px; line-height: 1.1; color: var(--oxblood); transform: rotate(4deg); }
   .metrics:has(.metric-note) { margin-bottom: 78px; }
-  .metric-note { position: absolute; left: calc(66.6% + 18px); top: calc(100% + 6px); font-size: 23px; line-height: 1.1; color: var(--oxblood); transform: rotate(-3deg); white-space: nowrap; }
+  .metric-note { position: absolute; right: 0; left: calc(66.6% + 8px); top: calc(100% + 8px); font-size: 23px; line-height: 1.1; color: var(--oxblood); transform: rotate(-3deg); white-space: normal; }
   .margin-note svg { display: block; margin-top: 6px; }
 
   @media (max-width: 860px) {

@@ -36,7 +36,7 @@ window.LOOKS = [
     complication: "In a few days I go from knowing nothing about apprenticeships, rehab hospitals or low-alcohol beer to defending a recommendation in front of judges. It's equal parts research sprint, team sport and very late nights.",
     resolution: "I love them for three reasons: I get to explore industries I'd never otherwise touch, I meet really cool people (teammates, judges and the other teams), and I have a completely legitimate excuse to order food on UberEats.",
     impact: "Ten decks later, I've worked on fashion retail, insurance, healthcare, construction, venture capital and more. Every deck is below, each with the problem, what we recommended and what I learned.",
-    metrics: [{ v: "3", l: "First-place finishes" }, { v: "9", l: "Industries explored" }, { v: "∞", l: "UberEats orders" }],
+    metrics: [{ v: "10", l: "Decks and counting" }, { v: "9", l: "Industries explored" }, { v: "∞", l: "UberEats orders" }],
     margin: ["← every deck starts as a blank slide", ""],
     metricNote: "↑ the most important number",
 
