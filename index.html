@@ -89,7 +89,30 @@
   }
   .bio__note { position: absolute; left: 4%; bottom: -36px; font-size: 24px; color: var(--oxblood); transform: rotate(-3deg); }
 
-  .bio__text { grid-column: 8 / span 5; }
+  .bio__text { grid-column: 8 / span 5; grid-row: 1 / span 2; }
+
+  /* experience: a running stitch down the left, a stray thread at the end */
+  .exp { grid-column: 1 / span 6; grid-row: 2; margin-top: 70px; }
+  .exp__list { list-style: none; position: relative; margin-top: 22px; padding-left: 48px; }
+  .exp__list::before {
+    content: ""; position: absolute; left: 14px; top: 6px; bottom: 0; width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--oxblood) 0 11px, transparent 11px 19px);
+  }
+  .exp__item { position: relative; padding-bottom: 26px; }
+  .exp__knot { position: absolute; left: -41px; top: 4px; width: 16px; height: 16px; }
+  .exp__knot::before, .exp__knot::after {
+    content: ""; position: absolute; left: 7px; top: -1px; width: 2px; height: 18px; background: var(--oxblood); border-radius: 1px;
+  }
+  .exp__knot::before { transform: rotate(45deg); }
+  .exp__knot::after { transform: rotate(-45deg); }
+  .exp__item h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.01em; }
+  .exp__item .micro { display: block; margin: 5px 0 6px; }
+  .exp__item p { font-family: var(--serif); font-size: 17px; line-height: 1.45; max-width: 46ch; }
+  .exp__thread { display: block; width: 100%; max-width: 520px; height: auto; overflow: visible; margin-top: -6px; }
+  .exp__stitch { fill: none; stroke: var(--oxblood); stroke-width: 2; stroke-dasharray: 11 8; }
+  .exp__stray { fill: none; stroke: var(--oxblood); stroke-width: 1.5; stroke-linecap: round; opacity: .85; }
+  .exp__next { font-family: var(--hand); font-size: 34px; fill: var(--oxblood); }
+  .exp__next textPath { dominant-baseline: auto; }
   .bio__text h2 { font-size: clamp(44px, 5vw, 74px); margin: 10px 0 26px; }
   .bio__text p { font-family: var(--serif); font-size: 19px; line-height: 1.5; margin-bottom: 16px; }
   .bio__text p i { font-style: italic; }
@@ -97,7 +120,8 @@
   .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(20,20,20,.22); }
   .facts dd { font-family: var(--serif); font-size: 16px; text-transform: none; letter-spacing: 0; }
   @media (max-width: 900px) {
-    .bio__photos, .bio__text { grid-column: 1 / -1; }
+    .bio__photos, .bio__text, .exp { grid-column: 1 / -1; grid-row: auto; }
+    .exp { order: 3; }
     .bio__text { margin-top: 40px; }
   }
 
@@ -425,6 +449,23 @@
       </figure>
       <span class="bio__note hand">↑ not everything I make begins with a spreadsheet.</span>
     </div>
+
+    <section class="exp" aria-labelledby="exp-h">
+      <div class="micro" id="exp-h">Fig. 02b // Experience</div>
+      <ol class="exp__list">
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>The Shoebox Project</h3><span class="micro muted">Growth Strategy Intern</span><p>Developed growth strategies, supported rebranding, and integrated AI into internal workflows.</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>180 Degrees Consulting</h3><span class="micro muted">Senior Project Lead</span><p>Led consulting engagements spanning growth strategy, fundraising, and organizational transformation.</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>The Aleph Group</h3><span class="micro muted">Consulting Analyst</span><p>Analyzed commercial performance and developed revenue growth strategies for Nourish by Medcan.</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>Viridian Management Consulting</h3><span class="micro muted">Consultant</span><p>Developed go-to-market strategies through market sizing, pricing, and customer acquisition analysis.</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>KAMADA Startup Solutions</h3><span class="micro muted">Business Development Intern</span><p>Conducted commercial due diligence and market research for emerging ventures.</p></li>
+        <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>R'ATELIER</h3><span class="micro muted">Founder &amp; Editor-in-Chief</span><p>Built an independent fashion ethics publication, overseeing editorial strategy, creative direction, and audience growth.</p></li>
+      </ol>
+      <svg class="exp__thread" viewBox="0 0 520 150" preserveAspectRatio="xMinYMin meet" aria-label="What's next?" role="img">
+        <path class="exp__stitch" d="M15 0 V 34"/>
+        <path id="stray" class="exp__stray" d="M15 34 C 15 78, 44 104, 92 98 S 196 58, 262 80 S 390 128, 500 96"/>
+        <text class="exp__next"><textPath href="#stray" startOffset="20%">what's next?</textPath></text>
+      </svg>
+    </section>
 
     <div class="bio__text">
       <div class="micro">Fig. 02 // About me</div>
