@@ -92,13 +92,13 @@
   .bio__text { grid-column: 8 / span 5; grid-row: 1 / span 2; }
 
   /* experience: a running stitch down the left, a stray thread at the end */
-  .exp { grid-column: 1 / span 6; grid-row: 2; margin-top: 70px; }
+  .exp { grid-column: 1 / span 6; grid-row: 2; margin-top: 80px; }
   .exp__list { list-style: none; position: relative; margin-top: 22px; padding-left: 48px; }
   .exp__list::before {
-    content: ""; position: absolute; left: 14px; top: 6px; bottom: 0; width: 2px;
+    content: ""; position: absolute; left: 14px; top: 6px; bottom: 40px; width: 2px;
     background: repeating-linear-gradient(to bottom, var(--oxblood) 0 11px, transparent 11px 19px);
   }
-  .exp__item { position: relative; padding-bottom: 26px; }
+  .exp__item { position: relative; padding-bottom: 32px; }
   .exp__knot { position: absolute; left: -41px; top: 4px; width: 16px; height: 16px; }
   .exp__knot::before, .exp__knot::after {
     content: ""; position: absolute; left: 7px; top: -1px; width: 2px; height: 18px; background: var(--oxblood); border-radius: 1px;
@@ -116,13 +116,22 @@
   .bio__text h2 { font-size: clamp(44px, 5vw, 74px); margin: 10px 0 26px; }
   .bio__text p { font-family: var(--serif); font-size: 19px; line-height: 1.5; margin-bottom: 16px; }
   .bio__text p i { font-style: italic; }
-  .life { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; margin-top: 46px; padding-bottom: 40px; }
-  .life .polaroid { transform: rotate(var(--r)); }
-  .life .polaroid:nth-child(2n) { margin-top: 34px; }
-  .life .polaroid:nth-child(3) { margin-top: -20px; }
-  .life .ph { aspect-ratio: 4 / 5; }
-  .life .ph img { object-position: 50% 40%; }
-  .life__note { position: absolute; left: 4%; bottom: 0; font-size: 23px; color: var(--oxblood); transform: rotate(-2deg); }
+  .life { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 40px; padding-bottom: 36px; align-items: start; }
+  .life .polaroid { transform: rotate(var(--r)); padding: 8px 8px 26px; }
+  .life .polaroid figcaption { margin-top: 8px; }
+  .life .polaroid:nth-child(1) { grid-column: 1 / span 4; }
+  .life .polaroid:nth-child(1) .ph { aspect-ratio: 3 / 2; }
+  .life .polaroid:nth-child(1) img { object-position: 50% 62%; }
+  .life .polaroid:nth-child(2) { grid-column: 5 / span 2; margin-top: 22px; }
+  .life .polaroid:nth-child(2) .ph { aspect-ratio: 2 / 3; }
+  .life .polaroid:nth-child(3) { grid-column: 1 / span 2; margin-top: -6px; }
+  .life .polaroid:nth-child(3) .ph { aspect-ratio: 3 / 4; }
+  .life .polaroid:nth-child(4) { grid-column: 3 / span 4; margin-top: -60px; }
+  .life .polaroid:nth-child(4) .ph { aspect-ratio: 3 / 2; }
+  .life .polaroid:nth-child(4) img { object-position: 50% 30%; }
+  .life .ph { position: relative; height: auto; overflow: hidden; }
+  .life .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .life__note { position: absolute; left: 2%; bottom: 0; font-size: 23px; color: var(--oxblood); transform: rotate(-2deg); }
   .facts { margin-top: 30px; border-top: 1px solid var(--ink); }
   .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(20,20,20,.22); }
   .facts dd { font-family: var(--serif); font-size: 16px; text-transform: none; letter-spacing: 0; }
@@ -467,11 +476,6 @@
         <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>KAMADA Startup Solutions</h3><span class="micro muted">Business Development Intern</span><p>Conducted commercial due diligence and market research for emerging ventures</p></li>
         <li class="exp__item"><span class="exp__knot" aria-hidden="true"></span><h3>R'ATELIER</h3><span class="micro muted">Founder &amp; Editor-in-Chief</span><p>Built an independent fashion ethics publication, overseeing editorial strategy, creative direction, and audience growth</p></li>
       </ol>
-      <svg class="exp__thread" viewBox="0 0 520 150" preserveAspectRatio="xMinYMin meet" aria-label="What's next?" role="img">
-        <path class="exp__stitch" d="M15 0 V 34"/>
-        <path id="stray" class="exp__stray" d="M15 34 C 15 78, 44 104, 92 98 S 196 58, 262 80 S 390 128, 500 96"/>
-        <text class="exp__next"><textPath href="#stray" startOffset="20%">what's next?</textPath></text>
-      </svg>
     </section>
 
     <div class="bio__text">
