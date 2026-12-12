@@ -67,13 +67,13 @@
   .block .k b { font-family: var(--serif); font-weight: 400; font-size: 30px; font-style: italic; line-height: 1; }
   .block p { font-family: var(--serif); font-size: 18px; line-height: 1.55; }
 
-  .collage { position: relative; height: 340px; margin-top: 10px; }
+  .collage { position: relative; height: 400px; margin-top: 10px; }
   .exhibit { position: absolute; background: #fff; padding: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
   .exhibit .ph { width: 100%; height: auto; aspect-ratio: auto; }
   .exhibit .ph img { height: auto !important; object-fit: contain !important; }
   .exhibit .ph img, .strip .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: none; }
-  .exhibit:nth-child(1) { left: 0; top: 0; width: 60%; transform: rotate(-2.5deg); z-index: 1; }
-  .exhibit:nth-child(2) { right: 0; top: 96px; width: 50%; transform: rotate(4deg); z-index: 2; }
+  .exhibit:nth-child(1) { left: -2%; top: 0; width: 80%; transform: rotate(-2.5deg); z-index: 1; }
+  .exhibit:nth-child(2) { right: -2%; top: 168px; width: 68%; transform: rotate(4deg); z-index: 2; }
   .collage .hand { position: absolute; left: 34%; bottom: -26px; font-size: 24px; color: var(--oxblood); transform: rotate(-4deg); white-space: nowrap; }
 
   .metrics { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 0 16px; margin: 6px 0 34px; }
@@ -133,6 +133,9 @@
   .team .polaroid:nth-child(2) { transform: rotate(1.2deg) translateY(18px); }
   .team .ph { aspect-ratio: 4 / 3; }
   @media (max-width: 760px) { .team { grid-template-columns: 1fr; } }
+
+  .shelf-note { display: block; position: relative; z-index: 5; font-size: 26px; color: var(--oxblood); transform: rotate(-2deg); margin: 0 0 40px 4px; }
+  .shelf-note--end { text-align: right; margin: 12px 4px 0 0; transform: rotate(2deg); }
 
   /* prev / next folders */
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 110px; }
@@ -261,7 +264,7 @@
         <div class="collage">
           <figure class="exhibit"><span class="tape" style="top:-10px;left:30%;transform:rotate(-3deg)"></span><div class="ph">${img(ex(0).src, "[ exhibit — chart or slide ]")}</div></figure>
           <figure class="exhibit"><span class="tape" style="top:-10px;right:20%;transform:rotate(5deg)"></span><div class="ph" style="--img:linear-gradient(140deg,#9d9a92,#e0ddd5)">${img(ex(1).src, "[ exhibit ]")}</div></figure>
-          <span class="hand">${L.margin[0]}</span>
+          ${L.margin[0] ? `<span class="hand">${L.margin[0]}</span>` : ""}
         </div>
         <span class="page__no micro muted">p. ${L.id}a</span>
       </section>
@@ -297,8 +300,9 @@
           <div class="micro">The files //</div>
           <h2 class="display" id="decks-h">The <i>decks</i></h2>
         </div>
-        <span class="micro muted">${DECKS.length} decks · click one to open it</span>
+        <span class="micro muted">${DECKS.length} decks · newest first, oldest last · click one to open it</span>
       </div>
+      <span class="shelf-note hand">newest ↓</span>
       <ul class="shelf">
         ${DECKS.map((D, i) => `<li class="deck" style="--r:${[-1.2, .9, -.6, 1.4][i % 4]}deg;--tr:${[-4, 3, -2, 5][i % 4]}deg">
           <a href="deck.html?d=${D.id}">
@@ -312,6 +316,7 @@
           </a>
         </li>`).join("")}
       </ul>
+      <span class="shelf-note shelf-note--end hand">↑ oldest</span>
     </section>` : ""}
 
     <nav class="pager" aria-label="More work">

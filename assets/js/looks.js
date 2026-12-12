@@ -37,7 +37,7 @@ window.LOOKS = [
     resolution: "I love them for three reasons: I get to explore industries I'd never otherwise touch, I meet really cool people (teammates, judges and the other teams), and I have a completely legitimate excuse to order food on UberEats.",
     impact: "Ten decks later, I've worked on fashion retail, insurance, healthcare, construction, venture capital and more. Every deck is below, each with the problem, what we recommended and what I learned.",
     metrics: [{ v: "10", l: "Decks and counting" }, { v: "9", l: "Industries explored" }, { v: "∞", l: "UberEats orders" }],
-    margin: ["← every deck starts as a blank slide", ""],
+    margin: ["", ""],
     metricNote: "↑ the most important number",
 
     // slides shown in "In brief": first two pinned on the left page, the rest in the strip below
