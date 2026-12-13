@@ -320,6 +320,13 @@
     it.querySelector("a").addEventListener("focus", () => setActive(i));
   });
   index.addEventListener("mouseleave", () => setActive(-1));
+  // the file-type stamp sits just under each card's description, however many lines it wraps to
+  const placeStamps = () => document.querySelectorAll(".folder__front").forEach(f => {
+    const d = f.querySelector(".front__desc"), st = f.querySelector(".front__stamp");
+    if (!d || !st || d.offsetParent !== f) return;
+    st.style.top = Math.max(224, d.offsetTop + d.offsetHeight + 26) + "px";
+  });
+  placeStamps(); addEventListener("resize", placeStamps); document.fonts && document.fonts.ready.then(placeStamps);
 </script>
 <script src="assets/js/site.js"></script>
 </body>
