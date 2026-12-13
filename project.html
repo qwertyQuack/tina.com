@@ -259,27 +259,46 @@
   // a little brass cat charm that sits between the books
   const CAT = `
           <li class="trinket">
-            <button class="cat" type="button" aria-label="A silver cat charm. Click it and it grooms itself.">
+            <button class="cat" type="button" aria-label="A black-and-white cat charm. Click it and it grooms itself.">
               <svg viewBox="0 0 80 120" width="96" height="144" aria-hidden="true">
                 <defs>
                   <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#D9DCE0"/><stop offset=".7" stop-color="#9DA3AA"/><stop offset="1" stop-color="#6E747B"/>
+                    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#D9DCE0"/><stop offset="1" stop-color="#7C828A"/>
                   </linearGradient>
                 </defs>
-                <circle cx="40" cy="9" r="6" fill="none" stroke="url(#silver)" stroke-width="2.4"/>
-                <path d="M40 15 V22" stroke="url(#silver)" stroke-width="2"/>
-                <path d="M58 108 C 76 104, 76 84, 66 78" fill="none" stroke="url(#silver)" stroke-width="5" stroke-linecap="round"/>
-                <path d="M24 110 C 18 92, 22 72, 32 62 L 48 62 C 58 72, 62 92, 56 110 Z" fill="url(#silver)"/>
-                <g class="cat__head">
-                  <path d="M24 48 L 25 26 L 34 36 L 46 36 L 55 26 L 56 48 C 56 60, 48 66, 40 66 C 32 66, 24 60, 24 48 Z" fill="url(#silver)"/>
-                  <path class="cat__eyes" d="M33 47 q 2.5 -2.5 5 0 M42 47 q 2.5 -2.5 5 0" fill="none" stroke="#3d4248" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M38.5 53 L 41.5 53 L 40 55 Z" fill="#B3261E"/>
-                  <path d="M30 54 H 22 M30 57 H 23 M50 54 H 58 M50 57 H 57" stroke="#3d4248" stroke-width=".9" stroke-linecap="round"/>
-                  <path class="cat__tongue" d="M38.6 56 q 1.4 3 2.8 0 Z" fill="#E58A93"/>
-                  <path d="M29 30 L 30 40" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+                <!-- silver jump ring: it is still a charm -->
+                <circle cx="40" cy="8" r="5.5" fill="none" stroke="url(#silver)" stroke-width="2.4"/>
+                <path d="M40 13.5 V24" stroke="url(#silver)" stroke-width="2"/>
+                <g stroke="#C9CDD2" stroke-width="1.1" stroke-linejoin="round">
+                  <!-- fluffy black tail curled round the front -->
+                  <path d="M50 114 C 34 118, 12 116, 8 104 C 5 95, 10 88, 16 90 C 13 96, 16 104, 28 106 C 38 107, 46 106, 52 104 Z" fill="#161616"/>
+                  <!-- body: black coat -->
+                  <path d="M22 110 C 14 96, 15 78, 27 66 L 53 66 C 65 78, 66 96, 58 110 Z" fill="#161616"/>
+                  <!-- white bib and chest -->
+                  <path d="M29 64 C 26 76, 30 90, 33 108 L 47 108 C 50 90, 54 76, 51 64 C 46 70, 34 70, 29 64 Z" fill="#F4F1EA"/>
                 </g>
-                <path class="cat__paw" d="M44 106 C 46 92, 48 80, 46 66" fill="none" stroke="url(#silver)" stroke-width="7" stroke-linecap="round"/>
-                <path d="M33 110 V 100 M47 110 V 100" stroke="#6E747B" stroke-width="1.4" stroke-linecap="round"/>
+                <!-- fur ticks on the coat -->
+                <path d="M19 84 l-3 -1 M18 92 l-3 0 M19 100 l-3 1 M61 84 l3 -1 M62 92 l3 0 M61 100 l3 1 M33 80 l2 2 M46 80 l-2 2 M36 90 l2 2 M44 90 l-2 2" stroke="#BDB8AE" stroke-width="1" stroke-linecap="round"/>
+                <!-- white front paws -->
+                <ellipse cx="35" cy="109" rx="5" ry="3.2" fill="#F4F1EA" stroke="#C9CDD2" stroke-width=".9"/>
+                <ellipse cx="45" cy="109" rx="5" ry="3.2" fill="#F4F1EA" stroke="#C9CDD2" stroke-width=".9"/>
+                <g class="cat__head">
+                  <path d="M23 50 L 23 25 L 34 35 L 46 35 L 57 25 L 57 50 C 57 62, 49 68, 40 68 C 31 68, 23 62, 23 50 Z" fill="#161616" stroke="#C9CDD2" stroke-width="1.1" stroke-linejoin="round"/>
+                  <path d="M26 31 L 26.5 40 L 31.5 36 Z M54 31 L 53.5 40 L 48.5 36 Z" fill="#C98B86"/>
+                  <!-- white blaze down the face -->
+                  <path d="M40 37 C 37 44, 31 50, 29 57 C 32 65, 48 65, 51 57 C 49 50, 43 44, 40 37 Z" fill="#F4F1EA"/>
+                  <g class="cat__eyes">
+                    <ellipse cx="33" cy="48" rx="3.6" ry="3.4" fill="#8DBE5A"/><ellipse cx="47" cy="48" rx="3.6" ry="3.4" fill="#8DBE5A"/>
+                    <ellipse cx="33.4" cy="48.3" rx="1.5" ry="2.4" fill="#111"/><ellipse cx="47.4" cy="48.3" rx="1.5" ry="2.4" fill="#111"/>
+                    <circle cx="34.4" cy="46.9" r=".8" fill="#fff"/><circle cx="48.4" cy="46.9" r=".8" fill="#fff"/>
+                  </g>
+                  <path d="M38.3 54.5 L 41.7 54.5 L 40 56.6 Z" fill="#E7A0A6"/>
+                  <path d="M40 56.6 V 58 M40 58 q -2 1.6 -3.6 .4 M40 58 q 2 1.6 3.6 .4" fill="none" stroke="#9B8F86" stroke-width=".8" stroke-linecap="round"/>
+                  <path d="M31 56 H 18 M31 58.5 H 19 M49 56 H 62 M49 58.5 H 61" stroke="#D9DCE0" stroke-width=".7" stroke-linecap="round"/>
+                  <path class="cat__tongue" d="M38.8 58.6 q 1.2 2.8 2.4 0 Z" fill="#E58A93"/>
+                </g>
+                <!-- the grooming paw (white, like the others) -->
+                <path class="cat__paw" d="M45 106 C 47 92, 49 80, 46 64" fill="none" stroke="#F4F1EA" stroke-width="7" stroke-linecap="round"/>
               </svg>
             </button>
             <span class="trinket__note hand">&uarr; click me, I'll groom myself</span>
