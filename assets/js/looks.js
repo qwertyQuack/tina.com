@@ -134,7 +134,8 @@ window.LOOKS = [
       { page: "Kitchen & table", note: "eat first, photograph second (usually)", doodle: "table", items: [
         ["charcuterie", "assembled with care", "print", 4, ""], ["radish-toast", "radish toast, peppered", "torn", 3, "1/1"],
         ["oysters", "oysters, mignonette on the side", "bare", 2, "3/4"], ["kitchen-line", "the line at Linh Cafe", "kraft", 3, "5/4"],
-        ["melon", "a melon, proudly displayed", "print", 2, "2/3"] ] },
+        ["melon", "a melon, proudly displayed", "print", 2, "2/3"], ["the-pass", "the pass at The Lunch Lady", "print", 4, "4/5"],
+        ["receipt", "egg coffee and bún riêu, kept", "bare", 3, "3/4"] ] },
       { page: "Friends, cats & me", note: "the good stuff", doodle: "me", items: [
         ["nscc-booth-1", "NSCC 2026, photo booth round one", "print", 5, ""], ["nscc-booth-2", "…and round two", "bare", 4, ""],
         ["tabby-and-me", "me and the boss", "print", 4, "4/3"], ["guitar", "my Fender Stratocaster", "torn", 3, "4/5"],

@@ -192,6 +192,7 @@
   .scrap--bare { box-shadow: 0 10px 20px rgba(40,25,10,.28); }
   .scrap--bare figcaption { position: absolute; left: -6px; right: -6px; top: calc(100% + 6px); color: #B3261E; font-size: 21px; transform: rotate(-3deg); }
   .scrap--pressed { mix-blend-mode: multiply; }
+  .dd-ink { display: block; height: auto; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; opacity: .9; }
   .scrap--pressed figcaption { text-align: center; color: #4F6B4A; margin-top: -6px; }
   /* tapes, clips and pins */
   .tp { position: absolute; top: -13px; width: 92px; height: 26px; transform: rotate(var(--r)); z-index: 3; box-shadow: 0 1px 2px rgba(0,0,0,.1);
@@ -231,16 +232,24 @@
   .cat { display: block; background: none; border: 0; padding: 0; cursor: pointer; transform: none; transform-origin: bottom center; transition: transform .5s var(--ease); }
   .cat:hover { transform: rotate(3deg); }
   .cat svg { display: block; overflow: visible; }
-  .cat__head { transform-box: fill-box; transform-origin: 50% 90%; }
-  .cat__paw, .cat__tongue { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
-  .cat.is-grooming .cat__head { animation: groomHead 2.4s ease-in-out; }
-  .cat.is-grooming .cat__paw { animation: groomPaw 2.4s ease-in-out; }
-  .cat.is-grooming .cat__tongue { animation: groomTongue 2.4s steps(1); }
-  .cat.is-grooming .cat__eyes { animation: groomEyes 2.4s steps(1); }
-  @keyframes groomHead { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-14deg) translateY(2px); } 30% { transform: rotate(-6deg) translateY(4px); } 45% { transform: rotate(-16deg) translateY(2px); } 60% { transform: rotate(-6deg) translateY(4px); } 80% { transform: rotate(-12deg); } }
-  @keyframes groomPaw { 0%,100% { opacity: 0; transform: rotate(0); } 10%,85% { opacity: 1; } 25%,55% { transform: rotate(-10deg) translateY(-4px); } 40%,70% { transform: rotate(4deg); } }
-  @keyframes groomTongue { 0%,10%,90%,100% { opacity: 0; } 20%,50% { opacity: 1; } 35%,65% { opacity: 0; } 70% { opacity: 1; } }
-  @keyframes groomEyes { 0%,100% { opacity: 1; } 12%,88% { opacity: .35; } }
+  /* groom: paw comes up, a few licks with eyes shut, then two wipes over the face */
+  .cat__head { transform-box: view-box; transform-origin: 50px 78px; }
+  .cat__paw { opacity: 0; transform-box: view-box; transform-origin: 60px 106px; transform: rotate(30deg); }
+  .cat__shut, .cat__tongue { opacity: 0; }
+  .cat.is-grooming .cat__head { animation: groomHead 3.2s ease-in-out; }
+  .cat.is-grooming .cat__paw { animation: groomPaw 3.2s ease-in-out; }
+  .cat.is-grooming .cat__foot { animation: groomFoot 3.2s steps(1); }
+  .cat.is-grooming .cat__tongue { animation: groomTongue 3.2s steps(1); }
+  .cat.is-grooming .cat__eyes { animation: groomEyes 3.2s steps(1); }
+  .cat.is-grooming .cat__shut { animation: groomShut 3.2s steps(1); }
+  @keyframes groomPaw { 0% { opacity: 0; transform: rotate(30deg); } 4% { opacity: 1; } 12% { transform: rotate(0); } 18% { transform: rotate(-3deg); } 24% { transform: rotate(1deg); } 30% { transform: rotate(-3deg); } 36% { transform: rotate(1deg); } 42% { transform: rotate(0); }
+    52% { transform: rotate(-20deg) translateY(-11px); } 60% { transform: rotate(-4deg) translateY(-1px); } 70% { transform: rotate(-20deg) translateY(-11px); } 78% { transform: rotate(0); } 92% { opacity: 1; transform: rotate(30deg); } 96%,100% { opacity: 0; transform: rotate(30deg); } }
+  @keyframes groomFoot { 0% { opacity: 1; } 4% { opacity: 0; } 94% { opacity: 1; } }
+  @keyframes groomHead { 0%,100% { transform: rotate(0); } 12% { transform: rotate(-5deg) translateY(3px); } 18%,30% { transform: rotate(-7deg) translateY(4px); } 24%,36% { transform: rotate(-4deg) translateY(2px); } 42% { transform: rotate(-6deg) translateY(3px); }
+    52% { transform: rotate(-15deg) translateY(4px); } 60% { transform: rotate(-8deg) translateY(2px); } 70% { transform: rotate(-15deg) translateY(4px); } 80% { transform: rotate(-3deg); } }
+  @keyframes groomTongue { 0%,14% { opacity: 0; } 16% { opacity: 1; } 20% { opacity: 0; } 22% { opacity: 1; } 26% { opacity: 0; } 28% { opacity: 1; } 32% { opacity: 0; } 34% { opacity: 1; } 38%,100% { opacity: 0; } }
+  @keyframes groomEyes { 0% { opacity: 1; } 12% { opacity: 0; } 82% { opacity: 1; } }
+  @keyframes groomShut { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 0; } }
   .trinket__note { position: absolute; left: 50%; top: calc(100% + 18px); transform: translateX(-30%) rotate(-3deg); white-space: nowrap; font-size: 22px; color: #E5786C; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .cat.is-grooming * { animation: none !important; } }
   .book-spine.is-leaning { margin: 0 4px 0 26px; }
@@ -326,30 +335,41 @@
   // trinkets that sit between the books: a cat (click it and it grooms itself), a die and a seashell
   const CAT = `
           <li class="trinket">
-            <button class="cat" type="button" aria-label="A black-and-white cat. Click it and it grooms itself.">
+            <button class="cat" type="button" aria-label="A Russian Blue cat. Click it and it grooms itself.">
               <svg viewBox="0 0 100 140" width="104" height="146" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rbFur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3AFBC"/><stop offset=".55" stop-color="#7F8C9A"/><stop offset="1" stop-color="#5D6977"/></linearGradient>
+                  <radialGradient id="rbHead" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#AEB9C5"/><stop offset=".6" stop-color="#83909E"/><stop offset="1" stop-color="#5F6B79"/></radialGradient>
+                </defs>
                 <ellipse cx="54" cy="138.5" rx="40" ry="2.4" fill="#000" opacity=".55"/>
-                <path d="M68 135 C 92 135, 98 112, 86 96" fill="none" stroke="#141414" stroke-width="10" stroke-linecap="round"/>
-                <path d="M30 139.5 C 21 120, 22 96, 34 80 C 40 73, 60 73, 66 80 C 78 96, 79 120, 70 139.5 Z" fill="#141414"/>
-                <path d="M42 77 C 39 94, 43 112, 50 124 C 57 112, 61 94, 58 77 C 54 81, 46 81, 42 77 Z" fill="#F4F1EA"/>
+                <path d="M68 135 C 92 135, 98 112, 86 96" fill="none" stroke="#6C7886" stroke-width="10" stroke-linecap="round"/>
+                <path d="M30 139.5 C 21 120, 22 96, 34 80 C 40 73, 60 73, 66 80 C 78 96, 79 120, 70 139.5 Z" fill="url(#rbFur)"/>
+                <path d="M40 84 q 10 6 20 0 M37 100 q 3 -2 5 1 M62 98 q 2 -2 5 0" fill="none" stroke="#B9C3CE" stroke-width="1" opacity=".6" stroke-linecap="round"/>
+                <ellipse cx="43" cy="136" rx="6.5" ry="3.8" fill="#8C98A5"/>
+                <ellipse class="cat__foot" cx="57" cy="136" rx="6.5" ry="3.8" fill="#8C98A5"/>
                 <g class="cat__head">
-                  <path d="M31 54 L 30 29 L 44 42 Z M69 54 L 70 29 L 56 42 Z" fill="#141414"/>
-                  <path d="M33.5 46 L 33 35 L 40.5 42 Z M66.5 46 L 67 35 L 59.5 42 Z" fill="#D9A0A0"/>
-                  <ellipse cx="50" cy="58" rx="21" ry="18" fill="#141414"/>
-                  <ellipse cx="50" cy="67" rx="9" ry="7" fill="#F4F1EA"/>
+                  <path d="M31 54 L 29 27 L 45 41 Z M69 54 L 71 27 L 55 41 Z" fill="#76838F"/>
+                  <path d="M33.5 46 L 32.5 33 L 41 41.5 Z M66.5 46 L 67.5 33 L 59 41.5 Z" fill="#C9A3B5"/>
+                  <ellipse cx="50" cy="58" rx="21" ry="18" fill="url(#rbHead)"/>
+                  <ellipse cx="50" cy="67" rx="9.5" ry="7" fill="#9AA6B2"/>
                   <g class="cat__eyes">
-                    <ellipse cx="42" cy="55" rx="4" ry="4.2" fill="#9CCB5F"/><ellipse cx="58" cy="55" rx="4" ry="4.2" fill="#9CCB5F"/>
-                    <ellipse cx="42" cy="55.3" rx="1.3" ry="3.1" fill="#0d0d0d"/><ellipse cx="58" cy="55.3" rx="1.3" ry="3.1" fill="#0d0d0d"/>
-                    <circle cx="43.2" cy="53.6" r=".9" fill="#fff"/><circle cx="59.2" cy="53.6" r=".9" fill="#fff"/>
+                    <ellipse cx="42" cy="55" rx="4.3" ry="4.4" fill="#5FBF5A"/><ellipse cx="58" cy="55" rx="4.3" ry="4.4" fill="#5FBF5A"/>
+                    <ellipse cx="42" cy="55.3" rx="1.3" ry="3.2" fill="#0d0d0d"/><ellipse cx="58" cy="55.3" rx="1.3" ry="3.2" fill="#0d0d0d"/>
+                    <circle cx="43.3" cy="53.6" r=".9" fill="#fff"/><circle cx="59.3" cy="53.6" r=".9" fill="#fff"/>
                   </g>
-                  <path d="M47.8 63.5 L 52.2 63.5 L 50 66.2 Z" fill="#E79AA3"/>
-                  <path d="M50 66.2 V 68 M50 68 q -2.3 1.8 -4.2 .4 M50 68 q 2.3 1.8 4.2 .4" fill="none" stroke="#8a8178" stroke-width=".9" stroke-linecap="round"/>
-                  <path d="M41 66 H 25 M41 69 H 26 M59 66 H 75 M59 69 H 74" stroke="#cfcac0" stroke-width=".8" stroke-linecap="round"/>
-                  <path class="cat__tongue" d="M48.6 69 q 1.4 3.4 2.8 0 Z" fill="#E58A93"/>
+                  <path class="cat__shut" d="M37.5 55.5 q 4.5 3 9 0 M53.5 55.5 q 4.5 3 9 0" fill="none" stroke="#2b2f36" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M47.8 63.5 L 52.2 63.5 L 50 66.2 Z" fill="#5C6470"/>
+                  <path d="M50 66.2 V 68 M50 68 q -2.3 1.8 -4.2 .4 M50 68 q 2.3 1.8 4.2 .4" fill="none" stroke="#4a525d" stroke-width=".9" stroke-linecap="round"/>
+                  <path d="M41 66 H 25 M41 69 H 26 M59 66 H 75 M59 69 H 74" stroke="#dfe4ea" stroke-width=".7" stroke-linecap="round"/>
+                  <path class="cat__tongue" d="M48.2 68.6 q 1.8 4.6 3.6 0 Z" fill="#E58A93"/>
                 </g>
-                <ellipse cx="43" cy="136" rx="6.5" ry="3.8" fill="#F4F1EA"/>
-                <ellipse cx="57" cy="136" rx="6.5" ry="3.8" fill="#F4F1EA"/>
-                <path class="cat__paw" d="M57 132 C 59 112, 60 92, 55 72" fill="none" stroke="#F4F1EA" stroke-width="8" stroke-linecap="round"/>
+                <g class="cat__paw">
+                  <path d="M60 104 C 64 92, 62 80, 56 74" fill="none" stroke="#4E5966" stroke-width="10.6" stroke-linecap="round"/>
+                  <path d="M60 104 C 64 92, 62 80, 56 74" fill="none" stroke="#AEB9C5" stroke-width="8.6" stroke-linecap="round"/>
+                  <ellipse cx="55" cy="72.5" rx="5.8" ry="4.8" fill="#B8C2CD" stroke="#4E5966" stroke-width=".9"/>
+                  <path d="M51.5 70 v 2.5 M55 69 v 2.8 M58.5 70 v 2.5" stroke="#6F7B88" stroke-width=".7" stroke-linecap="round"/>
+                  <ellipse cx="55.6" cy="73.4" rx="2.4" ry="1.8" fill="#C9A3B5"/>
+                </g>
               </svg>
             </button>
             <span class="trinket__note hand">&uarr; click me, I'll groom myself</span>
@@ -455,15 +475,29 @@
       ${brush([[4, 14], [16, 58], [-10, 92], [14, 132], [36, 168]], .6, 3.6, 2)}${brush(jit([[6, 20], [18, 62], [-6, 96], [18, 136], [38, 162]], 5, 5), .3, 1.4, 6)}${brush([[0, 70], [-14, 64], [-10, 54], [2, 60], [-4, 76], [10, 84]], .3, 1.6, 8)}
       ${brush([[-8, 90], [-40, 76], [-58, 58], [-40, 52], [-14, 70], [-6, 88]], .6, 2.6, 4, true)}</g></svg>`;
   };
-  const flower = (x, y, s, rot, c = "#1d1a18", v = "blossom") => v === "rose" ? rose(x, y, s, rot, c) : blossom(x, y, s * 1.15, rot, c);
+  // the flowers are your two reference drawings, with the ink lifted off the paper so it can take any ink colour
+  const flower = (x, y, s, rot, c = "#1d1a18", v = "blossom") => v === "rose"
+    ? `<span class="dd dd-ink" style="left:${x}%;top:${y}%;width:${s * 1.1}px;aspect-ratio:560/700;rotate:${rot}deg;background:${c};--m:url(assets/img/after-hours/ink-rose.png)"></span>`
+    : `<span class="dd dd-ink" style="left:${x}%;top:${y}%;width:${s * .8}px;aspect-ratio:330/760;rotate:${rot}deg;background:${c};--m:url(assets/img/after-hours/ink-blossom.png)"></span>`;
+  // makeup swatches: lipstick swipes, a blush pan dab and eyeshadow finger smears
+  let SW = 0;
+  const swatch = (x, y, kind, cols, rot = 0) => {
+    const id = "sw" + (SW++);
+    const grad = (c, i) => `<linearGradient id="${id}g${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".7" stop-color="${c}" stop-opacity=".8"/><stop offset="1" stop-color="${c}" stop-opacity=".25"/></linearGradient>`;
+    let body = "", w = 220, h = 150;
+    if (kind === "lip") body = cols.map((c, i) => `<path d="M14 ${22 + i * 30} q 6 -12 26 -12 L 190 ${8 + i * 30} q 14 4 10 14 L 196 ${30 + i * 30} L 32 ${36 + i * 30} q -22 0 -18 -14Z" fill="url(#${id}g${i})" filter="url(#wc)"/><path d="M40 ${18 + i * 30} L 170 ${14 + i * 30}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`).join("");
+    else if (kind === "pan") { w = 170; h = 170; body = cols.map((c, i) => `<circle cx="${60 + i * 50}" cy="${70 + (i % 2) * 34}" r="${44 - i * 4}" fill="${c}" opacity=".55" filter="url(#bleed)"/><circle cx="${60 + i * 50}" cy="${70 + (i % 2) * 34}" r="${30 - i * 4}" fill="${c}" opacity=".45" filter="url(#wc)"/>`).join(""); }
+    else body = cols.map((c, i) => `<path d="M${16 + i * 46} 120 C ${10 + i * 46} 80, ${30 + i * 46} 30, ${34 + i * 46} 16 C ${44 + i * 46} 30, ${50 + i * 46} 80, ${44 + i * 46} 124 Z" fill="${c}" opacity=".78" filter="url(#wc)"/><path d="M${28 + i * 46} 100 l 3 -60" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`).join("");
+    return `<svg class="dd" style="left:${x}%;top:${y}%;width:${w}px;height:${h}px;rotate:${rot}deg" viewBox="0 0 ${w} ${h}"><defs>${cols.map(grad).join("")}</defs>${body}</svg>`;
+  };
   const DOODLES = (kind, pi) => {
     const blue = "#2B3FBF", ink = "#2a2522", red = "#B3261E";
     const sets = {
-      stage: [eye(16, 40, 120, "open", "#1d1a18"), eye(70, 2, 100, "lid", "#7A4A2A"), flower(46, 46, 110, -12, "#6B2A2A", "rose"), hatch(84, 30, 120, "cross", "#2B3FBF"), hatch(24, 8, 90, "curve", "#7A4A2A"), letters(52, 4, "ENCORE"), hatch(4, 55, 150, "diag", "#3F5E4A"), ring(78, 58, 150), stain(30, 66, 260, 160, "rgba(196,120,80,.4)"), pencil(62, 40, 220, 150, SKETCH.notes), note(40, 88, "bravo ↗", -4), paint(92, 10, 28, 260, "#B8463C", 3)],
-      outside: [flower(30, 40, 120, 10, "#7A4A2A", "blossom"), eye(88, 34, 100, "shut", "#1d1a18"), hatch(40, 4, 110, "cross", "#B3261E"), hatch(10, 20, 100, "diag", "#1d1a18"), flower(70, 30, 90, -20, "#B3261E", "rose"), stain(55, 2, 380, 200, "rgba(80,130,190,.35)"), pencil(6, 62, 260, 180, SKETCH.peaks, "#3F5E4A"), hatch(80, 60, 140, "curve", "#6B2A2A"), note(66, 86, "north ↑", 6), letters(4, 82, "AWAY"), paint(46, 70, 200, 26, "#C9A44C", -4)],
-      wander: [eye(36, 6, 130, "open", "#7A4A2A"), eye(54, 40, 110, "lid", "#1d1a18"), eye(80, 36, 90, "shut", "#7A4A2A"), hatch(2, 30, 120, "curve", "#2B3FBF"), flower(88, 70, 100, 14, "#6B2A2A", "blossom"), hatch(70, 6, 130, "cross", "#7A4A2A"), pencil(40, 60, 240, 170, SKETCH.arch), stain(8, 62, 280, 170, "rgba(150,110,70,.38)"), note(12, 90, "look up!", -6), ring(84, 66, 120), letters(60, 84, "LOOK")],
-      table: [flower(6, 30, 110, -8, "#7A4A2A", "rose"), eye(50, 46, 100, "shut", "#1d1a18"), hatch(22, 4, 110, "cross", "#3F5E4A"), hatch(60, 64, 120, "curve", "#B3261E"), flower(84, 22, 90, 18, "#B3261E", "blossom"), ring(70, 4, 170), ring(76, 12, 120), stain(4, 60, 300, 190, "rgba(150,95,55,.42)"), pencil(36, 64, 220, 150, SKETCH.cafe, "#7A4A2A"), note(64, 88, "pense, mange, rêve", 3, red), hatch(88, 52, 110, "diag", "#1d1a18"), paint(40, 4, 24, 200, "#B8463C", -2)],
-      me: [eye(30, 4, 120, "open", "#7A4A2A"), eye(84, 30, 100, "lid", "#1d1a18"), flower(20, 40, 120, 6, "#6B2A2A", "rose"), hatch(50, 40, 120, "cross", "#6B2A2A"), eye(6, 86, 90, "shut", "#7A4A2A"), flower(70, 76, 100, -14, "#7A4A2A", "blossom"), pencil(66, 52, 220, 160, SKETCH.cat, "#6B2A2A"), hatch(4, 62, 140, "curve", "#2B3FBF"), stain(40, 70, 260, 150, "rgba(230,140,150,.4)"), note(30, 92, "♡ ♡ ♡", -3, red), letters(58, 4, "ME"), ring(10, 8, 110)]
+      stage: [swatch(4, 2, "lip", ["#C8243A", "#E0607E", "#8B3A52"], -8), eye(16, 40, 120, "open", "#1d1a18"), eye(70, 2, 100, "lid", "#7A4A2A"), flower(46, 46, 110, -12, "#6B2A2A", "rose"), hatch(84, 30, 120, "cross", "#2B3FBF"), hatch(24, 8, 90, "curve", "#7A4A2A"), letters(52, 4, "ENCORE"), hatch(4, 55, 150, "diag", "#3F5E4A"), ring(78, 58, 150), stain(30, 66, 260, 160, "rgba(196,120,80,.4)"), pencil(62, 40, 220, 150, SKETCH.notes), note(40, 88, "bravo ↗", -4), paint(92, 10, 28, 260, "#B8463C", 3)],
+      outside: [swatch(84, 4, "shadow", ["#3A86C8", "#3E8E4E", "#F2C230"], 10), flower(30, 40, 120, 10, "#7A4A2A", "blossom"), eye(88, 34, 100, "shut", "#1d1a18"), hatch(40, 4, 110, "cross", "#B3261E"), hatch(10, 20, 100, "diag", "#1d1a18"), flower(70, 30, 90, -20, "#B3261E", "rose"), stain(55, 2, 380, 200, "rgba(80,130,190,.35)"), pencil(6, 62, 260, 180, SKETCH.peaks, "#3F5E4A"), hatch(80, 60, 140, "curve", "#6B2A2A"), note(66, 86, "north ↑", 6), letters(4, 82, "AWAY"), paint(46, 70, 200, 26, "#C9A44C", -4)],
+      wander: [swatch(60, 64, "pan", ["#E0607E", "#E58A80"], 0), eye(36, 6, 130, "open", "#7A4A2A"), eye(54, 40, 110, "lid", "#1d1a18"), eye(80, 36, 90, "shut", "#7A4A2A"), hatch(2, 30, 120, "curve", "#2B3FBF"), flower(88, 70, 100, 14, "#6B2A2A", "blossom"), hatch(70, 6, 130, "cross", "#7A4A2A"), pencil(40, 60, 240, 170, SKETCH.arch), stain(8, 62, 280, 170, "rgba(150,110,70,.38)"), note(12, 90, "look up!", -6), ring(84, 66, 120), letters(60, 84, "LOOK")],
+      table: [swatch(88, 4, "lip", ["#E58A80", "#B3261E"], 12), flower(6, 30, 110, -8, "#7A4A2A", "rose"), eye(50, 46, 100, "shut", "#1d1a18"), hatch(22, 4, 110, "cross", "#3F5E4A"), hatch(60, 64, 120, "curve", "#B3261E"), flower(84, 22, 90, 18, "#B3261E", "blossom"), ring(70, 4, 170), ring(76, 12, 120), stain(4, 60, 300, 190, "rgba(150,95,55,.42)"), pencil(36, 64, 220, 150, SKETCH.cafe, "#7A4A2A"), note(64, 88, "pense, mange, rêve", 3, red), hatch(88, 52, 110, "diag", "#1d1a18"), paint(40, 4, 24, 200, "#B8463C", -2)],
+      me: [swatch(86, 6, "pan", ["#D9577A", "#E89A8C"], 0), swatch(2, 30, "shadow", ["#6B3E8E", "#8B5A45", "#E0607E"], -6), swatch(44, 88, "lip", ["#C8243A", "#E0607E"], 4), eye(30, 4, 120, "open", "#7A4A2A"), eye(84, 30, 100, "lid", "#1d1a18"), flower(20, 40, 120, 6, "#6B2A2A", "rose"), hatch(50, 40, 120, "cross", "#6B2A2A"), eye(6, 86, 90, "shut", "#7A4A2A"), flower(70, 76, 100, -14, "#7A4A2A", "blossom"), pencil(66, 52, 220, 160, SKETCH.cat, "#6B2A2A"), hatch(4, 62, 140, "curve", "#2B3FBF"), stain(40, 70, 260, 150, "rgba(230,140,150,.4)"), note(30, 92, "♡ ♡ ♡", -3, red), letters(58, 4, "ME"), ring(10, 8, 110)]
     };
     return (sets[kind] || []).join("");
   };
@@ -663,7 +697,7 @@
     const cat = e.target.closest(".cat");
     if (!cat) return;
     cat.classList.remove("is-grooming"); void cat.offsetWidth; cat.classList.add("is-grooming");
-    clearTimeout(cat._t); cat._t = setTimeout(() => cat.classList.remove("is-grooming"), 2500);
+    clearTimeout(cat._t); cat._t = setTimeout(() => cat.classList.remove("is-grooming"), 3300);
   });
 </script>
 <script src="assets/js/site.js"></script>
