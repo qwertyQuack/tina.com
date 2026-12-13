@@ -159,6 +159,23 @@
   .spine--serif { font-family: var(--serif); font-size: 27px; letter-spacing: -.01em; }
   .spine--sans { font-family: "Inter", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.02em; text-transform: uppercase; }
   .spine--mono { font-family: var(--mono); font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+  .bookcase { padding-bottom: 54px; }
+  .trinket { align-self: flex-end; position: relative; margin: 0 8px; }
+  .cat { display: block; background: none; border: 0; padding: 0; cursor: pointer; transform: rotate(-4deg); transform-origin: bottom center; transition: transform .5s var(--ease); filter: drop-shadow(0 6px 6px rgba(0,0,0,.55)); }
+  .cat:hover { transform: rotate(4deg); }
+  .cat svg { display: block; overflow: visible; }
+  .cat__head { transform-box: fill-box; transform-origin: 50% 90%; }
+  .cat__paw, .cat__tongue { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+  .cat.is-grooming .cat__head { animation: groomHead 2.4s ease-in-out; }
+  .cat.is-grooming .cat__paw { animation: groomPaw 2.4s ease-in-out; }
+  .cat.is-grooming .cat__tongue { animation: groomTongue 2.4s steps(1); }
+  .cat.is-grooming .cat__eyes { animation: groomEyes 2.4s steps(1); }
+  @keyframes groomHead { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-14deg) translateY(2px); } 30% { transform: rotate(-6deg) translateY(4px); } 45% { transform: rotate(-16deg) translateY(2px); } 60% { transform: rotate(-6deg) translateY(4px); } 80% { transform: rotate(-12deg); } }
+  @keyframes groomPaw { 0%,100% { opacity: 0; transform: rotate(0); } 10%,85% { opacity: 1; } 25%,55% { transform: rotate(-10deg) translateY(-4px); } 40%,70% { transform: rotate(4deg); } }
+  @keyframes groomTongue { 0%,10%,90%,100% { opacity: 0; } 20%,50% { opacity: 1; } 35%,65% { opacity: 0; } 70% { opacity: 1; } }
+  @keyframes groomEyes { 0%,100% { opacity: 1; } 12%,88% { opacity: .35; } }
+  .trinket__note { position: absolute; left: 50%; top: calc(100% + 18px); transform: translateX(-30%) rotate(-3deg); white-space: nowrap; font-size: 22px; color: #E5786C; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .cat.is-grooming * { animation: none !important; } }
   .book-spine.is-leaning { margin: 0 4px 0 26px; }
   .spine--long { font-size: 17px; }
   .spine--long.spine--mono { font-size: 12px; }
@@ -239,6 +256,34 @@
     { bg: "#6B2A2A", fg: "#F2D8C8", f: "serif", w: 100, h: 98 },
     { bg: "#B3261E", fg: "#EFEBE3", f: "mono", w: 78, h: 88 }
   ];
+  // a little brass cat charm that sits between the books
+  const CAT = `
+          <li class="trinket">
+            <button class="cat" type="button" aria-label="A silver cat charm. Click it and it grooms itself.">
+              <svg viewBox="0 0 80 120" width="96" height="144" aria-hidden="true">
+                <defs>
+                  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#D9DCE0"/><stop offset=".7" stop-color="#9DA3AA"/><stop offset="1" stop-color="#6E747B"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="40" cy="9" r="6" fill="none" stroke="url(#silver)" stroke-width="2.4"/>
+                <path d="M40 15 V22" stroke="url(#silver)" stroke-width="2"/>
+                <path d="M58 108 C 76 104, 76 84, 66 78" fill="none" stroke="url(#silver)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M24 110 C 18 92, 22 72, 32 62 L 48 62 C 58 72, 62 92, 56 110 Z" fill="url(#silver)"/>
+                <g class="cat__head">
+                  <path d="M24 48 L 25 26 L 34 36 L 46 36 L 55 26 L 56 48 C 56 60, 48 66, 40 66 C 32 66, 24 60, 24 48 Z" fill="url(#silver)"/>
+                  <path class="cat__eyes" d="M33 47 q 2.5 -2.5 5 0 M42 47 q 2.5 -2.5 5 0" fill="none" stroke="#3d4248" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M38.5 53 L 41.5 53 L 40 55 Z" fill="#B3261E"/>
+                  <path d="M30 54 H 22 M30 57 H 23 M50 54 H 58 M50 57 H 57" stroke="#3d4248" stroke-width=".9" stroke-linecap="round"/>
+                  <path class="cat__tongue" d="M38.6 56 q 1.4 3 2.8 0 Z" fill="#E58A93"/>
+                  <path d="M29 30 L 30 40" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+                </g>
+                <path class="cat__paw" d="M44 106 C 46 92, 48 80, 46 66" fill="none" stroke="url(#silver)" stroke-width="7" stroke-linecap="round"/>
+                <path d="M33 110 V 100 M47 110 V 100" stroke="#6E747B" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <span class="trinket__note hand">&uarr; click me, I'll groom myself</span>
+          </li>`;
   const ex = k => (L.exhibits || [])[k] || {};
   const img = (src, label) => src ? `<img src="${src}" alt="">` : `<span class="micro">${label}</span>`;
 
@@ -275,7 +320,7 @@
     ${L.cover ? `    <figure class="cover reveal">
       <span class="tape" style="top:-9px;left:10%;transform:rotate(-5deg);z-index:2"></span>
       <span class="tape" style="top:-9px;right:12%;transform:rotate(4deg);z-index:2"></span>
-      <div class="ph" style="${L.coverZoom ? `--zoom:${L.coverZoom};--pos:${L.coverPos || "50% 50%"}` : ""}">${img(L.cover, "[ cover image — assets/img/look-" + L.id + ".jpg ]")}</div>
+      <div class="ph" style="${L.coverPos ? `--zoom:${L.coverZoom || 1};--pos:${L.coverPos}` : ""}">${img(L.cover, "[ cover image — assets/img/look-" + L.id + ".jpg ]")}</div>
       <figcaption class="micro"><span>Fig. ${L.id}.0 — ${strip(L.name)}</span><span>${L.desc}</span></figcaption>
     </figure>` : ""}
 
@@ -347,7 +392,7 @@
       </div>
       <div class="bookcase">
         <ul class="books">
-          ${ARTICLES.map((A, i) => { const S = SPINES[i % SPINES.length]; return `
+          ${ARTICLES.map((A, i) => { const S = SPINES[i % SPINES.length]; return (i === 5 ? CAT : "") + `
           <li class="book-spine${S.tilt ? " is-leaning" : ""}" style="--bg:${S.bg};--fg:${S.fg};--w:${S.w}px;--h:${S.h}%;--tilt:${S.tilt || 0}deg">
             <a href="article.html?a=${A.id}" aria-label="${strip(A.t)}, by ${A.by}, ${A.date}">
               <span class="spine__top micro">${A.date}</span>
@@ -395,6 +440,15 @@
     </nav>
     <p class="back"><a class="link-arrow micro" href="catalogue.html">Back to the pile <span>↺</span></a></p>
   `;
+</script>
+<script>
+  // the shelf cat grooms itself when clicked
+  document.addEventListener("click", e => {
+    const cat = e.target.closest(".cat");
+    if (!cat) return;
+    cat.classList.remove("is-grooming"); void cat.offsetWidth; cat.classList.add("is-grooming");
+    clearTimeout(cat._t); cat._t = setTimeout(() => cat.classList.remove("is-grooming"), 2500);
+  });
 </script>
 <script src="assets/js/site.js"></script>
 </body>

@@ -198,7 +198,7 @@ window.ARTICLES = [
  {
   "id": "culture-couture-cannes",
   "t": "Culture | Couture | Cannes",
-  "by": "R'ATELIER Fashion Feed",
+  "by": "Tina Jia",
   "date": "May 2023",
   "cover": "assets/img/ratelier/culture-couture-cannes.jpg",
   "p": []
