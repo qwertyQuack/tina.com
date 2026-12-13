@@ -222,3 +222,7 @@ body {
   .reveal { opacity: 1; transform: none; }
   .draw path { stroke-dashoffset: 0; }
 }
+
+/* text selection: black highlight, white text, everywhere */
+::selection { background: #000; color: #fff; }
+::-moz-selection { background: #000; color: #fff; }

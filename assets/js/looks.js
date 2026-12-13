@@ -109,7 +109,7 @@ window.LOOKS = [
     lines: ["<b>Kitchen</b> — Recipes and experiments", "<b>Off hours</b> — Sketching, volleyball, museums", "<b>Ongoing</b> — Toronto's best baguette"],
     note: "the baguette search continues ↗",
     c: "#6B2A2A", fg: "#EFEBE3", img: "linear-gradient(160deg,#3a1a1a,#c49a7a)",
-    cover: "assets/img/how-i-work/resin-sculpture.jpg",
+    cover: "assets/img/how-i-work/sunset-swim.jpg",
     intro: [
       "Not everything needs a business case.",
       "Outside of my professional interests, I'm an enthusiastic home cook, recreational artist, volleyball player, fashion enthusiast, and unapologetically curious museum visitor. I enjoy collecting fragrances, exploring art history, experimenting with recipes, and finding beauty in seemingly ordinary things.",
