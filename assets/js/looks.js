@@ -67,7 +67,8 @@ window.LOOKS = [
     lines: ["<b>Role</b> — Co-founder & Editor-in-Chief", "<b>Focus</b> — Fashion, culture, commerce, ethics", "<b>Read</b> — ratelier.org"],
     note: "Lagerfeld's Ladies →",
     c: "#141414", fg: "#EFEBE3", img: "linear-gradient(160deg,#2b2b2b,#9a9a92)",
-    cover: "assets/img/how-i-work/lagerfelds-ladies.jpg",
+    cover: "assets/img/ratelier/look-02-runway.jpg",
+    coverZoom: 1.3, coverPos: "50% 62%", // zoom into the runway
     link: { href: "https://ratelier.org", label: "Read R'ATELIER" },
     intro: [
       "I founded R'ATELIER to explore the relationship between fashion, culture, commerce, and responsibility. What began as an interest in the ethical implications of the fashion industry evolved into an independent publication and a lesson in building something from the ground up.",

@@ -38,7 +38,8 @@
   @media (max-width: 640px) { .p-head__top { grid-template-columns: 1fr; } .p-head .name { text-align: left; } }
 
   .cover { margin-top: 40px; position: relative; }
-  .cover .ph { aspect-ratio: 16 / 7; }
+  .cover .ph { aspect-ratio: 16 / 7; overflow: hidden; }
+  .cover .ph img { object-position: var(--pos, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--pos, 50% 50%); }
   .cover .ph:hover { filter: grayscale(0); }
   .cover figcaption { display: flex; justify-content: space-between; padding-top: 8px; }
 
@@ -274,7 +275,7 @@
     ${L.cover ? `    <figure class="cover reveal">
       <span class="tape" style="top:-9px;left:10%;transform:rotate(-5deg);z-index:2"></span>
       <span class="tape" style="top:-9px;right:12%;transform:rotate(4deg);z-index:2"></span>
-      <div class="ph">${img(L.cover, "[ cover image — assets/img/look-" + L.id + ".jpg ]")}</div>
+      <div class="ph" style="${L.coverZoom ? `--zoom:${L.coverZoom};--pos:${L.coverPos || "50% 50%"}` : ""}">${img(L.cover, "[ cover image — assets/img/look-" + L.id + ".jpg ]")}</div>
       <figcaption class="micro"><span>Fig. ${L.id}.0 — ${strip(L.name)}</span><span>${L.desc}</span></figcaption>
     </figure>` : ""}
 
