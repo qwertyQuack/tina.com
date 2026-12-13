@@ -126,7 +126,7 @@ window.LOOKS = [
       { page: "Outside", note: "Iceland → Dover → Japan → home", doodle: "outside", items: [
         ["ridge-trail", "Landmannalaugar, Iceland: the trail kept going", "print", 3, "3/4"], ["valley-lake", "worth the climb", "bare", 2, "1/1"],
         ["white-cliffs", "the white cliffs of Dover", "torn", 3, "4/3"], ["snow-ridge", "top of the run, Hakuba, Japan", "kraft", 3, "2/3"],
-        ["volleyball", "tournament day", "bare", 2, "4/5"], ["golf-autumn", "a fall round at Cherry Downs", "print", 3, "16/10"] ] },
+        ["volleyball", "tournament day", "bare", 2, "4/5"], ["pressed-flower", "pressed and kept", "pressed", 2, ""], ["golf-autumn", "a fall round at Cherry Downs", "print", 3, "16/10"] ] },
       { page: "Wandering", note: "museums, tunnels, the Seine", doodle: "wander", items: [
         ["gallery", "the paintings vs. the phones", "print", 4, "3/2"], ["catacombs", "the catacombs, Paris", "kraft", 2, "3/5"],
         ["sketchbook", "sketching along the Seine", "torn", 3, "1/1"], ["anatomy-sketch", "pen study, neck muscles", "bare", 2, "4/5"],
@@ -135,7 +135,8 @@ window.LOOKS = [
         ["charcuterie", "assembled with care", "print", 4, ""], ["radish-toast", "radish toast, peppered", "torn", 3, "1/1"],
         ["oysters", "oysters, mignonette on the side", "bare", 2, "3/4"], ["kitchen-line", "the line at Linh Cafe", "kraft", 3, "5/4"],
         ["melon", "a melon, proudly displayed", "print", 2, "2/3"] ] },
-      { page: "Cats, strings & me", note: "the good stuff", doodle: "me", items: [
+      { page: "Friends, cats & me", note: "the good stuff", doodle: "me", items: [
+        ["nscc-booth-1", "NSCC 2026, photo booth round one", "print", 5, ""], ["nscc-booth-2", "…and round two", "bare", 4, ""],
         ["tabby-and-me", "me and the boss", "print", 4, "4/3"], ["guitar", "my Fender Stratocaster", "torn", 3, "4/5"],
         ["word-game", "BLOOPING, 68 points", "bare", 2, ""], ["ginger-cat", "a friend I made", "kraft", 2, "1/1"], ["selfie-trail", "golden hour walk", "print", 3, "16/10"] ] }
     ]
