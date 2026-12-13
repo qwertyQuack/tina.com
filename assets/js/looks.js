@@ -115,6 +115,21 @@ window.LOOKS = [
       "Outside of my professional interests, I'm an enthusiastic home cook, recreational artist, volleyball player, fashion enthusiast, and unapologetically curious museum visitor. I enjoy collecting fragrances, exploring art history, experimenting with recipes, and finding beauty in seemingly ordinary things.",
       "I'm also perpetually searching for Toronto's best baguette. Consider this section a collection of the things that make life interesting."
     ],
-    role: "", team: "", timeline: "Always", tools: "Kitchen · Sketchbook · Museum pass"
+    role: "", team: "", timeline: "Always", tools: "Kitchen · Sketchbook · Museum pass",
+    // the scrapbook: pages of photos, each with a handwritten caption
+    scrapbook: [
+      { page: "Seats, stages & runways", items: [
+        ["orchestra", "the symphony, from way up"], ["runway-marigold", "front row, marigold moment"], ["ballet-bows", "curtain call"],
+        ["runway-wings", "pink organza wings"], ["concert-ember", "lights down"], ["concert-stage", "a sea of phone lights"] ] },
+      { page: "Outside", items: [
+        ["ridge-trail", "the trail kept going"], ["white-cliffs", "white cliffs, lots of wind"], ["valley-lake", "worth the climb"],
+        ["snow-ridge", "top of the run"], ["golf-autumn", "a fall round"] ] },
+      { page: "Museums & underground", items: [
+        ["gallery", "the paintings vs. the phones"], ["catacombs", "underground"] ] },
+      { page: "At home", items: [
+        ["charcuterie", "assembled with care"], ["sketchbook", "sketching by the water"], ["guitar", "the blue one"], ["melon", "a melon, proudly displayed"] ] },
+      { page: "Cats & me", items: [
+        ["tabby-and-me", "me and the boss"], ["ginger-cat", "a friend I made"], ["selfie-trail", "golden hour walk"] ] }
+    ]
   }
 ];
