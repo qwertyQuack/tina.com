@@ -73,14 +73,24 @@
   .viewer-head .actions { display: flex; gap: 18px; flex-wrap: wrap; }
   .viewer { position: relative; background: #fff; padding: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 30px 50px -28px rgba(0,0,0,.5); }
   .viewer .tape { top: -10px; z-index: 2; }
-  .viewer iframe { display: block; width: 100%; height: min(82vh, calc((100vw - 2 * var(--gutter)) * .62)); min-height: 420px; border: 0; background: #e9e6df; }
-  .viewer .fallback { display: none; }
-  @media (max-width: 700px) {
-    .viewer iframe { display: none; }
-    .viewer .fallback { display: block; text-decoration: none; }
-    .viewer .fallback img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-    .viewer .fallback span { display: block; padding: 12px 2px 4px; }
-  }
+  /* slides are shown as images, one at a time: view only, no PDF to download */
+  .viewer__stage { position: relative; background: #e9e6df; aspect-ratio: 16 / 9; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .viewer__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; user-drag: none; }
+  .viewer__shield { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+  .viewer__bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 4px 2px; }
+  .viewer__bar button { font: inherit; background: none; border: 1px solid currentColor; border-radius: 999px; padding: 7px 14px; cursor: pointer; color: var(--ink); }
+  .viewer__bar button:hover { background: var(--ink); color: #F3EFE7; }
+  .viewer__bar button:disabled { opacity: .3; cursor: default; background: none; color: var(--ink); }
+  .viewer__count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .viewer__bar button { white-space: nowrap; }
+  .js-version { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+  @media (max-width: 560px) { .viewer__bar { flex-wrap: wrap; } .viewer__bar button { padding: 6px 10px; } .viewer__nav { gap: 6px; } }
+  .viewer__nav { display: flex; gap: 8px; }
+  .viewer:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 2vh 3vw; background: #1f1d1b; }
+  .viewer:fullscreen .viewer__stage { width: 100%; max-height: 88vh; margin: 0 auto; background: #1f1d1b; }
+  .viewer:fullscreen .viewer__bar, .viewer:fullscreen .viewer__bar button { color: #F3EFE7; }
+  .viewer:fullscreen .tape { display: none; }
+  @media print { .viewer { display: none; } }
 
   /* prev / next deck */
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 110px; }
@@ -116,6 +126,7 @@
 </footer>
 
 <script src="assets/js/decks.js"></script>
+<script src="assets/js/slides.js"></script>
 <script>
   const q = new URLSearchParams(location.search).get("d");
   let i = DECKS.findIndex(D => D.id === q);
@@ -125,7 +136,6 @@
   const next = DECKS[(i + 1) % DECKS.length];
   const strip = h => h.replace(/<[^>]+>/g, "");
   const n2 = k => String(k + 1).padStart(2, "0");
-  const pdf = id => `assets/decks/${id}.pdf`;
 
   document.title = `${strip(D.t)} — Tina Jia`;
 
@@ -183,18 +193,21 @@
         <h2 class="display">Flip <i>through</i></h2>
       </div>
       <div class="actions micro">
-        <a class="link-arrow" href="${pdf(D.id)}" target="_blank" rel="noopener">Open full screen ↗</a>
-        ${D.also ? `<a class="link-arrow" href="${pdf(D.also.id)}" target="_blank" rel="noopener">${D.also.l} ↗</a>` : ""}
+        ${D.also ? `<button class="link-arrow js-version" type="button" data-alt="${D.also.id}" data-l="${D.also.l}">${D.also.l} ↻</button>` : ""}
       </div>
     </div>
-    <figure class="viewer">
+    <figure class="viewer" data-id="${D.id}" oncontextmenu="return false">
       <span class="tape" style="left:8%;transform:rotate(-4deg)"></span>
       <span class="tape" style="right:8%;transform:rotate(3deg)"></span>
-      <iframe src="${pdf(D.id)}#view=FitH&pagemode=none" title="${strip(D.t)}: the deck" loading="lazy"></iframe>
-      <a class="fallback" href="${pdf(D.id)}" target="_blank" rel="noopener">
-        <img src="assets/decks/covers/${D.id}.jpg" alt="Cover slide of ${strip(D.t)}">
-        <span class="micro">Tap to open all ${D.p} slides ↗</span>
-      </a>
+      <div class="viewer__stage"><img alt="" draggable="false"><div class="viewer__shield" title="Click to go to the next slide"></div></div>
+      <div class="viewer__bar micro">
+        <span class="viewer__count" aria-live="polite"></span>
+        <div class="viewer__nav">
+          <button type="button" class="js-prev" aria-label="Previous slide">← Prev</button>
+          <button type="button" class="js-next" aria-label="Next slide">Next →</button>
+          <button type="button" class="js-full" aria-label="View full screen">Full screen ⤢</button>
+        </div>
+      </div>
     </figure>
 
     <nav class="pager" aria-label="More decks">
@@ -203,6 +216,39 @@
     </nav>
     <p class="back"><a class="link-arrow micro" href="project.html?look=01#decks">All the decks <span>↺</span></a></p>
   `;
+</script>
+<script>
+  // slide viewer: arrows, click, swipe and keys to flip; images only, so there is no file to download
+  (() => {
+    const V = document.querySelector(".viewer"); if (!V) return;
+    const img = V.querySelector(".viewer__stage img"), count = V.querySelector(".viewer__count");
+    const prevB = V.querySelector(".js-prev"), nextB = V.querySelector(".js-next");
+    let id = V.dataset.id, n = 1;
+    const src = (d, i) => `assets/decks/slides/${d}/${String(i).padStart(3, "0")}.jpg`;
+    const total = () => (window.SLIDES || {})[id] || 1;
+    const show = i => {
+      n = Math.max(1, Math.min(total(), i));
+      img.src = src(id, n); img.alt = `Slide ${n} of ${total()}`;
+      count.textContent = `Slide ${n} / ${total()}`;
+      prevB.disabled = n === 1; nextB.disabled = n === total();
+      [n + 1, n + 2].forEach(k => { if (k <= total()) new Image().src = src(id, k); });
+    };
+    prevB.onclick = () => show(n - 1); nextB.onclick = () => show(n + 1);
+    V.querySelector(".viewer__shield").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); show(e.clientX - r.left < r.width / 3 ? n - 1 : n + 1); };
+    V.querySelector(".js-full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : (V.requestFullscreen || V.webkitRequestFullscreen).call(V);
+    document.addEventListener("keydown", e => {
+      if (/input|textarea/i.test(e.target.tagName)) return;
+      const r = V.getBoundingClientRect(); if (!document.fullscreenElement && (r.bottom < 0 || r.top > innerHeight)) return;
+      if (e.key === "ArrowRight") show(n + 1); if (e.key === "ArrowLeft") show(n - 1);
+    });
+    let x0 = null;
+    V.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    V.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(dx < 0 ? n + 1 : n - 1); x0 = null; });
+    V.addEventListener("dragstart", e => e.preventDefault());
+    const vb = document.querySelector(".js-version");
+    if (vb) { const main = id, mainL = "Full version"; vb.onclick = () => { const toAlt = id === main; id = toAlt ? vb.dataset.alt : main; vb.textContent = (toAlt ? mainL : vb.dataset.l) + " ↻"; show(1); }; }
+    show(1);
+  })();
 </script>
 <script src="assets/js/site.js"></script>
 </body>

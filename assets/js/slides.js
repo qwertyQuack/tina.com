@@ -1,0 +1,2 @@
+/* slide counts per deck, from assets/decks/slides/<id>/NNN.jpg (decks are shown as images; the PDFs are not published) */
+window.SLIDES = { "aleph-group-soundbound": 4, "ardency-layerone-series-a": 70, "catalyze-2025-manulife": 33, "deloitte-2026-atha": 34, "iccc-2026-small-beer": 5, "impact-ehc-lbo": 22, "invested-in-inclusion-wah": 94, "nscc-2026-ledcor-finals": 83, "nscc-2026-uniqlo": 79, "vision-2026-harborfield-presented": 53, "vision-2026-harborfield": 44, };

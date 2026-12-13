@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────
    DECKS: one entry per case competition deck.
    Each deck gets its own page: deck.html?d=<id>
-   Files: assets/decks/<id>.pdf, cover: assets/decks/covers/<id>.jpg
+   Slides: assets/decks/slides/<id>/001.jpg… (rendered from the PDF; the PDF itself is kept in Decks/site-pdfs, unpublished), cover: assets/decks/covers/<id>.jpg
 
    problem / rec / pillars / metrics are drafted from the decks themselves.
    learned is the "What I learned" note on each page.

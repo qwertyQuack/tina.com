@@ -164,6 +164,8 @@
   .scrapbook { overflow-x: clip; margin: 0 calc(var(--gutter) * -1); padding: 35px var(--gutter) 100px; background: #3a3532; background-image: var(--grain); }
   .scrapbook .spread-head, .scrapbook .spread-head .micro, .scrapbook .display { color: #EFEBE3; }
   .scrapbook > .spread-head { margin-top: 57px; }
+  /* beige breathing room between the After Hours intro and the dark scrapbook */
+  .scrapbook { margin-top: clamp(60px, 7vw, 100px); }
   .sb-spread { position: relative; margin: 48px auto 0; max-width: 1240px; padding: 46px 40px 60px; border-radius: 6px 6px 10px 10px; overflow: hidden;
     background: #F4EFE3;
     box-shadow: 0 24px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.06); }
