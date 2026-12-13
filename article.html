@@ -30,6 +30,8 @@
   .a-body p { font-family: var(--serif); font-size: clamp(18px, 1.35vw, 20px); line-height: 1.62; margin-bottom: 1.1em; }
   .a-body > p:first-of-type::first-letter { float: left; font-size: 4.2em; line-height: .82; padding: 6px 10px 0 0; font-style: italic; }
   .a-body h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.015em; margin: 1.6em 0 .5em; }
+  .a-body a { color: var(--oxblood); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .a-body a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   .a-body .bullet { padding-left: 22px; position: relative; }
   .a-body .bullet::before { content: "✕"; position: absolute; left: 0; color: var(--oxblood); font-size: .7em; top: .45em; }
   .a-body .cover-only { text-align: center; font-style: italic; }
@@ -86,10 +88,12 @@
   const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   // short lines without closing punctuation are the article's subheadings; "•" lines are list items
-  const para = t => {
-    if (/^•\s*/.test(t)) return `<p class="bullet">${esc(t.replace(/^•\s*/, ""))}</p>`;
-    if (t.length < 70 && !/[.!?:"”]$/.test(t)) return `<h3>${esc(t)}</h3>`;
-    return `<p>${esc(t)}</p>`;
+  const text = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+  const para = h => {
+    const t = text(h);
+    if (/^•\s*/.test(t)) return `<p class="bullet">${h.replace(/^•\s*/, "")}</p>`;
+    if (t.length < 70 && !/[.!?:"”)]$/.test(t)) return `<h3>${h}</h3>`;
+    return `<p>${h}</p>`;
   };
 
   document.title = `${A.t} — R'ATELIER — Tina Jia`;
