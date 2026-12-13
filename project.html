@@ -162,8 +162,13 @@
   .bookcase { padding-bottom: 54px; }
   .trinket { align-self: flex-end; position: relative; margin: 0 8px; }
   .trinket > svg { display: block; }
-  .trinket--die > svg { margin-bottom: -1px; }
-  .trinket--shell { margin: 0 4px; }
+  .trinket--die { margin: 0 10px; }
+  .trinket--die svg { display: block; margin-bottom: -6px; }
+  /* shell: the photo's black ground melts into the dark bookcase */
+  .trinket--shell { margin: 0 6px 0 2px; }
+  .trinket--shell img { display: block; width: 270px; height: auto; mix-blend-mode: lighten; transform: scaleY(-1) rotate(10deg); transform-origin: center; margin: -20px -10px -22px; }
+  .trinket--shell::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -3px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.85), transparent); z-index: -1; }
+
   .cat { display: block; background: none; border: 0; padding: 0; cursor: pointer; transform: none; transform-origin: bottom center; transition: transform .5s var(--ease); }
   .cat:hover { transform: rotate(3deg); }
   .cat svg { display: block; overflow: visible; }
@@ -292,46 +297,26 @@
           </li>`;
   const DIE = `
           <li class="trinket trinket--die" aria-hidden="true">
-            <svg viewBox="0 0 80 80" width="70" height="70">
+            <svg viewBox="0 0 120 120" width="104" height="104">
               <defs>
-                <linearGradient id="dieTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEAE6"/></linearGradient>
-                <linearGradient id="dieL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9D6D1"/><stop offset="1" stop-color="#EEECE8"/></linearGradient>
-                <linearGradient id="dieR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E2DFDA"/><stop offset="1" stop-color="#BDB9B3"/></linearGradient>
-                <radialGradient id="pip" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#050505"/></radialGradient>
+                <linearGradient id="dTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6E4DF"/></linearGradient>
+                <linearGradient id="dLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F0EC"/><stop offset="1" stop-color="#CFCCC6"/></linearGradient>
+                <linearGradient id="dRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFCCC6"/><stop offset="1" stop-color="#9F9B95"/></linearGradient>
+                <radialGradient id="dPip" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#0b0b0b"/><stop offset=".85" stop-color="#2c2c2c"/><stop offset="1" stop-color="#5a5a5a"/></radialGradient>
+                <filter id="dBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+                <filter id="dSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
               </defs>
-              <ellipse cx="40" cy="78" rx="30" ry="2.6" fill="#000" opacity=".55"/>
-              <path d="M10 24 Q 9 21 12 20 L 38 8 Q 41 6.6 44 8 L 69 20 Q 72 22 69 24 L 43 37 Q 40 38.4 37 37 Z" fill="url(#dieTop)"/>
-              <path d="M10 25 Q 8.5 25 9 28 L 10 57 Q 10.4 61 14 63 L 36 76 Q 39 77.6 39 74 L 39 41 Q 39 38.5 36.5 37.3 Z" fill="url(#dieL)"/>
-              <path d="M70 25 Q 71.5 25 71 28 L 70 57 Q 69.6 61 66 63 L 44 76 Q 41 77.6 41 74 L 41 41 Q 41 38.5 43.5 37.3 Z" fill="url(#dieR)"/>
-              <g fill="url(#pip)">
-                <ellipse cx="24" cy="17.5" rx="3.4" ry="2.2"/><ellipse cx="31" cy="14" rx="3.4" ry="2.2"/><ellipse cx="38" cy="10.6" rx="3.4" ry="2.2"/>
-                <ellipse cx="42" cy="34" rx="3.4" ry="2.2"/><ellipse cx="49" cy="30.6" rx="3.4" ry="2.2"/><ellipse cx="56" cy="27" rx="3.4" ry="2.2"/>
-                <ellipse cx="17" cy="36" rx="2.2" ry="3.2"/><ellipse cx="31" cy="62" rx="2.2" ry="3.2"/>
-                <ellipse cx="49" cy="46" rx="2.2" ry="3.2"/><ellipse cx="55.5" cy="50" rx="2.2" ry="3.2"/><ellipse cx="62" cy="38" rx="2.2" ry="3.2"/><ellipse cx="49" cy="64" rx="2.2" ry="3.2"/><ellipse cx="62" cy="57" rx="2.2" ry="3.2"/>
-              </g>
-              <path d="M13 21 L 38 9.5" stroke="#fff" stroke-width="1.2" opacity=".9"/>
+              <ellipse cx="62" cy="107" rx="46" ry="7" fill="#000" opacity=".9" filter="url(#dSoft)"/>
+              <path d="M22 36 L 62 18 L 100 36 L 99 86 L 61 105 L 23 87 Z" fill="#bdb9b3" stroke="#bdb9b3" stroke-width="6" stroke-linejoin="round"/>
+              <g transform="matrix(42.0 -18 40 18 20 34)"><rect x="0" y="0" width="1" height="1" rx=".16" fill="url(#dTop)"/><circle cx="0.27" cy="0.27" r=".095" fill="url(#dPip)"/><path d="M0.195 0.30000000000000004 A .085 .085 0 0 0 0.34500000000000003 0.30000000000000004" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.27" cy="0.5" r=".095" fill="url(#dPip)"/><path d="M0.195 0.53 A .085 .085 0 0 0 0.34500000000000003 0.53" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.27" cy="0.73" r=".095" fill="url(#dPip)"/><path d="M0.195 0.76 A .085 .085 0 0 0 0.34500000000000003 0.76" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.73" cy="0.27" r=".095" fill="url(#dPip)"/><path d="M0.655 0.30000000000000004 A .085 .085 0 0 0 0.8049999999999999 0.30000000000000004" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.73" cy="0.5" r=".095" fill="url(#dPip)"/><path d="M0.655 0.53 A .085 .085 0 0 0 0.8049999999999999 0.53" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.73" cy="0.73" r=".095" fill="url(#dPip)"/><path d="M0.655 0.76 A .085 .085 0 0 0 0.8049999999999999 0.76" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/></g><g transform="matrix(40.0 18 1 54 20 34)"><rect x="0" y="0" width="1" height="1" rx=".16" fill="url(#dLeft)"/><circle cx="0.25" cy="0.25" r=".095" fill="url(#dPip)"/><path d="M0.175 0.28 A .085 .085 0 0 0 0.325 0.28" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.5" cy="0.5" r=".095" fill="url(#dPip)"/><path d="M0.425 0.53 A .085 .085 0 0 0 0.575 0.53" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.75" cy="0.75" r=".095" fill="url(#dPip)"/><path d="M0.675 0.78 A .085 .085 0 0 0 0.825 0.78" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/></g><g transform="matrix(42.0 -18 -1 54 60 52)"><rect x="0" y="0" width="1" height="1" rx=".16" fill="url(#dRight)"/><circle cx="0.25" cy="0.25" r=".095" fill="url(#dPip)"/><path d="M0.175 0.28 A .085 .085 0 0 0 0.325 0.28" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.75" cy="0.25" r=".095" fill="url(#dPip)"/><path d="M0.675 0.28 A .085 .085 0 0 0 0.825 0.28" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.5" cy="0.5" r=".095" fill="url(#dPip)"/><path d="M0.425 0.53 A .085 .085 0 0 0 0.575 0.53" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.25" cy="0.75" r=".095" fill="url(#dPip)"/><path d="M0.175 0.78 A .085 .085 0 0 0 0.325 0.78" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/><circle cx="0.75" cy="0.75" r=".095" fill="url(#dPip)"/><path d="M0.675 0.78 A .085 .085 0 0 0 0.825 0.78" fill="none" stroke="#fff" stroke-width=".018" opacity=".55"/></g>
+              <path d="M26 35 L 60 50 L 96 35" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85" filter="url(#dBlur)"/>
+              <ellipse cx="48" cy="30" rx="14" ry="5" fill="#fff" opacity=".7" transform="rotate(-22 48 30)" filter="url(#dBlur)"/>
+              <path d="M60 52 L 60 104" stroke="#8d8983" stroke-width="1.2" opacity=".5" filter="url(#dBlur)"/>
             </svg>
           </li>`;
   const SHELL = `
           <li class="trinket trinket--shell" aria-hidden="true">
-            <svg viewBox="0 0 120 84" width="124" height="87">
-              <defs>
-                <linearGradient id="shellBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EC"/><stop offset=".6" stop-color="#EBDCC8"/><stop offset="1" stop-color="#C9B49A"/></linearGradient>
-                <linearGradient id="shellSpire" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E7D3D6"/><stop offset="1" stop-color="#B9A2B4"/></linearGradient>
-              </defs>
-              <ellipse cx="58" cy="82" rx="46" ry="2.6" fill="#000" opacity=".55"/>
-              <!-- body whorl lying on its side, with a spiky shoulder -->
-              <path d="M8 80 C 4 70, 6 58, 14 52 L 10 44 L 20 47 L 20 36 L 29 42 L 33 31 L 40 39 L 47 28 L 52 37 L 60 27 L 64 37 L 73 31 L 75 41 L 84 38 C 92 46, 96 60, 94 72 C 93 78, 88 80, 80 80 Z" fill="url(#shellBody)" stroke="#BFA98E" stroke-width="1"/>
-              <!-- spire, angled to the right -->
-              <path d="M84 38 L 92 34 L 94 42 L 102 40 L 102 48 L 110 48 L 108 54 L 116 57 L 106 62 C 102 66, 96 70, 94 72 C 96 60, 92 46, 84 38 Z" fill="url(#shellSpire)" stroke="#A98FA3" stroke-width="1"/>
-              <path d="M90 44 C 98 50, 104 54, 112 57 M94 52 C 100 56, 104 58, 110 59 M86 40 C 94 48, 98 56, 100 64" fill="none" stroke="#9C8399" stroke-width=".8" opacity=".8"/>
-              <!-- growth ridges -->
-              <path d="M20 47 C 22 58, 20 70, 18 80 M33 31 C 36 48, 34 64, 32 80 M47 28 C 50 46, 49 64, 48 80 M60 27 C 63 44, 64 62, 64 80 M73 31 C 77 46, 79 62, 79 80" fill="none" stroke="#CDB79C" stroke-width="1.1"/>
-              <path d="M12 62 C 40 58, 70 58, 92 62 M10 72 C 40 68, 70 68, 93 72" fill="none" stroke="#E2CFB8" stroke-width=".8"/>
-              <!-- pink-tipped knobs -->
-              <circle cx="40" cy="39" r="2" fill="#D9A8AE"/><circle cx="64" cy="37" r="2" fill="#D9A8AE"/><circle cx="20" cy="47" r="1.8" fill="#C99AA9"/>
-              <path d="M24 52 C 34 46, 46 44, 58 46" stroke="#fff" stroke-width="1.6" fill="none" opacity=".75" stroke-linecap="round"/>
-            </svg>
+            <img src="assets/img/ratelier/shell.jpg" alt="" width="520" height="459" loading="lazy">
           </li>`;
   const TRINKETS = { 3: DIE, 5: CAT, 8: SHELL };
   const ex = k => (L.exhibits || [])[k] || {};
