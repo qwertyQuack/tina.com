@@ -192,6 +192,9 @@
   .scrap--bare { box-shadow: 0 10px 20px rgba(40,25,10,.28); }
   .scrap--bare figcaption { position: absolute; left: -6px; right: -6px; top: calc(100% + 6px); color: #B3261E; font-size: 21px; transform: rotate(-3deg); }
   .scrap--pressed { mix-blend-mode: multiply; }
+  /* an embroidered heart patch stitched over the corner of a photo */
+  .sb-patch { position: absolute; left: -26px; bottom: 22%; width: 92px; z-index: 6; rotate: 8deg; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.25)) drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+  @media (max-width: 900px) { .sb-patch { width: 64px; left: -12px; } }
   .dd-ink { display: block; height: auto; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; opacity: .9; }
   .scrap--pressed figcaption { text-align: center; color: #4F6B4A; margin-top: -6px; }
   /* tapes, clips and pins */
@@ -342,16 +345,18 @@
                   <radialGradient id="rbHead" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#AEB9C5"/><stop offset=".6" stop-color="#83909E"/><stop offset="1" stop-color="#5F6B79"/></radialGradient>
                 </defs>
                 <ellipse cx="54" cy="138.5" rx="40" ry="2.4" fill="#000" opacity=".55"/>
-                <path d="M68 135 C 92 135, 98 112, 86 96" fill="none" stroke="#6C7886" stroke-width="10" stroke-linecap="round"/>
-                <path d="M30 139.5 C 21 120, 22 96, 34 80 C 40 73, 60 73, 66 80 C 78 96, 79 120, 70 139.5 Z" fill="url(#rbFur)"/>
-                <path d="M40 84 q 10 6 20 0 M37 100 q 3 -2 5 1 M62 98 q 2 -2 5 0" fill="none" stroke="#B9C3CE" stroke-width="1" opacity=".6" stroke-linecap="round"/>
-                <ellipse cx="43" cy="136" rx="6.5" ry="3.8" fill="#8C98A5"/>
-                <ellipse class="cat__foot" cx="57" cy="136" rx="6.5" ry="3.8" fill="#8C98A5"/>
+                <path d="M10 139.5 C 6 118, 18 98, 33 82 C 40 75, 60 75, 67 82 C 82 98, 94 118, 90 139.5 Z" fill="url(#rbFur)"/>
+                <path d="M86 137 C 100 134, 99 122, 90 118" fill="none" stroke="#6C7886" stroke-width="9" stroke-linecap="round"/>
+                <path d="M38 88 q 12 7 24 0 M36 96 q 14 8 28 0 M37 104 q 13 7 26 0 M40 112 q 10 5 20 0" fill="none" stroke="#5E6A77" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>
+                <path d="M22 118 q 4 -10 10 -14 M78 118 q -4 -10 -10 -14" fill="none" stroke="#B9C3CE" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
+                <path d="M43 132 V 112 M57 132 V 112" stroke="#5E6A77" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
+                <ellipse cx="42" cy="136" rx="7.5" ry="4.2" fill="#8C98A5"/>
+                <ellipse class="cat__foot" cx="58" cy="136" rx="7.5" ry="4.2" fill="#8C98A5"/>
                 <g class="cat__head">
-                  <path d="M31 54 L 29 27 L 45 41 Z M69 54 L 71 27 L 55 41 Z" fill="#76838F"/>
-                  <path d="M33.5 46 L 32.5 33 L 41 41.5 Z M66.5 46 L 67.5 33 L 59 41.5 Z" fill="#C9A3B5"/>
-                  <ellipse cx="50" cy="58" rx="21" ry="18" fill="url(#rbHead)"/>
-                  <ellipse cx="50" cy="67" rx="9.5" ry="7" fill="#9AA6B2"/>
+                  <path d="M28 52 Q 26 38 30 33 Q 36 36 43 42 Z M72 52 Q 74 38 70 33 Q 64 36 57 42 Z" fill="#76838F"/>
+                  <path d="M31 46 Q 30.5 40 32 37 Q 36 39 40 42.5 Z M69 46 Q 69.5 40 68 37 Q 64 39 60 42.5 Z" fill="#C9A3B5"/>
+                  <ellipse cx="50" cy="59" rx="24" ry="19.5" fill="url(#rbHead)"/>
+                  <ellipse cx="50" cy="68" rx="11" ry="7.5" fill="#9AA6B2"/>
                   <g class="cat__eyes">
                     <ellipse cx="42" cy="55" rx="4.3" ry="4.4" fill="#5FBF5A"/><ellipse cx="58" cy="55" rx="4.3" ry="4.4" fill="#5FBF5A"/>
                     <ellipse cx="42" cy="55.3" rx="1.3" ry="3.2" fill="#0d0d0d"/><ellipse cx="58" cy="55.3" rx="1.3" ry="3.2" fill="#0d0d0d"/>
@@ -475,10 +480,9 @@
       ${brush([[4, 14], [16, 58], [-10, 92], [14, 132], [36, 168]], .6, 3.6, 2)}${brush(jit([[6, 20], [18, 62], [-6, 96], [18, 136], [38, 162]], 5, 5), .3, 1.4, 6)}${brush([[0, 70], [-14, 64], [-10, 54], [2, 60], [-4, 76], [10, 84]], .3, 1.6, 8)}
       ${brush([[-8, 90], [-40, 76], [-58, 58], [-40, 52], [-14, 70], [-6, 88]], .6, 2.6, 4, true)}</g></svg>`;
   };
-  // the flowers are your two reference drawings, with the ink lifted off the paper so it can take any ink colour
-  const flower = (x, y, s, rot, c = "#1d1a18", v = "blossom") => v === "rose"
-    ? `<span class="dd dd-ink" style="left:${x}%;top:${y}%;width:${s * 1.1}px;aspect-ratio:560/700;rotate:${rot}deg;background:${c};--m:url(assets/img/after-hours/ink-rose.png)"></span>`
-    : `<span class="dd dd-ink" style="left:${x}%;top:${y}%;width:${s * .8}px;aspect-ratio:330/760;rotate:${rot}deg;background:${c};--m:url(assets/img/after-hours/ink-blossom.png)"></span>`;
+  // ink sketches from your references, each used once, with the ink lifted off the paper so it can take any colour
+  const SKETCHES = { rose: [560, 700], blossom: [330, 760], iris: [551, 640], duomo: [467, 640], heytea: [235, 170] };
+  const sketch = (x, y, name, w, rot, c = "#1d1a18") => `<span class="dd dd-ink" style="left:${x}%;top:${y}%;width:${w}px;aspect-ratio:${SKETCHES[name].join("/")};rotate:${rot}deg;background:${c};--m:url(assets/img/after-hours/ink-${name}.png)"></span>`;
   // makeup swatches: lipstick swipes, a blush pan dab and eyeshadow finger smears
   let SW = 0;
   const swatch = (x, y, kind, cols, rot = 0) => {
@@ -493,11 +497,11 @@
   const DOODLES = (kind, pi) => {
     const blue = "#2B3FBF", ink = "#2a2522", red = "#B3261E";
     const sets = {
-      stage: [swatch(4, 2, "lip", ["#C8243A", "#E0607E", "#8B3A52"], -8), eye(16, 40, 120, "open", "#1d1a18"), eye(70, 2, 100, "lid", "#7A4A2A"), flower(46, 46, 110, -12, "#6B2A2A", "rose"), hatch(84, 30, 120, "cross", "#2B3FBF"), hatch(24, 8, 90, "curve", "#7A4A2A"), letters(52, 4, "ENCORE"), hatch(4, 55, 150, "diag", "#3F5E4A"), ring(78, 58, 150), stain(30, 66, 260, 160, "rgba(196,120,80,.4)"), pencil(62, 40, 220, 150, SKETCH.notes), note(40, 88, "bravo ↗", -4), paint(92, 10, 28, 260, "#B8463C", 3)],
-      outside: [swatch(84, 4, "shadow", ["#3A86C8", "#3E8E4E", "#F2C230"], 10), flower(30, 40, 120, 10, "#7A4A2A", "blossom"), eye(88, 34, 100, "shut", "#1d1a18"), hatch(40, 4, 110, "cross", "#B3261E"), hatch(10, 20, 100, "diag", "#1d1a18"), flower(70, 30, 90, -20, "#B3261E", "rose"), stain(55, 2, 380, 200, "rgba(80,130,190,.35)"), pencil(6, 62, 260, 180, SKETCH.peaks, "#3F5E4A"), hatch(80, 60, 140, "curve", "#6B2A2A"), note(66, 86, "north ↑", 6), letters(4, 82, "AWAY"), paint(46, 70, 200, 26, "#C9A44C", -4)],
-      wander: [swatch(60, 64, "pan", ["#E0607E", "#E58A80"], 0), eye(36, 6, 130, "open", "#7A4A2A"), eye(54, 40, 110, "lid", "#1d1a18"), eye(80, 36, 90, "shut", "#7A4A2A"), hatch(2, 30, 120, "curve", "#2B3FBF"), flower(88, 70, 100, 14, "#6B2A2A", "blossom"), hatch(70, 6, 130, "cross", "#7A4A2A"), pencil(40, 60, 240, 170, SKETCH.arch), stain(8, 62, 280, 170, "rgba(150,110,70,.38)"), note(12, 90, "look up!", -6), ring(84, 66, 120), letters(60, 84, "LOOK")],
-      table: [swatch(88, 4, "lip", ["#E58A80", "#B3261E"], 12), flower(6, 30, 110, -8, "#7A4A2A", "rose"), eye(50, 46, 100, "shut", "#1d1a18"), hatch(22, 4, 110, "cross", "#3F5E4A"), hatch(60, 64, 120, "curve", "#B3261E"), flower(84, 22, 90, 18, "#B3261E", "blossom"), ring(70, 4, 170), ring(76, 12, 120), stain(4, 60, 300, 190, "rgba(150,95,55,.42)"), pencil(36, 64, 220, 150, SKETCH.cafe, "#7A4A2A"), note(64, 88, "pense, mange, rêve", 3, red), hatch(88, 52, 110, "diag", "#1d1a18"), paint(40, 4, 24, 200, "#B8463C", -2)],
-      me: [swatch(86, 6, "pan", ["#D9577A", "#E89A8C"], 0), swatch(2, 30, "shadow", ["#6B3E8E", "#8B5A45", "#E0607E"], -6), swatch(44, 88, "lip", ["#C8243A", "#E0607E"], 4), eye(30, 4, 120, "open", "#7A4A2A"), eye(84, 30, 100, "lid", "#1d1a18"), flower(20, 40, 120, 6, "#6B2A2A", "rose"), hatch(50, 40, 120, "cross", "#6B2A2A"), eye(6, 86, 90, "shut", "#7A4A2A"), flower(70, 76, 100, -14, "#7A4A2A", "blossom"), pencil(66, 52, 220, 160, SKETCH.cat, "#6B2A2A"), hatch(4, 62, 140, "curve", "#2B3FBF"), stain(40, 70, 260, 150, "rgba(230,140,150,.4)"), note(30, 92, "♡ ♡ ♡", -3, red), letters(58, 4, "ME"), ring(10, 8, 110)]
+      stage: [swatch(4, 2, "lip", ["#C8243A", "#E0607E", "#8B3A52"], -8), eye(16, 40, 120, "open", "#1d1a18"), eye(70, 2, 100, "lid", "#7A4A2A"), sketch(81, 57, "rose", 120, -12, "#6B2A2A"), hatch(84, 30, 120, "cross", "#2B3FBF"), hatch(24, 8, 90, "curve", "#7A4A2A"), letters(52, 4, "ENCORE"), hatch(4, 55, 150, "diag", "#3F5E4A"), ring(78, 58, 150), stain(30, 66, 260, 160, "rgba(196,120,80,.4)"), pencil(62, 40, 220, 150, SKETCH.notes), note(40, 88, "bravo ↗", -4), paint(92, 10, 28, 260, "#B8463C", 3)],
+      outside: [swatch(84, 4, "shadow", ["#3A86C8", "#3E8E4E", "#F2C230"], 10), sketch(70, 44, "iris", 160, 8, "#2b2a28"), eye(88, 34, 100, "shut", "#1d1a18"), hatch(40, 4, 110, "cross", "#B3261E"), hatch(10, 20, 100, "diag", "#1d1a18"), stain(55, 2, 380, 200, "rgba(80,130,190,.35)"), pencil(6, 62, 260, 180, SKETCH.peaks, "#3F5E4A"), hatch(80, 60, 140, "curve", "#6B2A2A"), note(66, 86, "north ↑", 6), letters(4, 82, "AWAY"), paint(46, 70, 200, 26, "#C9A44C", -4)],
+      wander: [swatch(60, 64, "pan", ["#E0607E", "#E58A80"], 0), eye(36, 6, 130, "open", "#7A4A2A"), eye(54, 40, 110, "lid", "#1d1a18"), eye(80, 36, 90, "shut", "#7A4A2A"), hatch(2, 30, 120, "curve", "#2B3FBF"), sketch(68, 30, "duomo", 160, 4, "#1d1a18"), hatch(70, 6, 130, "cross", "#7A4A2A"), pencil(40, 60, 240, 170, SKETCH.arch), stain(8, 62, 280, 170, "rgba(150,110,70,.38)"), note(12, 90, "look up!", -6), ring(84, 66, 120), letters(60, 84, "LOOK")],
+      table: [swatch(88, 4, "lip", ["#E58A80", "#B3261E"], 12), sketch(1, 64, "heytea", 170, -8, "#7A4A2A"), eye(50, 46, 100, "shut", "#1d1a18"), hatch(22, 4, 110, "cross", "#3F5E4A"), hatch(60, 64, 120, "curve", "#B3261E"), ring(70, 4, 170), ring(76, 12, 120), stain(4, 60, 300, 190, "rgba(150,95,55,.42)"), pencil(36, 64, 220, 150, SKETCH.cafe, "#7A4A2A"), note(64, 88, "pense, mange, rêve", 3, red), hatch(88, 52, 110, "diag", "#1d1a18"), paint(40, 4, 24, 200, "#B8463C", -2)],
+      me: [swatch(86, 6, "pan", ["#D9577A", "#E89A8C"], 0), swatch(2, 30, "shadow", ["#6B3E8E", "#8B5A45", "#E0607E"], -6), swatch(44, 88, "lip", ["#C8243A", "#E0607E"], 4), eye(30, 4, 120, "open", "#7A4A2A"), eye(84, 30, 100, "lid", "#1d1a18"), sketch(82, 50, "blossom", 100, 6, "#1d1a18"), hatch(50, 40, 120, "cross", "#6B2A2A"), eye(6, 86, 90, "shut", "#7A4A2A"), pencil(66, 52, 220, 160, SKETCH.cat, "#6B2A2A"), hatch(4, 62, 140, "curve", "#2B3FBF"), stain(40, 70, 260, 150, "rgba(230,140,150,.4)"), note(30, 92, "♡ ♡ ♡", -3, red), letters(58, 4, "ME"), ring(10, 8, 110)]
     };
     return (sets[kind] || []).join("");
   };
@@ -547,7 +551,7 @@
     <section class="intro reveal">
       <div class="micro">Introduction //</div>
       <div class="intro__text">${L.intro.map(t => `<p>${t}</p>`).join("")}
-        ${L.link ? `<a class="link-arrow micro" href="${L.link.href}" target="_blank" rel="noopener">${L.link.label} <span>↗</span></a>` : ""}</div>
+        ${L.link ? (L.link.local ? `<a class="link-arrow micro" href="${L.link.href}">${L.link.label} <span>↓</span></a>` : `<a class="link-arrow micro" href="${L.link.href}" target="_blank" rel="noopener">${L.link.label} <span>↗</span></a>`) : ""}</div>
     </section>` : ""}
 
     ${L.photos ? `
@@ -616,7 +620,7 @@
           <div class="sb-sticky hand" style="--tilt:${pi % 2 ? 4 : -3}deg;--st:${["#B8463C", "#C65A4A", "#A63A3A"][pi % 3]}"><b>${P.page}</b>${P.note ? `<span>${P.note}</span>` : ""}</div>
           ${P.items.map(([f, cap, look, w, ar], i) => { const k = pi * 7 + i, r = n => ((k * 37 + n * 11) % 23) / 22; const tilt = (r(1) * 12 - 6).toFixed(1), dx = Math.round(r(2) * 60 - 30), dy = Math.round(r(3) * 50 - 20), tape = TAPES[k % TAPES.length]; return `
           <figure class="scrap scrap--${look}" style="--w:${w};--tilt:${tilt}deg;--dx:${dx}px;--dy:${dy}px;${ar ? `--ar:${ar};` : ""}z-index:${2 + (k * 5) % 7}">
-            ${look === "pressed" ? `<span class="tp tp--clear" style="left:30%;top:42%;--r:-24deg"></span>` : tape(r)}
+            ${look === "pressed" ? `<span class="tp tp--clear" style="left:30%;top:42%;--r:-24deg"></span>` : tape(r)}${f === "guitar" ? `<img class="sb-patch" src="assets/img/after-hours/heart-patch.png" alt="" aria-hidden="true">` : ""}
             <div class="scrap__img${ar ? " is-cropped" : ""}"><img src="assets/img/after-hours/${f}.jpg" alt="${cap}" loading="lazy"></div>
             <figcaption class="hand">${cap}</figcaption>
           </figure>`; }).join("")}

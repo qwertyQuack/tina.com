@@ -58,6 +58,12 @@
   .def__card .hand { display: block; margin-top: 12px; font-size: 21px; line-height: 1.1; color: var(--oxblood); }
   .def--right .def__card { left: auto; right: 0; }
   .def--right .def__card::before { left: auto; right: 34px; }
+  /* creative director opens on the left of the statement, opposite strategist */
+  @media (min-width: 761px) {
+    .statement p { position: relative; }
+    .def--left { position: static; }
+    .def--left .def__card { left: 0; right: auto; top: calc(100% + 8px); }
+  }
   /* phones: the card opens full width under the thesis, so it never runs off screen */
   @media (max-width: 760px) {
     .statement p { position: relative; }
@@ -418,7 +424,7 @@
       <div>Tina Jia<br>Western University — Class of 2029</div>
       <div>Based in<br>Toronto / London, Canada</div>
       <div>Looks<br><span id="look-count">06</span> in the catalogue</div>
-      <div>Find me<br><a href="mailto:tjia42@uwo.ca">Email</a> · <a href="https://ratelier.org" target="_blank" rel="noopener">R'ATELIER</a></div>
+      <div>Find me<br><a href="mailto:tjia42@uwo.ca">Email</a> · <a href="project.html?look=02">R'ATELIER</a></div>
     </div>
     <div class="flip__stage">
     <div class="flip__head micro">
@@ -443,7 +449,7 @@
         <span class="def__pron">/ˈstratəjəst/ <em>noun</em></span>
         <span class="def__senses"><span class="def__sense"><b>1.</b> A person who works out where to play and how to win, and what to say no to along the way.</span><span class="def__sense"><b>2.</b> One who starts with the answer as a hypothesis, then tests it with numbers until it holds.</span></span>
         <span class="hand">see also: case decks, spreadsheets at 2 a.m.</span></span></span>
-      and see like a <span class="def" tabindex="0" aria-describedby="def-cd">creative <span class="script">d</span>irector<span class="def__card" role="tooltip" id="def-cd">
+      and see like a <span class="def def--left" tabindex="0" aria-describedby="def-cd">creative <span class="script">d</span>irector<span class="def__card" role="tooltip" id="def-cd">
         <span class="def__word">cre·a·tive <i>di·rec·tor</i></span>
         <span class="def__pron">/krēˈādiv dəˈrektər/ <em>noun</em></span>
         <span class="def__senses"><span class="def__sense"><b>1.</b> The person who decides how something should look, feel and sound, so every piece tells the same story.</span><span class="def__sense"><b>2.</b> One with an eye for taste, rhythm and restraint: knowing what to leave out.</span></span>
@@ -567,7 +573,7 @@
   <div class="footer__links">
     <a href="mailto:tjia42@uwo.ca">tjia42<i>@</i>uwo.ca</a>
     <a href="https://www.linkedin.com/in/tinajia/" target="_blank" rel="noopener">Linked<i>In</i> ↗</a>
-    <a href="https://ratelier.org" target="_blank" rel="noopener">R'<i>ATELIER</i> ↗</a>
+    <a href="project.html?look=02">R'<i>ATELIER</i> →</a>
     <!-- add when ready: résumé, e.g. <a href="assets/resume.pdf">Résumé <i>(pdf)</i> ↓</a> -->
   </div>
   <div class="meta-row micro">

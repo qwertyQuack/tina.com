@@ -69,7 +69,7 @@ window.LOOKS = [
     c: "#141414", fg: "#EFEBE3", img: "linear-gradient(160deg,#2b2b2b,#9a9a92)",
     cover: "assets/img/ratelier/look-02-runway.jpg",
     coverPos: "50% 45%",
-    link: { href: "https://ratelier.org", label: "Read R'ATELIER" },
+    link: { href: "#lib-h", label: "Read R'ATELIER", local: true },
     intro: [
       "I founded R'ATELIER to explore the relationship between fashion, culture, commerce, and responsibility. What began as an interest in the ethical implications of the fashion industry evolved into an independent publication and a lesson in building something from the ground up.",
       "Through research, editorial direction, visual storytelling, and team leadership, R'ATELIER became a space for examining the questions that exist beneath the surface of the clothes we wear."
