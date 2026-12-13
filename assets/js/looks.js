@@ -116,20 +116,26 @@ window.LOOKS = [
       "I'm also perpetually searching for Toronto's best baguette. Consider this section a collection of the things that make life interesting."
     ],
     role: "", team: "", timeline: "Always", tools: "Kitchen · Sketchbook · Museum pass",
-    // the scrapbook: pages of photos, each with a handwritten caption
+    // the scrapbook: each page is a messy collage. Items are [photo, caption, look, width in columns of 12].
+    // look: print (white border), torn (ripped edge, label strip), mono (photocopy), bare (taped straight on)
     scrapbook: [
-      { page: "Seats, stages & runways", items: [
-        ["orchestra", "the symphony, from way up"], ["runway-marigold", "front row, marigold moment"], ["ballet-bows", "curtain call"],
-        ["runway-wings", "pink organza wings"], ["concert-ember", "lights down"], ["concert-stage", "a sea of phone lights"] ] },
-      { page: "Outside", items: [
-        ["ridge-trail", "the trail kept going"], ["white-cliffs", "white cliffs, lots of wind"], ["valley-lake", "worth the climb"],
-        ["snow-ridge", "top of the run"], ["golf-autumn", "a fall round"] ] },
-      { page: "Museums & underground", items: [
-        ["gallery", "the paintings vs. the phones"], ["catacombs", "underground"] ] },
-      { page: "At home", items: [
-        ["charcuterie", "assembled with care"], ["sketchbook", "sketching by the water"], ["guitar", "the blue one"], ["melon", "a melon, proudly displayed"] ] },
-      { page: "Cats & me", items: [
-        ["tabby-and-me", "me and the boss"], ["ginger-cat", "a friend I made"], ["selfie-trail", "golden hour walk"] ] }
+      { page: "Seats, stages & runways", note: "front row, back row, nosebleeds: all count", items: [
+        ["orchestra", "Yuja Wang plays Rachmaninoff", "print", 3], ["ballet-bows", "The Nutcracker, curtain call", "torn", 3],
+        ["runway-marigold", "front row, marigold moment", "bare", 3], ["concert-ember", "The Weeknd, lights down", "mono", 2],
+        ["runway-wings", "pink organza wings", "print", 2], ["concert-stage", "Don Toliver, a sea of phone lights", "torn", 3] ] },
+      { page: "Outside", note: "Iceland → Dover → Japan → home", items: [
+        ["ridge-trail", "Landmannalaugar, Iceland: the trail kept going", "print", 3], ["valley-lake", "worth the climb", "bare", 2],
+        ["white-cliffs", "the white cliffs of Dover", "torn", 3], ["snow-ridge", "top of the run, Hakuba, Japan", "print", 3],
+        ["golf-autumn", "a fall round at Cherry Downs", "mono", 2] ] },
+      { page: "Wandering", note: "museums, tunnels, the Seine", items: [
+        ["gallery", "the paintings vs. the phones", "print", 3], ["catacombs", "the catacombs, Paris", "mono", 2],
+        ["sketchbook", "sketching along the Seine", "torn", 3], ["general-assembly", "the UN General Assembly hall", "bare", 2] ] },
+      { page: "Kitchen & table", note: "eat first, photograph second (usually)", items: [
+        ["charcuterie", "assembled with care", "print", 3], ["radish-toast", "radish toast, peppered", "torn", 2],
+        ["kitchen-line", "the line at Linh Cafe", "mono", 3], ["melon", "a melon, proudly displayed", "bare", 2] ] },
+      { page: "Cats, strings & me", note: "the good stuff", items: [
+        ["tabby-and-me", "me and the boss", "print", 3], ["guitar", "my Fender Stratocaster", "torn", 2],
+        ["word-game", "BLOOPING, 68 points", "bare", 2], ["ginger-cat", "a friend I made", "mono", 2], ["selfie-trail", "golden hour walk", "print", 3] ] }
     ]
   }
 ];

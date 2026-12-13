@@ -160,23 +160,44 @@
   .spine--sans { font-family: "Inter", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.02em; text-transform: uppercase; }
   .spine--mono { font-family: var(--mono); font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
   .bookcase { padding-bottom: 54px; }
-  /* After Hours scrapbook */
-  .scrapbook { margin: 0 calc(var(--gutter) * -1); padding: 70px var(--gutter) 90px; background: #E9DFCB; background-image: var(--grain); }
-  .sb-page { position: relative; margin-top: 56px; }
-  .sb-label { display: inline-block; font-size: clamp(30px, 3.2vw, 42px); color: var(--oxblood); background: #F7F1E4; padding: 2px 18px 6px; box-shadow: 0 2px 6px rgba(0,0,0,.12); margin: 0 0 26px; }
-  .sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-flow: dense; gap: 38px 30px; align-items: start; }
-  .sb-item.is-wide { grid-column: span 2; }
-  .sb-item { position: relative; margin: 0; background: #FFFDF8; padding: 12px 12px 10px; box-shadow: 0 10px 22px rgba(40,25,10,.18), 0 2px 4px rgba(40,25,10,.12); transform: rotate(var(--tilt)); transition: transform .4s var(--ease); }
-  .sb-item:hover { transform: rotate(0) scale(1.03); z-index: 3; }
-  .sb-item img { display: block; width: 100%; height: auto; }
-  .sb-item figcaption { font-size: 21px; line-height: 1.15; color: #2a2724; margin-top: 8px; text-align: center; }
-  .sb-item .tape { position: absolute; top: -12px; width: 86px; height: 24px; background: rgba(240,228,190,.75); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
-  .sb-item--corners img { clip-path: none; }
-  .sb-item--corners::before, .sb-item--corners::after { content: ""; position: absolute; width: 26px; height: 26px; background: #2a2724; }
-  .sb-item--corners::before { top: 4px; left: 4px; clip-path: polygon(0 0, 100% 0, 0 100%); }
-  .sb-item--corners::after { bottom: 34px; right: 4px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-  .sb-pin { position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8f84, #B3261E 60%, #6B2A2A); box-shadow: 0 3px 4px rgba(0,0,0,.35); z-index: 2; }
-  @media (max-width: 760px) { .sb-grid { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .sb-item { padding: 7px 7px 6px; } .sb-item figcaption { font-size: 16px; } }
+  /* After Hours scrapbook: messy collage spreads */
+  .scrapbook { overflow-x: clip; margin: 0 calc(var(--gutter) * -1); padding: 70px var(--gutter) 100px; background: #3a3532; background-image: var(--grain); }
+  .scrapbook .spread-head, .scrapbook .spread-head .micro, .scrapbook .display { color: #EFEBE3; }
+  .sb-spread { position: relative; margin: 48px auto 0; max-width: 1240px; padding: 46px 40px 60px; border-radius: 6px 6px 10px 10px;
+    background: linear-gradient(90deg, #EDE6D6 0, #F6F1E6 46%, #d9d0bd 50%, #F6F1E6 54%, #EDE6D6 100%);
+    box-shadow: 0 24px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.06); }
+  .sb-spread::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(120,140,170,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(120,140,170,.12) 1px, transparent 1px); background-size: 26px 26px; }
+  .sb-grid { position: relative; padding-bottom: 70px; display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 14px; grid-auto-flow: dense; column-gap: 0; }
+  .scrap, .sb-sticky { grid-column: span var(--w, 2); transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--tilt)); transition: transform .45s var(--ease), box-shadow .45s; align-self: start; }
+  .scrap { position: relative; margin: 0; }
+  .scrap:hover { transform: translate(var(--dx), calc(var(--dy) - 8px)) rotate(0) scale(1.04); z-index: 20 !important; }
+  .scrap__img img { display: block; width: 100%; height: auto; }
+  .scrap figcaption { font-size: 19px; line-height: 1.1; color: #26221f; }
+  .scrap--print { background: #FFFDF8; padding: 10px 10px 8px; box-shadow: 0 12px 24px rgba(40,25,10,.25); }
+  .scrap--print figcaption { margin-top: 7px; text-align: center; }
+  .scrap--torn .scrap__img { clip-path: polygon(0 3%, 6% 0, 14% 2.5%, 23% .5%, 31% 3%, 42% 0, 53% 2%, 61% .5%, 72% 3%, 83% 0, 91% 2.5%, 100% 1%, 99% 22%, 100% 47%, 98.5% 71%, 100% 98%, 90% 100%, 79% 97.5%, 66% 100%, 55% 97%, 44% 99.5%, 33% 97%, 21% 100%, 10% 97.5%, 0 100%, 1.5% 74%, 0 51%, 1% 25%);
+    filter: drop-shadow(0 10px 14px rgba(40,25,10,.3)); }
+  .scrap--torn figcaption { display: inline-block; margin: -14px 0 0 12%; position: relative; background: #FBF7EE; padding: 3px 12px 5px; box-shadow: 0 2px 5px rgba(0,0,0,.18); transform: rotate(-2deg); }
+  .scrap--mono .scrap__img img { filter: grayscale(1) contrast(1.2) brightness(1.15); }
+  .scrap--mono { background: #e7e3db; padding: 6px; box-shadow: 0 8px 16px rgba(40,25,10,.22); }
+  .scrap--mono figcaption { position: absolute; left: 8px; right: 8px; top: calc(100% + 6px); color: #6B2A2A; font-size: 20px; }
+  .scrap--bare { box-shadow: 0 10px 20px rgba(40,25,10,.28); }
+  .scrap--bare figcaption { position: absolute; left: -6px; right: -6px; top: calc(100% + 6px); color: #B3261E; font-size: 21px; transform: rotate(-3deg); }
+  .washi { position: absolute; top: -13px; width: 92px; height: 26px; background: var(--tape); transform: rotate(var(--r)); z-index: 2; box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px)); }
+  .washi--b { top: auto; bottom: -10px; left: auto; right: -22px; }
+  .sb-sticky { --w: 2; max-width: 210px; position: relative; z-index: 30 !important; background: #E9A0F0; color: #2a1630; padding: 16px 14px 20px; box-shadow: 4px 10px 16px rgba(40,25,10,.25); font-size: 21px; line-height: 1.1; }
+  .sb-sticky b { display: block; font-weight: 400; font-size: 30px; line-height: 1; margin-bottom: 10px; }
+  .sb-sticky span { display: block; }
+  @media (max-width: 900px) {
+    .sb-spread { padding: 30px 14px 50px; background: #F3EDE0; }
+    .sb-grid { grid-template-columns: repeat(6, 1fr); }
+    .scrap { grid-column: span 3; transform: translate(calc(var(--dx) * .25), calc(var(--dy) * .3)) rotate(calc(var(--tilt) * .7)); } .sb-sticky { grid-column: span 3; }
+    .scrap figcaption { font-size: 15px; } .scrap--bare figcaption, .scrap--mono figcaption { font-size: 15px; }
+    .sb-sticky b { font-size: 22px; } .sb-sticky { font-size: 16px; padding: 12px 10px 14px; }
+    .washi { width: 60px; height: 20px; }
+  }
   .trinket { align-self: flex-end; position: relative; margin: 0 8px; }
   .trinket > svg { display: block; }
   .trinket--die { margin: 0 10px; }
@@ -436,15 +457,16 @@
 
     ${L.scrapbook ? `
     <section class="scrapbook" aria-labelledby="sb-h">
-      <div class="spread-head"><div><div class="micro">The scrapbook //</div><h2 class="display" id="sb-h">Pasted <i>in</i></h2></div><span class="micro muted">20 photos · hover to straighten one out</span></div>
+      <div class="spread-head"><div><div class="micro">The scrapbook //</div><h2 class="display" id="sb-h">Pasted <i>in</i></h2></div><span class="micro muted">${L.scrapbook.reduce((n, P) => n + P.items.length, 0)} photos · hover to lift one off the page</span></div>
       ${L.scrapbook.map((P, pi) => `
-      <div class="sb-page">
-        <h3 class="sb-label hand" style="transform:rotate(${pi % 2 ? 2 : -2}deg)">${P.page}</h3>
+      <div class="sb-spread">
         <div class="sb-grid">
-          ${P.items.map(([f, cap], i) => { const k = pi * 7 + i, tilt = [-3, 2, -1.5, 3.5, -2.5, 1.5, -4][k % 7], deco = ["tape", "corners", "pin", "tape"][k % 4]; return `
-          <figure class="sb-item sb-item--${deco}${WIDE.includes(f) ? " is-wide" : ""}" style="--tilt:${tilt}deg">
-            ${deco === "tape" ? `<span class="tape" style="left:${30 + (k * 13) % 40}%;transform:rotate(${k % 2 ? 5 : -6}deg)"></span>` : deco === "pin" ? `<span class="sb-pin"></span>` : ""}
-            <img src="assets/img/after-hours/${f}.jpg" alt="${cap}" loading="lazy">
+          <div class="sb-sticky hand" style="--tilt:${pi % 2 ? 4 : -3}deg"><b>${P.page}</b>${P.note ? `<span>${P.note}</span>` : ""}</div>
+          ${P.items.map(([f, cap, look, w], i) => { const k = pi * 7 + i, r = n => ((k * 37 + n * 11) % 23) / 22; const tilt = (r(1) * 12 - 6).toFixed(1), dx = Math.round(r(2) * 60 - 30), dy = Math.round(r(3) * 50 - 20), tape = ["#F2B9C8cc", "#E8D9A8cc", "#BFD8D2cc", "#ffffff99"][k % 4]; return `
+          <figure class="scrap scrap--${look}" style="--w:${w};--tilt:${tilt}deg;--dx:${dx}px;--dy:${dy}px;--tape:${tape};z-index:${1 + (k * 5) % 7}">
+            ${look !== "torn" ? `<span class="washi" style="left:${18 + r(4) * 50}%;--r:${r(5) > .5 ? 7 : -8}deg"></span>` : ""}
+            ${look === "bare" && r(6) > .4 ? `<span class="washi washi--b" style="--r:${r(7) > .5 ? -40 : 40}deg"></span>` : ""}
+            <div class="scrap__img"><img src="assets/img/after-hours/${f}.jpg" alt="${cap}" loading="lazy"></div>
             <figcaption class="hand">${cap}</figcaption>
           </figure>`; }).join("")}
         </div>
@@ -511,6 +533,14 @@
   `;
 </script>
 <script>
+  // scrapbook: each scrap takes as many 8px grid rows as it is tall (plus room for hanging captions)
+  const sizeScraps = () => document.querySelectorAll(".sb-grid > *").forEach(el => {
+    const extra = el.matches(".scrap--bare, .scrap--mono") ? 40 : 18;
+    el.style.gridRowEnd = "span " + Math.max(4, Math.ceil((el.offsetHeight * (innerWidth > 900 ? .78 : .95) + extra) / 14));
+  });
+  addEventListener("load", sizeScraps); addEventListener("resize", sizeScraps);
+  document.addEventListener("load", e => { if (e.target.closest && e.target.closest(".scrap")) sizeScraps(); }, true);
+  requestAnimationFrame(sizeScraps);
   // the shelf cat grooms itself when clicked
   document.addEventListener("click", e => {
     const cat = e.target.closest(".cat");
