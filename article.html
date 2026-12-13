@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article — Tina Jia</title>
+<meta name="description" content="An article from R'ATELIER, the independent fashion publication founded by Tina Jia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23141414'/><text x='50%' y='58%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23EFEBE3'>t</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .crumbs { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: var(--oxblood); }
+
+  /* header: title and byline beside the cover, like a book jacket laid open */
+  .a-head { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: end; margin-top: clamp(30px, 4vw, 56px); padding-bottom: 30px; border-bottom: 1px solid var(--ink); }
+  .a-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5.6vw, 88px); line-height: .95; letter-spacing: -.035em; margin: 14px 0 22px; }
+  .a-head .by { font-family: var(--serif); font-size: 20px; }
+  .a-head .by i { font-style: italic; }
+  .a-cover { background: #fff; padding: 10px 10px 34px; box-shadow: 0 10px 30px -14px rgba(0,0,0,.45); transform: rotate(1.5deg); position: relative; }
+  .a-cover img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: none; }
+  .a-cover figcaption { position: absolute; left: 12px; bottom: 9px; }
+  .a-cover .blank { aspect-ratio: 1; display: flex; align-items: flex-end; padding: 24px; background: #141414; background-image: var(--grain); color: #EFEBE3; font-family: var(--serif); font-size: clamp(28px, 3vw, 44px); line-height: 1; letter-spacing: -.02em; }
+
+  /* body: one readable column */
+  .a-body { max-width: 66ch; margin: clamp(40px, 5vw, 70px) auto 0; }
+  .a-body p { font-family: var(--serif); font-size: clamp(18px, 1.35vw, 20px); line-height: 1.62; margin-bottom: 1.1em; }
+  .a-body > p:first-of-type::first-letter { float: left; font-size: 4.2em; line-height: .82; padding: 6px 10px 0 0; font-style: italic; }
+  .a-body h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.015em; margin: 1.6em 0 .5em; }
+  .a-body .bullet { padding-left: 22px; position: relative; }
+  .a-body .bullet::before { content: "✕"; position: absolute; left: 0; color: var(--oxblood); font-size: .7em; top: .45em; }
+  .a-body .cover-only { text-align: center; font-style: italic; }
+  .a-end { text-align: center; margin-top: 40px; color: var(--oxblood); font-size: 26px; }
+
+  /* more from the shelf */
+  .a-more { margin-top: clamp(70px, 8vw, 110px); }
+  .a-more .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .a-more a { display: block; text-decoration: none; background: #141414; background-image: var(--grain); color: #EFEBE3; padding: 18px 22px 22px; border-radius: 3px; transition: transform .45s var(--ease); }
+  .a-more a:hover { transform: translateY(-8px); }
+  .a-more a:last-child { text-align: right; }
+  .a-more .t { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 36px); line-height: 1.04; margin-top: 12px; letter-spacing: -.02em; }
+  .back { text-align: center; margin-top: 46px; }
+
+  @media (max-width: 760px) {
+    .a-head { grid-template-columns: 1fr; }
+    .a-cover { max-width: 420px; }
+    .a-more .row { grid-template-columns: 1fr; }
+    .a-more a:last-child { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__name" href="index.html" aria-label="Tina Jia, home">Tin<i>a</i> J<i>i</i>a</a>
+  <ul class="nav__tabs micro">
+    <li><a href="index.html"><span class="n">01 </span>About</a></li>
+    <li><a href="catalogue.html" aria-current="page"><span class="n">02 </span>Catalogue</a></li>
+    <li><a href="index.html#contact"><span class="n">03 </span>Contact</a></li>
+  </ul>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<footer class="footer">
+  <div class="meta-row micro">
+    <div>File_02 //<br>Catalogue</div>
+    <div>Back to<br><a href="project.html?look=02#lib-h">the shelf →</a></div>
+    <div>Read more at<br><a href="https://ratelier.org" target="_blank" rel="noopener">ratelier.org ↗</a></div>
+    <div>Tina Jia<br>© 2026</div>
+  </div>
+</footer>
+
+<script src="assets/js/articles.js"></script>
+<script>
+  const q = new URLSearchParams(location.search).get("a");
+  let i = ARTICLES.findIndex(A => A.id === q);
+  if (i < 0) i = 0;
+  const A = ARTICLES[i];
+  const newer = ARTICLES[(i - 1 + ARTICLES.length) % ARTICLES.length];
+  const older = ARTICLES[(i + 1) % ARTICLES.length];
+  const n2 = k => String(k + 1).padStart(2, "0");
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  // short lines without closing punctuation are the article's subheadings; "•" lines are list items
+  const para = t => {
+    if (/^•\s*/.test(t)) return `<p class="bullet">${esc(t.replace(/^•\s*/, ""))}</p>`;
+    if (t.length < 70 && !/[.!?:"”]$/.test(t)) return `<h3>${esc(t)}</h3>`;
+    return `<p>${esc(t)}</p>`;
+  };
+
+  document.title = `${A.t} — R'ATELIER — Tina Jia`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="crumbs micro">
+      <a href="project.html?look=02#lib-h">← Look 02 // R'ATELIER</a>
+      <span>Article ${n2(i)} of ${String(ARTICLES.length).padStart(2, "0")}</span>
+    </div>
+
+    <header class="a-head">
+      <div>
+        <span class="micro">R'ATELIER // ${A.date}</span>
+        <h1>${esc(A.t)}</h1>
+        <p class="by">Written by <i>${esc(A.by)}</i></p>
+      </div>
+      <figure class="a-cover">
+        ${A.cover ? `<img src="${A.cover}" alt="Cover art for ${esc(A.t)}">` : `<div class="blank">${esc(A.t)}</div>`}
+        <figcaption class="micro muted">R'ATELIER // ${A.date}</figcaption>
+      </figure>
+    </header>
+
+    <article class="a-body">
+      ${A.p.length ? A.p.map(para).join("") : `<p class="cover-only">This one lives as a cover: a visual piece from the R'ATELIER Fashion Feed, with no written article.</p>`}
+      <div class="a-end hand">✕</div>
+    </article>
+
+    <nav class="a-more" aria-label="More articles">
+      <div class="micro">More from the shelf //</div>
+      <div class="row">
+        <a href="article.html?a=${newer.id}"><span class="micro">← ${newer.date}</span><div class="t">${esc(newer.t)}</div></a>
+        <a href="article.html?a=${older.id}"><span class="micro">${older.date} →</span><div class="t">${esc(older.t)}</div></a>
+      </div>
+    </nav>
+    <p class="back"><a class="link-arrow micro" href="project.html?look=02#lib-h">Back to the shelf <span>↺</span></a></p>
+  `;
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

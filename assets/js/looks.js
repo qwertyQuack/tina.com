@@ -73,7 +73,8 @@ window.LOOKS = [
       "I founded R'ATELIER to explore the relationship between fashion, culture, commerce, and responsibility. What began as an interest in the ethical implications of the fashion industry evolved into an independent publication and a lesson in building something from the ground up.",
       "Through research, editorial direction, visual storytelling, and team leadership, R'ATELIER became a space for examining the questions that exist beneath the surface of the clothes we wear."
     ],
-    role: "Co-founder & Editor-in-Chief", team: "", timeline: "2022 — present", tools: "Research · Editorial direction · Design"
+    role: "Co-founder & Editor-in-Chief", team: "", timeline: "2022 — present", tools: "Research · Editorial direction · Design",
+    library: true // the bookshelf reads assets/js/articles.js
   },
   {
     id: "03",

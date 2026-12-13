@@ -137,6 +137,34 @@
   .shelf-note { display: block; position: relative; z-index: 5; font-size: 26px; color: var(--oxblood); transform: rotate(-2deg); margin: 0 0 40px 4px; }
   .shelf-note--end { text-align: right; margin: 12px 4px 0 0; transform: rotate(2deg); }
 
+  /* R'ATELIER bookshelf (ref: a row of type-specimen spines on black) */
+  .library { margin-top: clamp(70px, 8vw, 120px); }
+  .bookcase {
+    margin: 0 calc(var(--gutter) * -1); padding: 60px var(--gutter) 0;
+    background: #121211; background-image: var(--grain);
+    overflow-x: auto; scrollbar-width: thin; scrollbar-color: #555 transparent;
+  }
+  .books { list-style: none; display: flex; align-items: flex-end; gap: 6px; height: clamp(400px, 40vw, 540px); min-width: max-content; margin: 0 auto; width: fit-content; padding: 0 10px; border-bottom: 14px solid #2a2724; box-shadow: 0 14px 0 -4px #1b1917; }
+  .book-spine { height: var(--h); width: var(--w); transform: rotate(var(--tilt)); transform-origin: bottom right; transition: transform .35s var(--ease); }
+  .book-spine:has(a:hover), .book-spine:has(a:focus-visible) { transform: rotate(var(--tilt)) translateY(-18px); }
+  .book-spine a {
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+    height: 100%; padding: 16px 10px 14px; text-decoration: none;
+    background: var(--bg); color: var(--fg);
+    box-shadow: inset -6px 0 10px -6px rgba(0,0,0,.35), inset 4px 0 6px -4px rgba(255,255,255,.25);
+    border-radius: 2px 2px 0 0;
+  }
+  .spine__title { writing-mode: vertical-rl; text-orientation: sideways; flex: 1; min-height: 0; overflow: hidden; text-align: left; line-height: 1.05; }
+  .spine--serif { font-family: var(--serif); font-size: 27px; letter-spacing: -.01em; }
+  .spine--sans { font-family: "Inter", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.02em; text-transform: uppercase; }
+  .spine--mono { font-family: var(--mono); font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+  .book-spine.is-leaning { margin: 0 4px 0 26px; }
+  .spine--long { font-size: 17px; }
+  .spine--long.spine--mono { font-size: 12px; }
+  .spine__top, .spine__by { writing-mode: vertical-rl; text-orientation: sideways; font-size: 10.5px; letter-spacing: .08em; opacity: .8; white-space: nowrap; }
+  .spine__top { order: 0; }
+  @media (max-width: 760px) { .books { height: 400px; margin: 0; } }
+
   /* prev / next folders */
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 110px; }
   .pager a {
@@ -188,6 +216,7 @@
 
 <script src="assets/js/looks.js"></script>
 <script src="assets/js/decks.js"></script>
+<script src="assets/js/articles.js"></script>
 <script>
   const q = new URLSearchParams(location.search).get("look");
   let idx = LOOKS.findIndex(L => L.id === q);
@@ -196,6 +225,19 @@
   const prev = LOOKS[(idx - 1 + LOOKS.length) % LOOKS.length];
   const next = LOOKS[(idx + 1) % LOOKS.length];
   const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+  // book spines for the R'ATELIER shelf: colour, type, width, height (% of shelf) and an occasional lean
+  const SPINES = [
+    { bg: "#EFEBE3", fg: "#141414", f: "serif", w: 96, h: 86 },
+    { bg: "#1F2A44", fg: "#EFEBE3", f: "sans", w: 104, h: 96 },
+    { bg: "#D4F33A", fg: "#141414", f: "sans", w: 120, h: 100, tilt: -6 },
+    { bg: "#141414", fg: "#EFEBE3", f: "mono", w: 84, h: 80 },
+    { bg: "#F2B9C8", fg: "#6B2A2A", f: "serif", w: 98, h: 92 },
+    { bg: "#C9502C", fg: "#EFEBE3", f: "sans", w: 90, h: 78 },
+    { bg: "#2E6B5E", fg: "#EFEBE3", f: "serif", w: 96, h: 94 },
+    { bg: "#E8E1CF", fg: "#1F2A44", f: "mono", w: 82, h: 84 },
+    { bg: "#6B2A2A", fg: "#F2D8C8", f: "serif", w: 100, h: 98 },
+    { bg: "#B3261E", fg: "#EFEBE3", f: "mono", w: 78, h: 88 }
+  ];
   const ex = k => (L.exhibits || [])[k] || {};
   const img = (src, label) => src ? `<img src="${src}" alt="">` : `<span class="micro">${label}</span>`;
 
@@ -292,6 +334,29 @@
       <figure class="polaroid"><div class="ph">${img(ex(4).src, "[ slide 03 ]")}</div><figcaption class="micro muted">${ex(4).cap || "Exhibit 3"}</figcaption></figure>
     </div>
     ` : ""}
+
+    ${L.library && window.ARTICLES ? `
+    <section class="library reveal" aria-labelledby="lib-h">
+      <div class="spread-head">
+        <div>
+          <div class="micro">The archive //</div>
+          <h2 class="display" id="lib-h">On the <i>shelf</i></h2>
+        </div>
+        <span class="micro muted">${ARTICLES.length} pieces · newest on the left · pull one out to read it</span>
+      </div>
+      <div class="bookcase">
+        <ul class="books">
+          ${ARTICLES.map((A, i) => { const S = SPINES[i % SPINES.length]; return `
+          <li class="book-spine${S.tilt ? " is-leaning" : ""}" style="--bg:${S.bg};--fg:${S.fg};--w:${S.w}px;--h:${S.h}%;--tilt:${S.tilt || 0}deg">
+            <a href="article.html?a=${A.id}" aria-label="${strip(A.t)}, by ${A.by}, ${A.date}">
+              <span class="spine__top micro">${A.date}</span>
+              <span class="spine__title spine--${S.f}${A.t.length > 40 ? " spine--long" : ""}">${A.t}</span>
+              <span class="spine__by micro">${A.by}</span>
+            </a>
+          </li>`; }).join("")}
+        </ul>
+      </div>
+    </section>` : ""}
 
     ${L.decks && window.DECKS ? `
     <section class="decks reveal" id="decks" aria-labelledby="decks-h">
