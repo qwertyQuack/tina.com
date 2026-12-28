@@ -90,8 +90,8 @@ window.LOOKS = [
     note: "← where aesthetics meet commerce",
     c: "#C9B9A6", fg: "#141414", img: "linear-gradient(135deg,#b98c80,#efd8cc)",
     cover: "assets/img/how-i-work/flow-of-voice-cover.jpg", coverFit: "phone",
-    // product demos: a screen recording shown in a phone frame
-    demos: [{ src: "assets/video/flow-of-voice-demo.mp4", poster: "assets/img/how-i-work/flow-of-voice-cover.jpg", title: "Flow <i>of</i> Voice", cap: "Product demo, screen recording" }],
+    // product demos: each opens with the question behind it (q), then the brief and the screen recording
+    demos: [{ q: "Does music shape our mood, or does our mood shape the music we seek?", src: "assets/video/flow-of-voice-demo.mp4", poster: "assets/img/how-i-work/flow-of-voice-cover.jpg", title: "Flow <i>of</i> Voice", cap: "Product demo, screen recording" }],
     intro: [
       "My interest in beauty extends beyond the products themselves. I'm fascinated by formulation, brand identity, consumer perception, and the seemingly intangible qualities that make certain products desirable.",
       "I've also long been drawn to fashion as both a form of expression and a complex commercial ecosystem. I'm interested in how brands develop distinctive identities, navigate changing consumer preferences, and balance creative integrity with commercial realities.",

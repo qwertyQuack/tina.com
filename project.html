@@ -52,6 +52,12 @@
   .demo__phone video { display: block; width: 100%; aspect-ratio: 528 / 960; background: #141414; }
   .demo h2 { font-size: clamp(44px, 6vw, 88px); margin: 6px 0 10px; }
   .demo h2 i { font-style: italic; }
+  /* the question each design starts from: set apart in oxblood italic, with a hanging quote mark and a rule */
+  .demo__q { position: relative; margin: 0 0 clamp(36px, 4vw, 56px); padding: 22px 0 26px 18px; border-top: 1px solid var(--oxblood); border-bottom: 1px solid var(--oxblood); color: var(--oxblood); max-width: 640px; }
+  .demo__q .micro { display: block; margin-bottom: 12px; color: var(--oxblood); }
+  .demo__q p { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.12; letter-spacing: -.015em; margin: 0; }
+  .demo__q p::before { content: "\201C"; margin-left: -.42em; }
+  .demo__q p::after { content: "\201D"; }
   @media (max-width: 700px) { .demo { grid-template-columns: 1fr; } .demo__phone { max-width: 300px; margin: 0 auto; } }
   .cover figcaption { display: flex; justify-content: space-between; padding-top: 8px; }
 
@@ -574,7 +580,7 @@
       ${L.demos.map(V => `
       <figure class="demo">
         <div class="demo__phone"><video src="${V.src}" poster="${V.poster}" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></video></div>
-        <figcaption><div class="micro">The demo //</div><h2 class="display">${V.title}</h2><p class="micro muted">${V.cap}</p></figcaption>
+        <figcaption>${V.q ? `<blockquote class="demo__q"><span class="micro">The question //</span><p>${V.q}</p></blockquote>` : ""}<div class="micro">The demo //</div><h2 class="display">${V.title}</h2><p class="micro muted">${V.cap}</p></figcaption>
       </figure>`).join("")}
     </section>` : ""}
 
