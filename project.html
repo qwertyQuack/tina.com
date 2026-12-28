@@ -46,30 +46,29 @@
   .cover--phone .ph::before { content: ""; position: absolute; inset: -40px; background: var(--bg) center / cover; filter: blur(38px) saturate(1.2); opacity: .85; }
   .cover--phone .ph img { position: absolute; top: 5%; bottom: 5%; left: 0; right: 0; margin: auto; width: auto; height: 90%; max-width: none; object-fit: contain; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.6); transform: none; }
   /* product demos: the screen recording in a simple phone frame */
-  .demos { margin-top: clamp(60px, 7vw, 100px); }
-  .demo { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  /* the blurb with the demo beside it */
+  .intro.intro--demo { grid-template-columns: 1fr 2.1fr 1.2fr; gap: clamp(24px, 3.5vw, 56px); align-items: start; }
+  .demo { margin: 0; }
   .demo__phone { border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 30px 50px -26px rgba(0,0,0,.55); }
   .demo__phone video { display: block; width: 100%; aspect-ratio: 528 / 960; background: #141414; }
-  .demo h2 { font-size: clamp(44px, 6vw, 88px); margin: 6px 0 10px; }
-  .demo h2 i { font-style: italic; }
+  .demo figcaption { display: grid; gap: 4px; margin-top: 14px; }
+  .demo figcaption b { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: -.02em; }
+  .demo figcaption b i { font-style: italic; }
   /* the question each design starts from: set apart in oxblood italic, with a hanging quote mark and a rule */
-  /* the question: torn open and rolled back (right to left) to reveal it on oxblood */
-  @property --p { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
-  .torn { --p: 100%; position: relative; margin: 0 0 clamp(50px, 6vw, 90px); padding: 18px 0; transition: --p 2.4s cubic-bezier(.65, .02, .25, 1) .2s; }
-  .torn.is-open { --p: 0%; }
-  .torn__rim { position: absolute; inset: 12px 0; clip-path: var(--rim); background: #FBF8F2 var(--grain); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
-  .torn__win { position: relative; clip-path: var(--win); background: var(--oxblood) var(--grain); box-shadow: inset 0 18px 22px -14px rgba(0,0,0,.55), inset 0 -10px 16px -12px rgba(0,0,0,.35); }
-  .torn__q { padding: clamp(54px, 6vw, 80px) clamp(28px, 5vw, 80px) clamp(54px, 6vw, 80px) clamp(96px, 10vw, 150px); color: #F3EFE7; }
+  /* the question: the page is ripped open and the strip rolled back to reveal it on oxblood.
+     The ragged edges, fibres, shadows and the rolled paper are drawn by script to the box's real size. */
+  .torn { position: relative; margin: clamp(56px, 7vw, 100px) 0 0; }
+  .torn__win { position: relative; background: var(--oxblood) var(--grain); clip-path: var(--clip, inset(0)); }
+  .torn__flap { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--paper) var(--grain); z-index: 2; }
+  .torn__q { position: relative; padding: clamp(84px, 8vw, 110px) clamp(28px, 5vw, 80px) clamp(84px, 8vw, 110px) clamp(110px, 11vw, 170px); color: #F3EFE7; }
   .torn__q .micro { display: block; margin-bottom: 14px; color: #E5B9A8; }
   .torn__q p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3.8vw, 58px); line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; }
   .torn__q p::before { content: "\201C"; margin-left: -.42em; } .torn__q p::after { content: "\201D"; }
-  .torn__flap { position: absolute; top: 0; bottom: 0; left: 0; width: var(--p); background: var(--paper) var(--grain); }
-  .torn__roll { position: absolute; top: 4px; bottom: 4px; width: 62px; left: max(-4px, calc(var(--p) - 30px)); border-radius: 30px / 10px;
-    background: linear-gradient(90deg, #d9d3c6 0%, #fbf9f4 22%, #f1ece2 48%, #fffdf8 62%, #ddd6c8 86%, #c9c1b1 100%), var(--grain);
-    background-blend-mode: multiply; box-shadow: 6px 6px 14px -6px rgba(0,0,0,.45), inset 0 1px 0 #fff; }
-  .torn__roll::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(170deg, transparent 0 18px, rgba(0,0,0,.05) 18px 19px, transparent 19px 31px); }
-  @media (prefers-reduced-motion: reduce) { .torn { transition: none; --p: 0%; } }
-  @media (max-width: 700px) { .demo { grid-template-columns: 1fr; } .demo__phone { max-width: 300px; margin: 0 auto; } }
+  .torn__edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+  .torn__roll { position: absolute; top: 0; left: 0; z-index: 4; transform-origin: 0 0; filter: drop-shadow(7px 6px 7px rgba(0,0,0,.35)); }
+  .torn__roll svg { display: block; overflow: visible; }
+  @media (max-width: 700px) { .torn__q { padding: 80px 44px 80px 96px; } .torn__q p { font-size: 27px; } }
+  @media (max-width: 900px) { .intro.intro--demo { grid-template-columns: 1fr; } .demo { max-width: 300px; } }
   .cover figcaption { display: flex; justify-content: space-between; padding-top: 8px; }
 
   /* ───── the sketchbook spread ───── */
@@ -368,16 +367,11 @@
     { bg: "#B3261E", fg: "#EFEBE3", f: "mono", w: 78, h: 88 }
   ];
   // the question behind a design: a strip of paper is torn back and rolled up to reveal it, on the site's oxblood
-  const TORN = q => {
-    const pts = (n, lo, hi, seed) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, j = Math.sin(i * 12.9898 + seed) * 43758.5453; return [t * 100, lo + (j - Math.floor(j)) * (hi - lo)]; });
-    const top = pts(34, 2, 26, 1), bot = pts(34, 2, 30, 7);
-    const poly = d => `polygon(${top.map(([x, y]) => `${x.toFixed(2)}% ${(y - d).toFixed(1)}px`).join(",")},${bot.slice().reverse().map(([x, y]) => `${x.toFixed(2)}% calc(100% - ${(y - d).toFixed(1)}px)`).join(",")})`;
-    return `<div class="torn" data-torn style="--win:${poly(0)};--rim:${poly(5)}">
-        <div class="torn__rim"></div>
-        <div class="torn__win"><div class="torn__q"><span class="micro">The question //</span><p>${q}</p></div><div class="torn__flap"></div></div>
+  const TORN = q => `<div class="torn" data-torn>
+        <div class="torn__win"><div class="torn__flap"></div><div class="torn__q"><span class="micro">The question //</span><p>${q}</p></div></div>
+        <svg class="torn__edges" aria-hidden="true"></svg>
         <div class="torn__roll" aria-hidden="true"></div>
       </div>`;
-  };
 
   // trinkets that sit between the books: a cat (click it and it grooms itself), a die and a seashell
   const CAT = `
@@ -591,21 +585,18 @@
       <figcaption class="micro"><span>Fig. ${L.id}.0 — ${strip(L.name)}</span><span>${L.desc}</span></figcaption>
     </figure>` : ""}
 
+    ${L.demos && L.demos[0].q ? TORN(L.demos[0].q) : ""}
+
     ${L.intro ? `
-    <section class="intro reveal">
+    <section class="intro reveal${L.demos ? " intro--demo" : ""}">
       <div class="micro">Introduction //</div>
       <div class="intro__text">${L.intro.map(t => `<p>${t}</p>`).join("")}
         ${L.link ? (L.link.local ? `<a class="link-arrow micro" href="${L.link.href}">${L.link.label} <span>↓</span></a>` : `<a class="link-arrow micro" href="${L.link.href}" target="_blank" rel="noopener">${L.link.label} <span>↗</span></a>`) : ""}</div>
-    </section>` : ""}
-
-    ${L.demos ? `
-    <section class="demos reveal" aria-label="Product demos">
-      ${L.demos.map(V => `
-      ${V.q ? TORN(V.q) : ""}
+      ${L.demos ? L.demos.map(V => `
       <figure class="demo">
         <div class="demo__phone"><video src="${V.src}" poster="${V.poster}" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></video></div>
-        <figcaption><div class="micro">The demo //</div><h2 class="display">${V.title}</h2><p class="micro muted">${V.cap}</p></figcaption>
-      </figure>`).join("")}
+        <figcaption><span class="micro">The demo //</span> <b>${V.title}</b><span class="micro muted">${V.cap}</span></figcaption>
+      </figure>`).join("") : ""}
     </section>` : ""}
 
     ${L.photos ? `
@@ -759,10 +750,81 @@
   });
 </script>
 <script>
-  // tear the question open once it scrolls into view
+  // the rip: ragged, fibrous edges and a crinkled roll of paper that travels right to left as it tears
   (() => {
     const els = document.querySelectorAll("[data-torn]"); if (!els.length) return;
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-open"); io.unobserve(e.target); } }), { threshold: .55 });
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    // an irregular torn line: big lazy waves, smaller bites and fine fibre jitter
+    const line = (len, step, amp) => { const ph = [rnd() * 9, rnd() * 9, rnd() * 9, rnd() * 9]; const out = []; let drift = 0;
+      for (let x = 0; x <= len + step; x += step) { drift = drift * .7 + (rnd() - .5) * amp * .5;
+        out.push(Math.sin(x / 210 + ph[0]) * amp + Math.sin(x / 77 + ph[1]) * amp * .55 + Math.sin(x / 29 + ph[2]) * amp * .28 + (rnd() < .06 ? (rnd() - .3) * amp * 1.4 : 0) + drift + (rnd() - .5) * 2.2); }
+      return out; };
+    const f = n => n.toFixed(1);
+    const build = el => {
+      const win = el.querySelector(".torn__win"), svg = el.querySelector(".torn__edges"), roll = el.querySelector(".torn__roll");
+      const W = win.offsetWidth, H = win.offsetHeight, step = 4, M = 46;
+      seed = 7;
+      const tl = line(W, step, 11), bl = line(W, step, 12), rl = line(H, step, 6);
+      const T = i => M + tl[i], B = i => H - M + bl[i];
+      const RX = y => W - 26 + rl[Math.round(y / step)];
+      const n = Math.floor(W / step);
+      // the opening (window) outline
+      const top = [], bot = [];
+      for (let i = 0; i <= n; i++) { const x = i * step; if (x > RX(T(i))) break; top.push([x, T(i)]); }
+      for (let i = 0; i <= n; i++) { const x = i * step; if (x > RX(B(i))) break; bot.push([x, B(i)]); }
+      const tEnd = top[top.length - 1], bEnd = bot[bot.length - 1], right = [];
+      for (let y = tEnd[1]; y <= bEnd[1]; y += step) right.push([RX(y), y]);
+      const outline = [...top, ...right, ...bot.slice().reverse(), [0, bot[0][1]]];
+      win.style.setProperty("--clip", `polygon(${outline.map(([x, y]) => `${f(x)}px ${f(y)}px`).join(",")})`);
+      // the white torn rim: a band of exposed paper fibre, thicker in places, frayed by turbulence
+      const rimW = () => 3 + rnd() * 7;
+      const band = (pts, dir) => { const outer = pts.map(([x, y]) => [x, y - dir * (1.5 + rnd() * 2)]); const inner = pts.map(([x, y]) => [x, y + dir * rimW()]); return `M${outer.map(p => p.map(f).join(" ")).join(" L")} L${inner.reverse().map(p => p.map(f).join(" ")).join(" L")}Z`; };
+      const rightBand = () => { const o = right.map(([x, y]) => [x + 1.5 + rnd() * 2, y]), inn = right.map(([x, y]) => [x - rimW(), y]); return `M${o.map(p => p.map(f).join(" ")).join(" L")} L${inn.reverse().map(p => p.map(f).join(" ")).join(" L")}Z`; };
+      const hairs = [...top.filter((_, i) => i % 3 === 0).map(([x, y]) => [x, y, 1]), ...bot.filter((_, i) => i % 3 === 0).map(([x, y]) => [x, y, -1])]
+        .map(([x, y, d]) => { const l = 2 + rnd() * 7, a = (rnd() - .5) * 1.4; return `M${f(x)} ${f(y + d * 3)} l${f(Math.sin(a) * l)} ${f(d * Math.cos(a) * l)}`; }).join(" ");
+      const shade = `M${top.map(p => p.map(f).join(" ")).join(" L")} L${top.slice().reverse().map(([x, y]) => `${f(x)} ${f(y + 22)}`).join(" L")}Z`;
+      const shadeB = `M${bot.map(p => p.map(f).join(" ")).join(" L")} L${bot.slice().reverse().map(([x, y]) => `${f(x)} ${f(y - 12)}`).join(" L")}Z`;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.innerHTML = `<defs>
+          <filter id="tFray" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="tFibre" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="5" result="n"/><feDiffuseLighting in="n" surfaceScale="1.6" lighting-color="#fffdf8" result="l"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="3" seed="3" result="d"/><feDisplacementMap in="t" in2="d" scale="6" xChannelSelector="R" yChannelSelector="G" result="fr"/><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".45"/></filter>
+          <filter id="tSoft"><feGaussianBlur stdDeviation="7"/></filter>
+          <clipPath id="tWin"><path d="M${outline.map(p => p.map(f).join(" ")).join(" L")}Z"/></clipPath>
+          <clipPath id="tOpen"><rect class="t-open" x="${W}" y="-60" width="${W + 60}" height="${H + 120}"/></clipPath>
+        </defs>
+        <g clip-path="url(#tOpen)">
+          <g clip-path="url(#tWin)" opacity=".55"><path d="${shade}" filter="url(#tSoft)" transform="translate(0 4)"/><path d="${shadeB}" filter="url(#tSoft)" opacity=".5"/></g>
+          <g filter="url(#tFibre)" fill="#F4EFE5"><path d="${band(top, 1)}"/><path d="${band(bot, -1)}"/><path d="${rightBand()}"/></g>
+          <path d="${hairs}" stroke="#FBF8F1" stroke-width=".7" stroke-linecap="round" opacity=".9" filter="url(#tFray)"/>
+        </g>`;
+      // the roll of torn paper: a crinkled cylinder with ragged ends
+      const RW = 74, RH = H - M * 2 + 64, ry = M - 32, sideL = [], sideR = [];
+      for (let y = 0; y <= RH; y += 6) { sideL.push([2 + rnd() * 3 + Math.sin(y / 40) * 2, y]); sideR.push([RW - 2 - rnd() * 3 + Math.sin(y / 33 + 1) * 2.5, y]); }
+      const cap = (y0, d) => Array.from({ length: 13 }, (_, i) => [RW - i * RW / 12, y0 + d * (rnd() * 9 + (i % 2) * 4)]);
+      const shape = `M${[...cap(0, 1).reverse(), ...sideR.slice(1), ...cap(RH, -1), ...sideL.slice().reverse().slice(1)].map(p => p.map(f).join(" ")).join(" L")}Z`;
+      roll.style.top = ry + "px";
+      roll.innerHTML = `<svg width="${RW}" height="${RH}" viewBox="0 0 ${RW} ${RH}">
+        <defs><linearGradient id="tCyl" x1="0" x2="1"><stop offset="0" stop-color="#b9b0a0"/><stop offset=".18" stop-color="#e9e3d7"/><stop offset=".36" stop-color="#fdfaf3"/><stop offset=".55" stop-color="#ece6da"/><stop offset=".7" stop-color="#faf7f0"/><stop offset=".9" stop-color="#d2cab9"/><stop offset="1" stop-color="#a99f8d"/></linearGradient>
+          <filter id="tCrink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05 .16" numOctaves="4" seed="11" result="n"/><feDiffuseLighting in="n" surfaceScale="3" lighting-color="#fff" result="l"><feDistantLight azimuth="200" elevation="50"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="t"/><feBlend in="SourceGraphic" in2="t" mode="multiply"/></filter></defs>
+        <path d="${shape}" fill="url(#tCyl)" filter="url(#tCrink)"/>
+        <path d="M8 ${f(RH * .3)} q 30 -14 60 4 M6 ${f(RH * .62)} q 32 10 62 -6 M10 ${f(RH * .82)} q 26 -8 56 2" fill="none" stroke="#a79d8b" stroke-width=".8" opacity=".45"/>
+        <path d="${shape}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></svg>`;
+      el._geo = { W, RW, open: svg.querySelector(".t-open"), flap: el.querySelector(".torn__flap"), roll };
+      paint(el, el._t || 0);
+    };
+    const paint = (el, t) => { const g = el._geo; if (!g) return; el._t = t;
+      const edge = g.W * (1 - t), rw = .28 + .72 * t;               // the roll fattens as it gathers paper
+      g.flap.style.width = Math.max(0, edge) + "px";
+      g.open.setAttribute("x", edge);
+      g.roll.style.transform = `translateX(${Math.max(-6, edge - g.RW * rw * .55)}px) scaleX(${rw})`; };
+    const open = el => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return paint(el, 1);
+      const t0 = performance.now(), D = 2600, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const tick = now => { const x = Math.min(1, (now - t0) / D); paint(el, ease(x)); if (x < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); };
+    els.forEach(build);
+    addEventListener("resize", () => els.forEach(build));
+    document.fonts && document.fonts.ready.then(() => els.forEach(build));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { open(e.target); io.unobserve(e.target); } }), { threshold: .5 });
     els.forEach(el => io.observe(el));
   })();
 </script>
