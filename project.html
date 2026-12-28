@@ -41,6 +41,18 @@
   .cover .ph { aspect-ratio: 16 / 7; overflow: hidden; }
   .cover .ph img { object-position: var(--pos, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--pos, 50% 50%); }
   .cover .ph:hover { filter: grayscale(0); }
+  /* a tall phone screenshot as the cover: shown whole, over a soft blur of itself */
+  .cover--phone .ph { position: relative; display: grid; place-items: center; background: #141414; }
+  .cover--phone .ph::before { content: ""; position: absolute; inset: -40px; background: var(--bg) center / cover; filter: blur(38px) saturate(1.2); opacity: .85; }
+  .cover--phone .ph img { position: absolute; top: 5%; bottom: 5%; left: 0; right: 0; margin: auto; width: auto; height: 90%; max-width: none; object-fit: contain; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.6); transform: none; }
+  /* product demos: the screen recording in a simple phone frame */
+  .demos { margin-top: clamp(60px, 7vw, 100px); }
+  .demo { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .demo__phone { border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 30px 50px -26px rgba(0,0,0,.55); }
+  .demo__phone video { display: block; width: 100%; aspect-ratio: 528 / 960; background: #141414; }
+  .demo h2 { font-size: clamp(44px, 6vw, 88px); margin: 6px 0 10px; }
+  .demo h2 i { font-style: italic; }
+  @media (max-width: 700px) { .demo { grid-template-columns: 1fr; } .demo__phone { max-width: 300px; margin: 0 auto; } }
   .cover figcaption { display: flex; justify-content: space-between; padding-top: 8px; }
 
   /* ───── the sketchbook spread ───── */
@@ -543,7 +555,7 @@
       </div>
     </header>
 
-    ${L.cover ? `    <figure class="cover reveal">
+    ${L.cover ? `    <figure class="cover reveal${L.coverFit === "phone" ? " cover--phone" : ""}" style="--bg:url(${L.cover})">
       <span class="tape" style="top:-9px;left:10%;transform:rotate(-5deg);z-index:2"></span>
       <span class="tape" style="top:-9px;right:12%;transform:rotate(4deg);z-index:2"></span>
       <div class="ph" style="${L.coverPos ? `--zoom:${L.coverZoom || 1};--pos:${L.coverPos}` : ""}">${img(L.cover, "[ cover image — assets/img/look-" + L.id + ".jpg ]")}</div>
@@ -555,6 +567,15 @@
       <div class="micro">Introduction //</div>
       <div class="intro__text">${L.intro.map(t => `<p>${t}</p>`).join("")}
         ${L.link ? (L.link.local ? `<a class="link-arrow micro" href="${L.link.href}">${L.link.label} <span>↓</span></a>` : `<a class="link-arrow micro" href="${L.link.href}" target="_blank" rel="noopener">${L.link.label} <span>↗</span></a>`) : ""}</div>
+    </section>` : ""}
+
+    ${L.demos ? `
+    <section class="demos reveal" aria-label="Product demos">
+      ${L.demos.map(V => `
+      <figure class="demo">
+        <div class="demo__phone"><video src="${V.src}" poster="${V.poster}" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></video></div>
+        <figcaption><div class="micro">The demo //</div><h2 class="display">${V.title}</h2><p class="micro muted">${V.cap}</p></figcaption>
+      </figure>`).join("")}
     </section>` : ""}
 
     ${L.photos ? `

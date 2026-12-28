@@ -1,3 +1,6 @@
 .claude/
 .DS_Store
 /Decks/
+
+# raw screen recordings (the site uses the converted copies in assets/video)
+*.mov
