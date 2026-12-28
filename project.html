@@ -53,11 +53,22 @@
   .demo h2 { font-size: clamp(44px, 6vw, 88px); margin: 6px 0 10px; }
   .demo h2 i { font-style: italic; }
   /* the question each design starts from: set apart in oxblood italic, with a hanging quote mark and a rule */
-  .demo__q { position: relative; margin: 0 0 clamp(36px, 4vw, 56px); padding: 22px 0 26px 18px; border-top: 1px solid var(--oxblood); border-bottom: 1px solid var(--oxblood); color: var(--oxblood); max-width: 640px; }
-  .demo__q .micro { display: block; margin-bottom: 12px; color: var(--oxblood); }
-  .demo__q p { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.12; letter-spacing: -.015em; margin: 0; }
-  .demo__q p::before { content: "\201C"; margin-left: -.42em; }
-  .demo__q p::after { content: "\201D"; }
+  /* the question: torn open and rolled back (right to left) to reveal it on oxblood */
+  @property --p { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+  .torn { --p: 100%; position: relative; margin: 0 0 clamp(50px, 6vw, 90px); padding: 18px 0; transition: --p 2.4s cubic-bezier(.65, .02, .25, 1) .2s; }
+  .torn.is-open { --p: 0%; }
+  .torn__rim { position: absolute; inset: 12px 0; clip-path: var(--rim); background: #FBF8F2 var(--grain); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+  .torn__win { position: relative; clip-path: var(--win); background: var(--oxblood) var(--grain); box-shadow: inset 0 18px 22px -14px rgba(0,0,0,.55), inset 0 -10px 16px -12px rgba(0,0,0,.35); }
+  .torn__q { padding: clamp(54px, 6vw, 80px) clamp(28px, 5vw, 80px) clamp(54px, 6vw, 80px) clamp(96px, 10vw, 150px); color: #F3EFE7; }
+  .torn__q .micro { display: block; margin-bottom: 14px; color: #E5B9A8; }
+  .torn__q p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3.8vw, 58px); line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; }
+  .torn__q p::before { content: "\201C"; margin-left: -.42em; } .torn__q p::after { content: "\201D"; }
+  .torn__flap { position: absolute; top: 0; bottom: 0; left: 0; width: var(--p); background: var(--paper) var(--grain); }
+  .torn__roll { position: absolute; top: 4px; bottom: 4px; width: 62px; left: max(-4px, calc(var(--p) - 30px)); border-radius: 30px / 10px;
+    background: linear-gradient(90deg, #d9d3c6 0%, #fbf9f4 22%, #f1ece2 48%, #fffdf8 62%, #ddd6c8 86%, #c9c1b1 100%), var(--grain);
+    background-blend-mode: multiply; box-shadow: 6px 6px 14px -6px rgba(0,0,0,.45), inset 0 1px 0 #fff; }
+  .torn__roll::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(170deg, transparent 0 18px, rgba(0,0,0,.05) 18px 19px, transparent 19px 31px); }
+  @media (prefers-reduced-motion: reduce) { .torn { transition: none; --p: 0%; } }
   @media (max-width: 700px) { .demo { grid-template-columns: 1fr; } .demo__phone { max-width: 300px; margin: 0 auto; } }
   .cover figcaption { display: flex; justify-content: space-between; padding-top: 8px; }
 
@@ -356,6 +367,18 @@
     { bg: "#6B2A2A", fg: "#F2D8C8", f: "serif", w: 100, h: 98 },
     { bg: "#B3261E", fg: "#EFEBE3", f: "mono", w: 78, h: 88 }
   ];
+  // the question behind a design: a strip of paper is torn back and rolled up to reveal it, on the site's oxblood
+  const TORN = q => {
+    const pts = (n, lo, hi, seed) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, j = Math.sin(i * 12.9898 + seed) * 43758.5453; return [t * 100, lo + (j - Math.floor(j)) * (hi - lo)]; });
+    const top = pts(34, 2, 26, 1), bot = pts(34, 2, 30, 7);
+    const poly = d => `polygon(${top.map(([x, y]) => `${x.toFixed(2)}% ${(y - d).toFixed(1)}px`).join(",")},${bot.slice().reverse().map(([x, y]) => `${x.toFixed(2)}% calc(100% - ${(y - d).toFixed(1)}px)`).join(",")})`;
+    return `<div class="torn" data-torn style="--win:${poly(0)};--rim:${poly(5)}">
+        <div class="torn__rim"></div>
+        <div class="torn__win"><div class="torn__q"><span class="micro">The question //</span><p>${q}</p></div><div class="torn__flap"></div></div>
+        <div class="torn__roll" aria-hidden="true"></div>
+      </div>`;
+  };
+
   // trinkets that sit between the books: a cat (click it and it grooms itself), a die and a seashell
   const CAT = `
           <li class="trinket">
@@ -578,9 +601,10 @@
     ${L.demos ? `
     <section class="demos reveal" aria-label="Product demos">
       ${L.demos.map(V => `
+      ${V.q ? TORN(V.q) : ""}
       <figure class="demo">
         <div class="demo__phone"><video src="${V.src}" poster="${V.poster}" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></video></div>
-        <figcaption>${V.q ? `<blockquote class="demo__q"><span class="micro">The question //</span><p>${V.q}</p></blockquote>` : ""}<div class="micro">The demo //</div><h2 class="display">${V.title}</h2><p class="micro muted">${V.cap}</p></figcaption>
+        <figcaption><div class="micro">The demo //</div><h2 class="display">${V.title}</h2><p class="micro muted">${V.cap}</p></figcaption>
       </figure>`).join("")}
     </section>` : ""}
 
@@ -733,6 +757,14 @@
     cat.classList.remove("is-grooming"); void cat.offsetWidth; cat.classList.add("is-grooming");
     clearTimeout(cat._t); cat._t = setTimeout(() => cat.classList.remove("is-grooming"), 3300);
   });
+</script>
+<script>
+  // tear the question open once it scrolls into view
+  (() => {
+    const els = document.querySelectorAll("[data-torn]"); if (!els.length) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-open"); io.unobserve(e.target); } }), { threshold: .55 });
+    els.forEach(el => io.observe(el));
+  })();
 </script>
 <script src="assets/js/site.js"></script>
 </body>
